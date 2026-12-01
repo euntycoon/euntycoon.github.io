@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.euntycoon.salon",
+    "sha256_cert_fingerprints": [
+      "0C:AA:F8:EA:A9:08:1F:23:9A:0C:B5:1B:EA:E4:8B:18:74:74:A7:D3:29:E8:05:18:43:D9:73:F0:9B:56:78:9B",
+      "8F:00:72:14:ED:C7:E0:D2:ED:78:D7:23:D4:19:00:01:3F:08:BB:8F:EF:FD:9D:FD:D3:BC:FB:C4:14:73:16:E6"
+    ]
+  }
+}]
