@@ -591,6 +591,7 @@
   .autoRow .autoT{min-height:52px;font-size:12.5px;line-height:1.3;padding:4px;background:#ecdac5;border:2px solid #d9c3ab}
   .autoRow .autoT.on{background:#def8f2;border-color:#8ff0c6}
   .autoRow .autoT small{font-weight:normal;color:#5a4a42}
+  .autoRow .autoT.adNx.on{color:#1f6a55}   /* 🤖 86단계: 내일 자동 ON 글자색 */
   #drinkBar .dbtn.autoB{min-width:58px;font-size:11px}
   #drinkBar .dbtn.autoB.on{border-color:#8ff0c6;background:#ddf3ea;color:#5a4636}
   #tutBg{position:fixed;inset:0;background:rgba(92,62,44,.42);display:none;align-items:center;justify-content:center;z-index:45;padding:16px}
@@ -677,7 +678,7 @@
   #statusStrip .sc span{overflow:hidden;text-overflow:ellipsis}
   #statusStrip .sc.build{color:#9a6400;background:#fff3d6;flex-shrink:0.6}
   #statusStrip .sc.build .sb{position:absolute;left:0;bottom:0;height:3px;background:#e8a15b;border-radius:0 2px 2px 0}
-  #statusStrip .sc.rev{color:#c98a12} #statusStrip .sc.wk{color:#7a52c4}
+  #statusStrip .sc.auto{color:#2f8a7a} #statusStrip .sc.rev{color:#c98a12} #statusStrip .sc.wk{color:#7a52c4}
   #statusStrip .sc.resv{color:#2f7fb5} #statusStrip .sc.fv{color:#c8457f;flex-shrink:2}
   #statusStrip .sc.close{color:#fff;background:#c9557a;flex-shrink:0}
   #statusStrip .sc.save{margin-left:auto;flex:0 0 auto;color:#2f6b5e;cursor:pointer}
@@ -2817,6 +2818,16 @@ Object.assign(I18N.dict.ko, {
   "m80.earlyBtn": "🌙 조기 퇴근",
   "m80.earlySub": "손님 없음",
   "m80.earlyMsg": "🌙 <b>조기 퇴근</b> — 남은 손님·예약이 없어 오늘 영업을 일찍 마쳤어요.",
+  "m86.head": "<div class=\"svHead\">🤖 자동 영업 <span>(💎로 산 날만큼 영업 시간을 직원들이 상담·손님 이동까지 알아서 해요 · 정비는 직접 · 자동인 날은 리뷰·미니게임 없음 · 팁·판촉 확률 절반 · '내일 자동'이 ON이면 영업을 시작할 때 1일씩 써요)</span></div>",
+  "m86.lock": "<div class=\"use\" style=\"margin:0 2px 10px\">🔒 스토리 1장(인턴 채용)을 끝내면 열려요</div>",
+  "m86.buy": "<button class=\"btn autoT\" type=\"button\" data-adbuy=\"{$0}\" {$1}>{$2}일<br><small>💎{$3}</small></button>",
+  "m86.next": "<button class=\"btn autoT adNx {$0}\" type=\"button\" data-adnext=\"1\">내일 자동 {$1}<br><small>보유 {$2}일</small></button>",
+  "m86.bought": "🤖 자동 영업 {$0}일을 샀어요 (💎 -{$1} · 보유 {$2}일)",
+  "m86.nextOn": "🤖 내일 영업은 자동으로 해요 (보유 {$0}일)",
+  "m86.nextOff": "🖐 내일 영업은 직접 해요 (자동 보유 {$0}일은 그대로)",
+  "m86.start": "🤖 오늘은 자동 영업이에요 — 직원들이 알아서 해요 (남은 자동 {$0}일)",
+  "m86.chip": "🤖 자동 영업",
+  "m86.lbl": " · 🤖자동",
   "m77.rpSafe": "⚠️ 월말 정산까지 {$1}일 · 정산 돈이 모자라지 않으려면 <b>{$0}</b>까지만 갚는 게 안전해요 (⚠️ 표시 금액은 위험)",
   "m77.rpNone": "⚠️ 지금 갚으면 월말 정산({$0}일 뒤) 때 돈이 모자라요 — 정산을 마친 뒤에 갚는 걸 추천해요",
   "m77.rpBust": "🚨 방금 상환으로 월말 정산 때 약 <b>{$0}</b>이 모자라 <b>파산</b>할 수 있어요 (정산까지 {$1}일)",
@@ -2930,7 +2941,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "85단계 · 테스트 버전",
+  "m41.cvVer": "86단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3908,7 +3919,7 @@ const game = { reviews: [], wk: null, money: 5000000, rep: 0, best: 0, served: 0
   followers: 0, ap: 5, tonic: 0, tonicC: 0, posts: 0, feed: [], bossMonthRev: 0, bossMonthCnt: 0,
   incRate: 0.38, regulars: [], regSeq: 1, monthRegNew: 0, monthRegVisit: 0, feud: {}, fvRate: 0, monthFvN: 0, monthFvDisc: 0,
   fineFund: 0, qFines: 0, qLateN: 0, lateLog: [], dinners: [],
-  dinnerMenu: 'samgyeop', resv: null, autoUntil: 0 };   // 🖐 52단계: autoUntil = 광고 보상 자동 플레이가 끝나는 날(이 날까지 자동 · 0 = 없음)   // 21단계: 회식 메뉴 · 예약 현황 { day, list, share, edits }   // 20단계: 지각 벌금 회식 적립금 · 이번 분기 벌금/지각 횟수
+  dinnerMenu: 'samgyeop', resv: null, autoUntil: 0, autoBank: 0, autoNext: false };   // 🤖 86단계: autoBank 자동 영업 보유 일수 · autoNext 내일 자동   // 🖐 52단계: autoUntil = 광고 보상 자동 플레이가 끝나는 날(이 날까지 자동 · 0 = 없음)   // 21단계: 회식 메뉴 · 예약 현황 { day, list, share, edits }   // 20단계: 지각 벌금 회식 적립금 · 이번 분기 벌금/지각 횟수
 // ⏱️ 50단계: 하루 플레이 시간(실제 초) — DAY_SEC_OPTIONS 중 하나로 바꾸면 됨 (현재 템포 기준 60초 권장)
 //  · 손님 유입·시술 시간(HOUR)은 하루 길이에 맞춰 자동 비례 · TEMPO로 인내심·체력 소모를 보정해 120초여도 게임 시간 기준 체감이 같아요
 const DAY_SEC_OPTIONS = [60, 120, 180];
@@ -5820,7 +5831,7 @@ function rollTip(c, price){
   const capTip = Math.floor(price / TIP_UNIT) * TIP_UNIT;
   if (capTip <= 0) return 0;
   const p = Math.max(TIP_MIN_P, Math.min(TIP_MAX_P, TIP_MAX_P - c.wait / TIP_WAIT_SCALE)) + treatTip(c) + (c.clBed ? CLINIC_BED.tip : 0) + (c.focusSat ? FOCUS_SAT.tip : 0) - (c.worn || 0) * WEAR_CFG.tip + (Math.max(0, c.patience) - 50) * TIP_PAT + (c.mgTip || 0);   // 🎮 40단계
-  if (Math.random() >= p) return 0;
+  if (Math.random() >= p * (adAutoOn() ? AUTO_DAY.tipMul : 1)) return 0;   // 🤖 86단계: 자동 영업인 날 팁 확률 절반
   const r = Math.random();
   const bonus = (c.wait < 5 ? 0.1 : 0) + Object.values(c.treats || {}).reduce((a, d) => a + (d.bigTip || 0), 0);   // 33단계: 간식은 큰 팁(2~3만 원) 확률↑
   const tip = (r < 0.62 - bonus ? 1 : r < 0.92 - bonus / 2 ? 2 : 3) * TIP_UNIT;
@@ -5935,7 +5946,7 @@ function tryRetail(c, h){
   for (const x of list){ r -= x.w[c.svc]; if (r <= 0){ pr = x; break; } }
   const who = promoterOf(c);
   const sk = who === boss ? 1 : ((who.skill || 1) + (who.charm || 1)) / 2 * tr(who, 'retail');
-  const p = RETAIL_CFG.baseChance * (0.6 + c.patience / 250) * sk * (1 + treatTip(c)) * Math.min(1.2, 60000 / pr.price + 0.4) * (c.clinic ? 1.15 : 1) * (c.clBed ? CLINIC_BED.retail : 1) * (c.focusSat ? FOCUS_SAT.retail : 1);
+  const p = RETAIL_CFG.baseChance * (0.6 + c.patience / 250) * sk * (1 + treatTip(c)) * Math.min(1.2, 60000 / pr.price + 0.4) * (c.clinic ? 1.15 : 1) * (c.clBed ? CLINIC_BED.retail : 1) * (c.focusSat ? FOCUS_SAT.retail : 1) * (adAutoOn() ? AUTO_DAY.retailMul : 1);   // 🤖 86단계: 자동 영업인 날 판촉 확률 절반
   if (dayStats) dayStats.retailTry++;
   if (Math.random() >= p) return '';
   retailStock[pr.id]--;
@@ -6178,7 +6189,13 @@ let autoMode = false;   // 🤖 23단계: 플레이어(사장) 자동 모드 (�
 //  · drag: 드래그 조작 켜기 · autoBtn: 🖐/🤖 자동 모드 버튼 표시 (지금은 숨김 — 추후 광고 보상 'n일 자동 플레이'로 사용)
 //  · stallH: 시술을 시작한 손님이 인내심 0인 채로 이 시간(게임 시간) 넘게 옮겨지지 않으면 불만족 퇴장 (영업이 끝나지 않는 상황 방지)
 const CTRL_CFG = { drag: true, autoBtn: false, stallH: 1, hitR: 34, dropR: 46 };
-const adAutoOn = () => !!(game.autoUntil && day <= game.autoUntil);   // 📺 추후: 광고 보상 n일 자동 플레이 (game.autoUntil = day + n - 1)
+const adAutoOn = () => !!(game.autoUntil && day <= game.autoUntil);
+// 🤖 86단계: 💎 자동 영업 (12/9 사용자 결정 '하루 💎2 · 리뷰·미니게임 없음 · 팁 확률 절반 · 판촉 확률 절반 · 1장 이후')
+//  · 구매 › ☕ 서비스 맨 위에서 산 날(game.autoBank)을 '내일 자동'(game.autoNext)이 ON이면 영업 시작 때 1일씩 써서 그날 game.autoUntil = day
+//  · packs: [일, 💎] · tipMul·retailMul: 자동인 날 팁·판촉 판매 확률 배율 · need: 이 장을 끝내야 열림 (스토리를 안 하면 noStoryDay일차부터)
+const AUTO_DAY = { on: true, packs: [[1, 2], [3, 5], [7, 10]], tipMul: 0.5, retailMul: 0.5, need: 'ch1', noStoryDay: 3 };
+const autoDayOk = () => { const S = game.story; return S && S.started ? (S.done || []).includes(AUTO_DAY.need) : day >= AUTO_DAY.noStoryDay; };
+const autoDayNext = () => AUTO_DAY.on && !!game.autoNext && (game.autoBank || 0) > 0 && autoDayOk();   // 📺 추후: 광고 보상 n일 자동 플레이 (game.autoUntil = day + n - 1)
 const fullAuto = () => autoMode || bossAuto || adAutoOn();            // 손님 이동까지 전부 자동 (자동 모드 · 1일/30일 스킵 · 광고 자동 플레이)
 const dragOn = () => CTRL_CFG.drag && !fullAuto();
 // 👆 53단계: 드래그 조작에선 입장한 손님(?)을 플레이어가 탭해야 직원이 상담하러 가요 (전부 자동일 땐 그대로 자동)
@@ -9957,9 +9974,11 @@ function enterMaintenance(){
 function startDay(){
   if (phase !== 'maintenance') return;
   saveGame(true);   // 💾 38단계: 영업 시작 직전 정비 시간 상태를 기기에 자동 저장
-  day++; phase = 'open'; timeLeft = DAY_LEN; closeT = 0; wrapT = 0; otDone = false; walkShut = '';
+  day++; phase = 'open'; timeLeft = DAY_LEN;
+  const autoToday = autoDayNext(); if (autoToday){ game.autoBank--; game.autoUntil = day; }   // 🤖 86단계: 자동 영업 1일 사용 closeT = 0; wrapT = 0; otDone = false; walkShut = '';
   if (STAGE_CFG.hallCam){ CAM.user = false; camClamp(); }   // 🎥 77단계: 영업은 늘 홀 가운데 시점에서 시작 (확대 배율은 그대로)
-  banner = { text: T$("wrap.am", [day, wdOf(day)]), t: 0 };   // ☀️ 39단계: 개점 알림 (금·토·분위기 배너가 있으면 그쪽이 우선)
+  banner = { text: T$("wrap.am", [day, wdOf(day)]), t: 0 };
+  if (autoToday) setTimeout(() => toast(T$("m86.start", [game.autoBank])), 1200);   // ☀️ 39단계: 개점 알림 (금·토·분위기 배너가 있으면 그쪽이 우선)
   if (fvOpt() && day === FV_CFG.endDay + 1 && !game.fvEnded){ game.fvEnded = true; setTimeout(() => setMsg(T$("startDay.1", [fvPct(), FV_CFG.endDay])), 2500); } spawnT = 1.5; mkSpawnT = rand(3, 6); payQ = []; pendingFire = null;
   game.ap = Math.max(game.ap, SNS_CFG.apMax);   // 사장 행동력 매일 아침 회복
   boss.clients = []; boss.task = null;
@@ -10243,14 +10262,38 @@ function renderSales(){
   }
   sm.innerHTML = hero + reviewCard() + kpi + (alerts ? `<div class="alerts">${alerts}</div>` : '') + stockCard() + segBar + body;   // 📝 78단계: 리뷰 카드   // 📦 40단계: 재고는 정산 화면에서
 }
+function startLbl(){
+  $('startBtn').textContent = T$("openShop.4", [day + 1, wdOf(day + 1)]);
+  const offTomorrow = offTomorrowList();
+  if (day > 0 && offTomorrow.length) $('startBtn').textContent += T$("openShop.5", [offTomorrow.length]);
+  if (autoDayNext()) $('startBtn').textContent += T$("m86.lbl");   // 🤖 86단계
+}
+// 🤖 86단계: 구매 › ☕ 서비스 맨 위 '자동 영업' 카드
+function autoDayHtml(){
+  if (!AUTO_DAY.on) return '';
+  if (!autoDayOk()) return T$("m86.head") + T$("m86.lock");
+  const bank = game.autoBank || 0;
+  return T$("m86.head") + `<div class="autoRow" style="grid-template-columns:repeat(4,1fr)">` +
+    AUTO_DAY.packs.map(([n, d], k) => T$("m86.buy", [k, game.dia < d ? 'disabled' : '', n, d])).join('') +
+    T$("m86.next", [game.autoNext && bank ? 'on' : '', game.autoNext ? 'ON' : 'OFF', bank]) + `</div>`;
+}
+function autoDayBuy(k){
+  const P = AUTO_DAY.packs[k]; if (!P || !autoDayOk() || game.dia < P[1]) return;
+  game.dia -= P[1]; game.autoBank = (game.autoBank || 0) + P[0]; game.autoNext = true;
+  setMsg(T$("m86.bought", [P[0], P[1], game.autoBank]));
+  renderShop(); startLbl(); updateHud();
+}
+function autoDayToggle(){
+  game.autoNext = !game.autoNext;
+  setMsg(T$(game.autoNext ? "m86.nextOn" : "m86.nextOff", [game.autoBank || 0]));
+  renderShop(); startLbl();
+}
 function openShop(){
   if (phase !== 'maintenance'){ setMsg(T$("openShop.1")); return; }
   $('snsBg').style.display = 'none';
   $('mTitle').textContent = day === 0 ? T$("openShop.2") : T$("openShop.3", [day]);
   renderSales();
-  $('startBtn').textContent = T$("openShop.4", [day + 1, wdOf(day + 1)]);
-  const offTomorrow = offTomorrowList();
-  if (day > 0 && offTomorrow.length) $('startBtn').textContent += T$("openShop.5", [offTomorrow.length]);
+  startLbl();
   renderShop();
   for (const k in scrollMem) delete scrollMem[k];   // 새 정비 시간: 스크롤 초기화
   curTab = 'sales'; buySeg = FIRST_SUB.buy; staffSeg = FIRST_SUB.hire;
@@ -10515,7 +10558,7 @@ function renderShop(){
     .concat(svT({ icon: TONIC.icon, name: TONIC.name, cost: TONIC.dia, own: T$("diaTiles.3", [game.tonic, TONIC.unit]), eff: T$("diaTiles.4", [TONIC.recover, Math.round((1 - TONIC_BUFF.dia) * 100)]), q: 'tonic' }));
   const cashTiles = DRINKS.map(d => { const v = drinkVar(d.id, true); return svT({ cash: true, icon: d.icon, name: d.name, cost: v.cost, own: T$("diaTiles.1", [drinkStockC[d.id], d.unit]), eff: T$("diaTiles.2", [v.boost, Math.round((1 - v.drain) * 100), Math.round(v.tip * 100), v.bigTip ? T$("serveDrink.6") : '']), q: 'cdrink', qid: d.id }); })
     .concat(svT({ cash: true, icon: TONIC.icon, name: TONIC.name, cost: TONIC_CASH.cost, own: T$("diaTiles.3", [game.tonicC, TONIC.unit]), eff: T$("diaTiles.4", [TONIC_CASH.recover, Math.round((1 - TONIC_BUFF.cash) * 100)]), q: 'ctonic' }));
-  $('drinkShop').innerHTML = T$("renderShop.1", [AUTO_CFG.drink, AUTO_CFG.snack, AUTO_CFG.tonicSta, autoRowHtml()]) +
+  $('drinkShop').innerHTML = autoDayHtml() + T$("renderShop.1", [AUTO_CFG.drink, AUTO_CFG.snack, AUTO_CFG.tonicSta, autoRowHtml()]) +
     T$("renderShop.2", [game.dia, diaTiles.join('')]) +
     T$("renderShop.3", [cashTiles.join('')]) +
     T$("renderShop.4", [DRINK_CFG.threshold, DRINK_CFG.paid ? T$("renderShop.5") : '']) +
@@ -10920,6 +10963,8 @@ function qtyRender(){
 $('drinkShop').addEventListener('click', e => {
   const ab = e.target && e.target.closest ? e.target.closest('[data-auto]') : null;
   if (ab){ toggleAuto(ab.dataset.auto); return; }
+  const adb = e.target && e.target.closest ? e.target.closest('[data-adbuy],[data-adnext]') : null;   // 🤖 86단계
+  if (adb){ if (adb.disabled) return; if (adb.dataset.adnext) autoDayToggle(); else autoDayBuy(+adb.dataset.adbuy); return; }
   const b = btnOf(e); if (!b || b.disabled) return;
   if (b.dataset.qbuy){ qtyOpen(b.dataset.qbuy, b.dataset.qid); return; }
   svcBuy(b.dataset);
@@ -11775,7 +11820,7 @@ const MG_BONUS = { P: [25, 0.25, 0.4], G: [10, 0.08, 0.75], O: [4, 0.03, 0.9], M
 let mg = null, mgCool = 8, mgBtnKey = '';
 const mgOpen = () => !!mg;
 function mgCand(){
-  if (phase !== 'open' || bossAuto || game.mgOffDay === day || (dayStats && (dayStats.mgN || 0) >= MG_CFG.perDay)) return null;
+  if (phase !== 'open' || bossAuto || adAutoOn() || game.mgOffDay === day || (dayStats && (dayStats.mgN || 0) >= MG_CFG.perDay)) return null;
   return customers.find(c => {
     if (c.mgDone || c.remove || c.mk || c.state !== 'working' || c.alpha < 0.5) return false;
     const st = stepsOf(c)[c.step]; if (!st) return false;
@@ -13222,6 +13267,7 @@ function renderStrip(){
     if (n) ch.push(['resv', T$("strip.resvTm", [n])]);
   }
   if (phase === 'open' && walkShut && SHUT_CHIP[walkShut === 'cap' ? 'cap' : 'busy']) ch.push(['close', T$(walkShut === 'cap' ? "m60.capChip" : "m60.busyChip", [walkCap()])]);   // 🚪 60단계
+  if ((phase === 'open' || phase === 'closing') && adAutoOn()) ch.push(['auto', T$("m86.chip")]);   // 🤖 86단계
   if (REVIEW_CFG.on){ const A = revAvg(); if (A) ch.push(['rev', T$("m78.chipAvg", [A.v.toFixed(1)])]); }   // 📝 78단계
   { const W = game.wk; if (WEEK_CFG.on && W && !W.end && day + (phase === 'maintenance' ? 1 : 0) >= W.from) ch.push(['wk', T$("m78.chipWk", [W.star, W.got, W.need])]); }
   if (game.fvRate && fvLive() && phase !== 'over') ch.push(['fv', T$("strip.fv", [fvPct(), fvLeft()])]);

@@ -55,7 +55,7 @@
 - 비밀 키·서명 키 파일은 저장소에 올리지 않는다.
 
 ## 코드 구조 메모
-- 파일 약 1.27MB · 약 13,860줄. `<script>` 3개 — 첫째 도트 테마, 둘째가 게임 본체(전체가 `(() => { … })()` 즉시 실행 함수), 셋째 sw 등록.
+- 파일 약 1.29MB · 약 14,100줄. `<script>` 3개 — 첫째 도트 테마, 둘째가 게임 본체(전체가 `(() => { … })()` 즉시 실행 함수), 셋째 sw 등록.
 - 주요 상수는 이름 있는 설정 객체 (`DAY_SEC` · `PAT_CFG` · `STAGES` · `REVIEW_CFG` · `EARLY_CFG` …). 게임설계서에 `괄호`로 적혀 있으니 거기서 찾으면 된다.
 - 하루 진행: `update(dt)` (phase `open` → `closing` → `maintenance`) · 영업 시작 `startDay()` · 정비 진입 `enterMaintenance()` · 메인 루프 `loop()`.
 - 문구 사전 `I18N.dict.ko` (2,000줄 근처) · 화면 그리기 `render()` · 배치 `buildLayout()`.
