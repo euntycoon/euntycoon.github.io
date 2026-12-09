@@ -744,6 +744,8 @@
   .mbGoal .gb i{display:block;height:100%;background:linear-gradient(90deg,#8ff0c6,#ffd98a)}
   .mbNote{font-size:11.5px;color:#8c7766;margin:4px 0 8px}
   .m40stock summary{cursor:pointer;padding:2px 0}
+  .m40stock .stkHd{flex:1;min-width:0}
+  .m40stock .chipgo.stkGo{min-height:30px;padding:4px 8px;font-size:11.5px;white-space:nowrap;flex:none}   /* 85단계: 재고 현황 제목 줄 구매 바로가기 */
   .invGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}
   .invGrid .inv{padding:6px 8px;font-size:11.5px}
   .invGrid .inv .nm{display:flex !important;white-space:normal;font-size:12px}
@@ -1077,7 +1079,7 @@
     <div id="shopList"></div></div>
     <div class="bpane" data-bp="retail"><div class="sec" id="secRetail"><span data-i18n="html.55"></span> <span><span data-i18n="html.56"></span></span></div>
     <div id="retailList"></div></div>
-    <div class="bpane" data-bp="drink"><div class="sec" id="secDrink"><span data-i18n="html.57"></span> <span><span data-i18n="html.58"></span> <b class="mDia"></b> <span data-i18n="html.59"></span> <b class="mMoney"></b> <span data-i18n="html.60"></span></span></div>
+    <div class="bpane" data-bp="drink"><div class="sec" id="secDrink"><span data-i18n="html.57"></span> <span><span data-i18n="html.58"></span> <b class="mDia"></b> <span data-i18n="html.59"></span> <b class="mMoney"></b><span data-i18n="html.60"></span></span></div>
     <div id="drinkShop"></div></div>
     <div class="bpane" data-bp="fac"><div class="sec" id="secFac"><span data-i18n="html.61"></span> <span><span data-i18n="html.54"></span> <b class="mMoney"></b>)</span></div>
     <div id="upList"></div></div>
@@ -2210,7 +2212,7 @@ const I18N = {
   "html.3": "(최대)",
   "html.4": "· 팔로워 {$0}명 달성 시 +{$1}%",
   "html.5": "⚡ 사장 행동력 <span class=\"apDots\">{$0}</span> <b>{$1}/{$2}</b> <span style=\"font-size:11px;color:#8c7766\">(매일 아침 회복)</span><br>",
-  "html.6": "<span style=\"font-size:11px;color:#8c7766\">⭐ 평판이 높을수록 반응↑ · 팔로워 {$1}명마다 유입 +{$2}% (최대 +{$3}%)</span></div>",
+  "html.6": "</div>",   // 85단계: 설명 줄 삭제 (사용자 요청)
   "html.7": "<div class=\"si sns\"><div class=\"ic\">{$0}</div><div class=\"info\"><b>{$1}</b><br>⚡{$2}{$3} · 예상 팔로워 +{$4}~{$5}<br><span class=\"use\">{$6}</span></div>",
   "html.8": "<button class=\"btn\" data-post=\"{$0}\" {$1}>업로드</button></div>",
   "html.9": "<div class=\"sec\">🗂️ 최근 게시글</div><div class=\"feed\">{$0}</div>",
@@ -2612,7 +2614,7 @@ const I18N = {
   "html.57": "☕🍪💊 음료 · 간식 · 피로회복제",
   "html.58": "(💎 다이아",
   "html.59": "· 💵 현금",
-  "html.60": "· '구매' → 수량 선택)",
+  "html.60": ")",   // 85단계: '구매' → 수량 선택 삭제
   "html.61": "<img class=\"pxi\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoklEQVR42mO00rL5z4AGjl07wojMx6eGhYGBgWFbjghcwmvKGwZsAJcaJmRFXlPeYNgOsw2XwSzomrE5F2GIzX9kl8D9h6zJSsvmPzpAl0fms2BzMgMDA8PLt58ZGBgYGMSFefEGMBMDhYAF5hx0k9FtRo9SjGj0mmLzHyZorW2LUzNE7RvMWEA3BJdmdMCEnliwRSMuzXAX4Eok6IlsFGAHAMsYaEwlVJUzAAAAAElFTkSuQmCC\" alt=\"\"> 좌석 · 시설 추가",
   "html.62": "🏪 매장 레벨 · 확장",
   "html.63": "닫기",
@@ -2706,6 +2708,7 @@ Object.assign(I18N.dict.ko, {
   "m40.stockDrink": "☕ 서비스 재고",
   "m40.stockRetail": "🛍️ 판촉 제품",
   "m40.stockGo": "🛒 소모품 구매하러 가기",
+  "m85.stockGo": "🛒 구매하러 가기",
   "m40.stockNote": "",   // 79단계: 문구 삭제 (사용자 요청)
   // 🎓 인턴 승급
   "m40.paTitle": "<h2>🎓 디자이너 승급 확인</h2>",
@@ -2843,25 +2846,25 @@ Object.assign(I18N.dict.ko, {
   "m79.c.next": "다음 ▶",
   "m77.c.gift": "<b>🎁 첫 시작 지급 물품</b>을 드려요!{$0}<small>다 쓰면 정비 시간에 🛒 구매에서 채워요</small>",
   "m77.c.goal": "봄결의 하루는 <b>영업(실제 3분)</b> → <b>정비 시간</b> 순서예요.<br>영업 중엔 손님을 <b>상담</b>하고 <b>알맞은 자리로 옮겨</b> 주기만 하면, 시술과 계산은 원장님·직원이 알아서 해요.",
-  "m77.c.tourDoor": "손님은 이 <b>입구</b>로 들어와요 🚪<br><small>첫날은 설명하는 동안 시간이 멈춰 있어요</small>",
+  "m77.c.tourDoor": "손님은 이 <b>입구</b>로 들어와요 🚪",   // 85단계: 아랫줄 삭제
   "m77.c.tourSeat": "들어온 손님은 먼저 <b>대기석</b>에 앉아 상담을 기다려요",
   "m77.c.tourBed": "<b>🫧 샴푸실</b> — 샴푸·클리닉을 하는 곳이에요",
   "m77.c.tourChair": "<b>✂️ 시술석</b> — 커트·드라이·펌·염색 같은 시술을 하는 곳이에요",
-  "m77.c.tourDesk": "<b>카운터</b>에는 원장님이 있어요 👑<br>시술이 끝난 손님은 여기서 계산하고 나가요 💰",
-  "m77.c.icon": "상담 끝! 머리 위 아이콘은 손님이 <b>다음에 갈 자리</b>예요.<br>이 손님이 갈 곳은 <b>{$0}</b>이에요 (초록 링)",
-  "m77.c.flow": "원장님이 시술하는 중이에요 ✂️ 공정이 끝나면 머리 위에 <b>다음 자리 아이콘</b>이 다시 떠요",
-  "m77.c.drag2": "공정이 끝났어요! 이번엔 <b>{$0}</b> 차례예요.<br>아까처럼 손님을 <b>꾹 눌러</b> 끌어다 놓아요 👆",
-  "m77.c.work2": "잘했어요 👍 이게 기본이에요 — <b>?는 탭</b>, <b>아이콘이 뜨면 그 자리로 옮기기</b>.<br>손님이 여럿이면 오래 기다린 손님부터 챙겨요",
+  "m77.c.tourDesk": "<b>카운터</b> — 원장님 자리예요 👑<br>손님이 없을 땐 원장님이 여기서 기다려요",   // 85단계: 안내 문구 다듬기
+  "m77.c.icon": "상담 끝! 머리 위 아이콘은 손님이 <b>다음에 갈 자리</b>예요.<br>이 손님이 갈 곳은 초록 링이 뜬 <b>{$0}</b>이에요",   // 85단계: 안내 문구 다듬기
+  "m77.c.flow": "원장님이 시술하는 중이에요 ✂️ 끝나면 머리 위에 <b>다음 자리 아이콘</b>이 다시 떠요",   // 85단계: 안내 문구 다듬기
+  "m77.c.drag2": "다음 자리 아이콘이 떴어요! 이번엔 <b>{$0}</b> 차례예요.<br>아까처럼 손님을 <b>꾹 눌러</b> 끌어다 놓아요 👆",   // 85단계: 안내 문구 다듬기
+  "m77.c.work2": "잘했어요 👍 이게 기본이에요 — <b>?는 탭</b>, <b>아이콘이 뜨면 그 자리로 옮기기</b>",   // 85단계: 안내 문구 다듬기
   "m77.c.maint2": "<b>📊 매출</b> 탭에서 오늘 번 돈과 <b>📝 손님 리뷰 ★</b>를 확인해요. 실수 없이 빨리 옮길수록 별이 많아요",
   "m77.c.maint3": "<b>🛒 구매</b>에서 약제·소모품을 채우고 시설을 늘려요.<br>재고가 떨어지면 그 시술은 거절돼요(평판 −1)",
   "m77.c.maint4": "준비가 끝나면 아래 <b>▶ 영업 시작</b>으로 다음 날을 열어요! 궁금한 건 언제든 <b>(i)</b>를 눌러 보세요 😊",
   "m77.c.tap": "첫 손님이에요! 머리 위 <b>?</b>는 '상담해 주세요'라는 뜻이에요.<br><b>?</b>를 <b>탭</b>하면 바로 상담이 시작돼요 👆",
   "m77.c.chk": "상담 중이에요 📋 원하는 시술과 순서가 정해지면 머리 위에 <b>다음 자리 아이콘</b>이 떠요",
-  "m77.c.drag": "손님을 <b>꾹 눌러</b> 반짝이는 <b>{$0}</b>(초록 링)까지 끌어다 놓아요 👆<br><small>화면은 한 손가락으로 밀어서 움직여요 · 지금은 시간이 멈춰 있어요</small>",
-  "m77.c.work": "잘했어요! 이제 원장님이 걸어와서 시술해요 ✂️<br>시술이 진행되는 동안 시간이 다시 흘러요",
-  "m77.c.pat": "머리 위 막대는 <b>인내심</b>이에요. 0이 되면 화나서 나가요(평판 −1). 오래 기다린 손님부터 챙겨요!<br><small>아래 ☕ 음료로 달래 줄 수도 있어요</small>",
-  "m77.c.pay": "시술이 다 끝나면 손님이 알아서 카운터에서 <b>계산</b>하고 나가요 💰 매출은 위쪽 📈에 쌓여요<br><small>오늘은 손님이 천천히 지쳐요 — 내일부터는 더 빨라요!</small>",
-  "m77.c.maint": "영업 끝! 지금은 <b>정비 시간</b>이에요. 시간이 흐르지 않으니 천천히 둘러봐요.<br>재고 채우기·채용·확장을 여기서 해요",
+  "m77.c.drag": "손님을 <b>꾹 눌러</b> 반짝이는 <b>{$0}</b>까지 끌어다 놓아요 👆",   // 85단계: 안내 문구 다듬기
+  "m77.c.work": "좋아요! 이제 원장님이 걸어와서 시술해요 ✂️",   // 85단계: 안내 문구 다듬기
+  "m77.c.pat": "머리 위 막대는 <b>인내심</b>이에요. 0이 되면 화나서 나가요(평판 −1). 오래 기다린 손님부터 챙겨요!<br><small>☕ 음료(정비 시간에 🛒 구매)로 달래 줄 수도 있어요</small>",   // 85단계: 안내 문구 다듬기
+  "m77.c.pay": "첫 계산이에요! 💰 시술이 끝난 손님은 알아서 <b>카운터</b>에서 계산하고 나가요. 매출은 위쪽 📈에 쌓여요",   // 85단계: 안내 문구 다듬기
+  "m77.c.maint": "영업 끝! 지금은 <b>정비 시간</b>이에요.<br>재고 채우기·채용·확장을 여기서 해요",
   "m77.c.ok": "알겠어요",
   "m77.c.skip": "안내 끄기",
   "m77.k.bed": "🫧 샴푸대", "m77.k.clinic": "🌿 클리닉대", "m77.k.chair": "✂️ 시술석", "m77.k.spot": "🪑 보조대기석", "m77.k.mk": "💄 자리", "m77.k.dress": "👗 탈의실", "m77.k.seat": "대기석",
@@ -2894,7 +2897,7 @@ Object.assign(I18N.dict.ko, {
   "m40.mgCutT": "✂️ 커트 라인 맞추기",
   "m40.mgFor": "#{$0} 손님 · {$1}",
   "m40.mgDyeHow": "주문 컬러와 똑같이! 튜브를 눌러 섞고 <b>도포</b>",
-  "m40.mgCutHow": "가위가 <b>분홍 점선</b>(목표 기장)에 왔을 때 탭!",
+  "m40.mgCutHow": "가위가 <b>분홍 점선</b>에 왔을 때 탭!",
   "m40.mgOrder": "주문",
   "m40.mgBowl": "볼",
   "m40.mgMatch": "일치",
@@ -2927,7 +2930,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "84단계 · 테스트 버전",
+  "m41.cvVer": "85단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4448,7 +4451,7 @@ function hsPartsHtml(match, pose, variety, sb, base){
     row("m82.pVar", [], variety, 5) +
     row("m82.pSkill", [], sb, 5) +
     `<div class="hsPr sum"><span>${T$("m82.pSum")}</span><b>${Math.round(base)}<small> / 100</small></b></div>` +
-    `<div class="hsPnote">${T$("m82.pNote")}</div></div>`;
+    (T$("m82.pNote") ? `<div class="hsPnote">${T$("m82.pNote")}</div>` : '') + `</div>`;
 }
 function hsClick(e){
   const b = e.target.closest('[data-hs]'); if (!b || b.disabled || !hs) return;
@@ -11447,10 +11450,11 @@ function stockCard(){
   const emp = its.filter(it => !has(it.id)).length;
   const low = its.filter(it => { const v = inv[it.id]; return has(it.id) && (it.uses === 1 ? v.stock <= 2 : v.stock <= 0 && v.cur <= it.uses * 0.25); }).length;
   const sub = emp ? `<b class="neg">${T$("m40.stockEmpty", [emp])}</b>` : low ? T$("m40.stockLow", [low]) : T$("m40.stockOk");
-  return `<details class="card m40stock"${emp || low ? ' open' : ''}><summary><b>${T$("m40.stockHd")}</b> <small class="keep">${sub}</small></summary>` +
+  return `<details class="card m40stock"${emp || low ? ' open' : ''}><summary><span class="stkHd"><b>${T$("m40.stockHd")}</b> <small class="keep">${sub}</small></span>` +
+    goChip('buy', T$("m85.stockGo"), 'stkGo' + (emp ? ' warnc' : ''), 'items') + `</summary>` +   // 🛒 85단계: 구매 바로가기를 제목 줄로 (사용자 요청)
     `<div class="invGrid">${invHtml()}</div>` +
     kv(T$("m40.stockDrink"), stockTxt()) + kv(T$("m40.stockRetail"), RETAILS.map(r => `${r.icon}${retailStock[r.id]}`).join(' ')) +
-    T$("m40.stockNote") + goChip('buy', T$("m40.stockGo"), emp ? 'warnc' : '', 'items') + `</details>`;
+    T$("m40.stockNote") + `</details>`;
 }
 let menuSeenN = -1;
 const menuUnlockN = () => SERVICES.filter(s => (!s.mk || mkOpen()) && isUnlocked(s)).length;
@@ -12331,14 +12335,14 @@ Object.assign(I18N.dict.ko, {
   "CH.7l": "피날레 조건: 매장 Lv.10 달성 (누적 시술 25,000회 · 평판 990)",
   "CH.77": "다음 장은 마지막 확장(💅 페디 스파)을 마치면 시작돼요",
   "m72.chipGo": "🎤 헤어쇼 출전 가능",
-  "m82.steps": "<div class=\"hsSteps\"><div><i>1</i><span><b>스타일링 · 30초</b><br>주제에 맞게 모델 3명의 헤어·컬러·의상을 골라요</span></div><div><i>2</i><span><b>런웨이 · 3번</b><br>모델의 발이 조명 원 가운데에 올 때 포즈 탭!</span></div><div><i>3</i><span><b>심사</b><br><b>90점</b> 이상 우승 · <b>75점</b> 이상 입상</span></div></div><div class=\"hsPts\">배점 · 주제 <b>60</b> · 포즈 <b>30</b> · 헤어 다양성 <b>5</b> · 디자이너 실력 <b>5</b></div>",
-  "m82.styleTip": "💡 맞는 보기 1칸 = 약 7점 · 모델 3명 헤어를 모두 다르게 하면 +5",
-  "m82.pTheme": "주제 맞춤 ({$0}/9칸)",
+  "m82.steps": "<div class=\"hsSteps\"><div><i>1</i><span><b>스타일링 · 30초</b><br>주제에 맞게 모델 3명의 헤어·컬러·의상을 골라요</span></div><div><i>2</i><span><b>런웨이 · 3번</b><br>모델이 조명 원 가운데에 올 때 포즈 탭!</span></div><div><i>3</i><span><b>심사</b><br><b>90점</b> 이상 우승 · <b>75점</b> 이상 입상</span></div></div><div class=\"hsPts\">배점 · 주제 <b>60</b> · 포즈 <b>30</b> · 헤어 다양성 <b>5</b> · 디자이너 실력 <b>5</b></div>",
+  "m82.styleTip": "💡 모델 3명 헤어를 모두 다르게 하면 +5",
+  "m82.pTheme": "주제 맞춤",   // 85단계: (n/9칸) 삭제
   "m82.pPose": "포즈 (평균 {$0}점 × 0.3)",
-  "m82.pVar": "헤어 다양성 (3명 모두 다르면 5 · 2종이면 2)",
+  "m82.pVar": "헤어 다양성",   // 85단계: 괄호 설명 삭제
   "m82.pSkill": "디자이너 실력",
   "m82.pSum": "합계",
-  "m82.pNote": "심사위원 3명이 합계에서 ±3점 안으로 채점 → 세 점수의 평균이 최종 점수",
+  "m82.pNote": "",   // 85단계: 문구 삭제 (사용자 요청)
   "m72.chipWait": "🎤 다음 헤어쇼 D-{$0}",
   "m72.chipPrice": "💰 가격 인상 가능 (등급 {$0})",
   "m72.title": "<h2>🎤 K-뷰티 헤어쇼 · 살롱 부문</h2>",
@@ -12357,7 +12361,7 @@ Object.assign(I18N.dict.ko, {
   "m72.fit": "의상",
   "m72.toStage": "무대로 ▶",
   "m72.timeLeft": "⏱ {$0}초",
-  "m72.walkHow": "모델의 <b>발</b>이 <b>조명 원 가운데</b>에 오면 탭!",
+  "m72.walkHow": "모델이 <b>조명 원 가운데</b>에 오면 탭!",
   "m72.pose": "📸 포즈!",
   "m72.walkN": "런웨이 {$0} / 3",
   "m72.hitP": "완벽한 포즈! +{$0}",
