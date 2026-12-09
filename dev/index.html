@@ -2952,7 +2952,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "91단계 · 테스트 버전",
+  "m41.cvVer": "92단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -5516,7 +5516,7 @@ const mgrOn = () => managers.find(m => m.present && !m.fired && !m.leaving);
 const REST_CFG = { on: true };
 const restNow = () => REST_CFG.on && REST_T.length > 0 && phase === 'open' && !customers.length && !payQ.length;
 const restTile = i => i >= 0 && REST_T.length ? REST_T[i % REST_T.length] : null;
-// 💅 91단계: 네일 아티스트는 쉴 때 빈 네일 테이블의 손님 의자에 앉아 쉬어요 (손님이 오면 바로 일어나 비켜 줌 · 빈 의자가 모자라면 예전 대기 자리)
+// 💅 91단계 · 92단계: 네일 아티스트는 쉴 때 빈 네일 테이블의 작업 자리(아티스트 자리)에 테이블을 보고 앉아 쉬어요 (손님이 그 테이블에 오면 일어남 · 빈 테이블이 모자라면 예전 대기 자리)
 const NAIL_REST = { on: true };
 function nailRestSeat(s){
   if (!NAIL_REST.on || !s.nail || !s.mk || s.role !== 'designer' || !NAILSEATS.length) return null;
@@ -5529,9 +5529,9 @@ function nailRestSeat(s){
 function restPose(s){
   const still = !s.task && !s.moving && !(s.path && s.path.length);
   const rs = still ? REST_SEATS.find(r => Math.abs(s.x - r.pos.x) < 0.05 && Math.abs(s.y - r.pos.y) < 0.05) : null;
-  const ns = !rs && still && s.nail && NAIL_REST.on ? NAILSEATS.find(p => !p.cust && Math.abs(s.x - p.pos.x) < 0.05 && Math.abs(s.y - p.pos.y) < 0.05) : null;   // 💅 91단계
+  const ns = !rs && still && s.nail && NAIL_REST.on ? NAILSEATS.find(p => !p.cust && Math.abs(s.x - p.work[0] - 0.5) < 0.05 && Math.abs(s.y - p.work[1] - 0.5) < 0.05) : null;   // 💅 92단계: 작업 자리에서 테이블을 보고 앉음
   if (rs){ s.pose = 'sit'; s.restBack = rs.back; s.restSide = rs.side; }
-  else if (ns){ s.pose = 'sit'; s.restBack = false; s.restSide = 0; }
+  else if (ns){ s.pose = 'sit'; s.restBack = true; s.restSide = 0; }
   else if (s.pose === 'sit'){ s.pose = 'stand'; s.restBack = false; s.restSide = 0; }
 }
 // 19단계: 계산 분담 설정 — wait: 손님이 카운터에서 이 시간(초) 기다려도 사장님·매니저가 못 오면 직원이 계산 · slow: 직원 계산 시간 배율
@@ -6635,8 +6635,8 @@ function schedule(){
   const restOn = restNow(), restL = restOn ? staff.filter(x => !x.mk && x.present && !x.fired && !x.leaving) : [];
   for (const s of staff){
     if (!s.present || s.leaving || s.fired || s.task || s.path.length) continue;
-    const np = nailRestSeat(s);   // 💅 91단계: 네일 아티스트는 쉴 때 빈 네일 손님 의자에 앉아요
-    if (np){ if (Math.abs(s.x - np.pos.x) > 0.05 || Math.abs(s.y - np.pos.y) > 0.05) goTo(s, np.acc, { snap: np.pos }); continue; }
+    const np = nailRestSeat(s);   // 💅 92단계: 네일 아티스트는 쉴 때 빈 네일 테이블의 작업 자리(아티스트 자리)에 앉아요
+    if (np){ if (Math.floor(s.x) !== np.work[0] || Math.floor(s.y) !== np.work[1]) goTo(s, np.work); continue; }
     const ri = restOn && !s.mk ? restL.indexOf(s) : -1, rs = ri >= 0 ? REST_SEATS[ri] : null;   // 🪑 79단계: 먼저 쉬는 직원부터 의자·소파에 앉아요
     if (rs){ if (Math.abs(s.x - rs.pos.x) > 0.05 || Math.abs(s.y - rs.pos.y) > 0.05) goTo(s, rs.t, { snap: rs.pos }); continue; }
     const tgt = ri >= 0 ? restTile(ri - REST_SEATS.length) || s.idle : s.idle;   // 🚚 70단계: 손님이 없으면 직원실에서 쉬어요
@@ -7296,7 +7296,7 @@ function drawRoom(){
     const name = { staff: T$("m70.staff"), locker: T$("m70.locker"), mk: T$("drawRoom.3"), fit: T$("m70.fit"), nail: T$("nail.room") }[k];
     const c = { staff: 'rgba(140,100,50,0.85)', locker: 'rgba(80,100,120,0.85)', mk: 'rgba(180,60,120,0.85)', fit: 'rgba(120,70,170,0.9)', nail: 'rgba(120,70,180,0.9)' }[k];
     if ((k === 'locker' && y1 - y0 < 2) || (k === 'fit' && open)) continue;   // 탈의실은 부스에 이름이 있어요
-    lbl(name + (open ? '' : ' ' + T$("m70.soon")), k === 'mk' && open ? RX + 3.5 : RX + (W - RX) / 2, k === 'staff' || k === 'locker' ? y0 + 1.55 : y1 + 0.2, c, 10);
+    lbl(name + (open ? '' : ' ' + T$("m70.soon")), k === 'mk' && open ? RX + 3.5 : k === 'nail' && open ? RX + 5 : RX + (W - RX) / 2, k === 'staff' || k === 'locker' ? y0 + 1.55 : y1 + 0.2, c, 10);
   }
   const p0 = PAY_TILES[0];
   poly([iso(p0[0]+0.15, p0[1]+0.15), iso(p0[0]+0.85, p0[1]+0.15), iso(p0[0]+0.85, p0[1]+0.85), iso(p0[0]+0.15, p0[1]+0.85)], 'rgba(200,164,106,0.25)', 'rgba(176,138,74,0.7)');
