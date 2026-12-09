@@ -2,3 +2,5 @@ g*.html
 out_*.jsonl
 log_*.txt
 *.png
+save_*.json
+snaps_*/
