@@ -2952,7 +2952,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "93단계 · 테스트 버전",
+  "m41.cvVer": "94단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3428,7 +3428,7 @@ function addPedi(){
     box(x + 0.1, y + 0.12, 0.8, 0.76, 8, 10, '#b9a2e0'); box(x + 0.1, y + 0.08, 0.8, 0.16, 30, 18, '#a58bd6');
   });
   const p = { kind: 'pedi', idx: i, x, y, pos: { x: x + 0.5, y: y + 0.4 }, acc: NAIL_CFG.pediWall ? [x, y + 1] : [x, y - 1], work: [x, y + 1], cust: null, f };
-  addDeco(x + y + 1.9, () => artStool(x, y + 1));   // 💅 93단계: 아티스트 의자   // 70단계: 벽에 붙은 페디는 앞쪽으로 드나듦
+  addDeco(x + y + 1.9, () => artStool(x, y + 1, 0));   // 💅 93단계: 아티스트 의자   // 70단계: 벽에 붙은 페디는 앞쪽으로 드나듦
   PEDISEATS.push(p); return p;
 }
 // 💄 30단계: 메이크업 디자이너가 그날 '프리랜서(인센티브제)'인지 — 기본급 기간이면 예약 없어도 정상 출근 · 프리랜서 전환 후엔 예약이 있을 때만 자율 출퇴근
@@ -3638,8 +3638,10 @@ function shelfTileDraw(x, y){
 }
 // 일반 대기석 (옆을 보는 1인 소파 · 등받이는 가벽 쪽, 손님은 시술석 쪽(화면 오른쪽)을 봐요)
 // 💅 93단계: 네일·페디 아티스트 의자 (작업 자리 · 동그란 분홍 쿠션 스툴) — 아티스트는 앉아서 일하고 앉아서 쉼
-function artStool(x, y){
+const ART_DY = -0.4;   // 💅 94단계: 아티스트 의자·앉은 위치를 테이블(손님) 쪽으로 당김 (칸 단위)
+function artStool(x, y, dy = ART_DY){
   if (!PX.on) return box(x + 0.3, y + 0.45, 0.4, 0.3, 10, 0, '#e8a0b8');
+  y += dy;
   const q = iso(x + 0.5, y + 0.78, 0); ctx.fillStyle = '#8a6a8a'; ctx.fillRect(Math.round(q.x) - 7, Math.round(q.y) - 10, 2, 10); ctx.fillRect(Math.round(q.x) + 5, Math.round(q.y) - 10, 2, 10); ctx.fillRect(Math.round(q.x) - 1, Math.round(q.y) - 10, 2, 9);
   wbox(x + 0.3, y + 0.5, x + 0.7, y + 0.72, 10, '#f6c2d4', '#c77f9b');
 }
@@ -5538,6 +5540,7 @@ function restPose(s){
   const still = !s.task && !s.moving && !(s.path && s.path.length);
   const rs = still ? REST_SEATS.find(r => Math.abs(s.x - r.pos.x) < 0.05 && Math.abs(s.y - r.pos.y) < 0.05) : null;
   const ns = !rs && s.nail && NAIL_REST.on && !s.moving && !(s.path && s.path.length) ? NAILSEATS.concat(PEDISEATS).find(p => Math.abs(s.x - p.work[0] - 0.5) < 0.05 && Math.abs(s.y - p.work[1] - 0.5) < 0.05) : null;   // 💅 92단계: 작업 자리에서 테이블을 보고 앉음 · 93단계: 일할 때도 의자에 앉아서
+  s.artSit = !!ns && !rs && ns.kind === 'nail';   // 페디는 의자 앞 족욕기 때문에 그대로
   if (rs){ s.pose = 'sit'; s.restBack = rs.back; s.restSide = rs.side; }
   else if (ns){ s.pose = 'sit'; s.restBack = true; s.restSide = 0; }
   else if (s.pose === 'sit'){ s.pose = 'stand'; s.restBack = false; s.restSide = 0; }
@@ -9110,7 +9113,7 @@ function drawPersonPX(p){
   const seatSide = p.loc === 'seat' && p.seat != null && SEATS[p.seat] && SEATS[p.seat].side;   // 🚚 70단계: 일반 대기석도 옆을 보고 앉음 (시술석 쪽)
   const sideSit = sitBack && (p.loc === 'chair' || p.loc === 'spot' || seatSide);   // 🪞 62단계: 시술석·보조대기석은 옆을 보고 앉음
   if (p.role && p.pose === 'sit' && p.restSide){ view = 's'; pose = 'sit_side'; sideL = p.restSide > 0; }   // 🪑 79단계: 직원실 탁자 의자
-  else if (p.pose === 'sit' && sideSit){ view = 's'; pose = 'sit_side'; const ch = p.loc === 'chair' ? chairOf(p) : null; sideL = !!(ch && ch.sd < 0); }   // 🚚 70단계: 보조대기석은 오른쪽 벽을 봐요
+  else if (p.pose === 'sit' && sideSit){ view = 's'; pose = 'sit_side'; const ch = p.loc === 'chair' ? chairOf(p) : null, bs = p.loc === 'seat' && p.seat != null && SEATS[p.seat] && SEATS[p.seat].beauty; sideL = !!(ch && ch.sd < 0) || !!bs; }   // 💄💅 94단계: 뷰티 대기석은 방 쪽(화면 왼쪽)을 봄 — 가벽(벽)을 보던 문제   // 🚚 70단계: 보조대기석은 오른쪽 벽을 봐요
   else if (p.pose === 'sit'){ view = sitBack ? 'b' : 'f'; pose = sitBack ? 'sit_back' : 'sit_front'; }
   else if (view === 'sR' || view === 'sL'){ sideL = view === 'sL'; view = 's'; pose = 'side'; }
   else if (p.moving){ const fr = Math.floor((now * 7 + (p.id || 0) * 0.37) % 4); pose = (view === 'b' ? 'back' : 'front') + ['_w1', '', '_w2', ''][fr]; }
@@ -9119,7 +9122,7 @@ function drawPersonPX(p){
   const sh = PXA.poses[pose].sh;
   const wash = p.role && p.pose !== 'sit' && !p.moving && ((p.y < WASH_Y - 0.05 && p.x < 9.5) || CLINICS.some(c => Math.abs(p.x - (c.work[0] + 0.5)) < 0.3 && Math.abs(p.y - (c.work[1] + 0.5)) < 0.3));   // 🌿 79단계: 클리닉도 세면대 바로 뒤에 붙어서 감겨 줌   // 🚚 70단계: 샴푸실(x 0~8)에서만   // 🫧 샴푸대 위쪽 통로: 세면볼 바로 뒤에 붙어서 감겨 줌
   const sdx = pose === 'sit_side' ? PX_SIDE.sitDx * (sideL ? -1 : 1) : 0;   // 🪞 62단계: 앉은 옆모습은 의자 좌석에 맞춰 살짝 이동
-  const x0 = s.x - 12 * PXK + sdx, y0 = s.y - 31 * PXK + (pose === 'sit_side' ? PX_SIDE.sitDy : p.pose === 'sit' ? (sitBack ? 10 : 14) : 0) + (wash ? 0.95 * PX.TS : 0);
+  const x0 = s.x - 12 * PXK + sdx, y0 = s.y - 31 * PXK + (pose === 'sit_side' ? PX_SIDE.sitDy : p.pose === 'sit' ? (sitBack ? 10 : 14) : 0) + (wash ? 0.95 * PX.TS : 0) + (p.role && p.pose === 'sit' && p.artSit ? ART_DY * PX.TS : 0);   // 💅 94단계: 네일·페디 아티스트는 테이블 쪽으로 당겨 앉음
   ctx.globalAlpha = p.alpha ?? 1;
   if (p.pose !== 'sit') ellipse(s.x, s.y, 13, 4.5, 'rgba(0,0,0,0.14)');
   if (sideL){ ctx.save(); ctx.translate(s.x + sdx, 0); ctx.scale(-1, 1); ctx.translate(-(s.x + sdx), 0); pxBlit(cvs, x0, y0); ctx.restore(); }
