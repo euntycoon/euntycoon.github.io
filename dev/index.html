@@ -2818,7 +2818,7 @@ Object.assign(I18N.dict.ko, {
   "m80.earlyBtn": "🌙 조기 퇴근",
   "m80.earlySub": "손님 없음",
   "m80.earlyMsg": "🌙 <b>조기 퇴근</b> — 남은 손님·예약이 없어 오늘 영업을 일찍 마쳤어요.",
-  "m86.head": "<div class=\"svHead\">🤖 자동 영업 <span>(💎로 산 날만큼 영업 시간을 직원들이 상담·손님 이동까지 알아서 해요 · 정비는 직접 · 자동인 날은 리뷰·미니게임 없음 · 팁·판촉 확률 절반 · '내일 자동'이 ON이면 영업을 시작할 때 1일씩 써요)</span></div>",
+  "m86.head": "<div class=\"svHead\">🤖 자동 영업 <span>(💎로 산 날만큼 영업 시간을 직원들이 상담·손님 이동까지 알아서 해요 · 정비는 직접 · 자동인 날은 리뷰·미니게임 없음 · 팁·판촉 확률 절반 · 평판은 조금 덜 오르고 시술 매출 5%↓ · '내일 자동'이 ON이면 영업을 시작할 때 1일씩 써요)</span></div>",
   "m86.lock": "<div class=\"use\" style=\"margin:0 2px 10px\">🔒 스토리 1장(인턴 채용)을 끝내면 열려요</div>",
   "m86.buy": "<button class=\"btn autoT\" type=\"button\" data-adbuy=\"{$0}\" {$1}>{$2}일<br><small>💎{$3}</small></button>",
   "m86.next": "<button class=\"btn autoT adNx {$0}\" type=\"button\" data-adnext=\"1\">내일 자동 {$1}<br><small>보유 {$2}일</small></button>",
@@ -2941,7 +2941,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "86단계 · 테스트 버전",
+  "m41.cvVer": "87단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -5871,8 +5871,9 @@ function checkout(c){
       game.monthFvN++; game.monthFvDisc += fvDisc;
       if (dayStats){ dayStats.fvN = (dayStats.fvN || 0) + 1; dayStats.fvDisc = (dayStats.fvDisc || 0) + fvDisc; }
     }
+    if (adAutoOn() && AUTO_DAY.revMul !== 1 && !c.autoCut){ c.autoCut = true; c.price = Math.round(c.price * AUTO_DAY.revMul / 1000) * 1000; }   // 🤖 87단계: 자동 영업인 날 결제 금액
     game.money += c.price;
-    const repUp = Math.random() < repGainP() ? 1 : 0; game.rep += repUp;   // 27단계: 평판 체감·상한
+    const repUp = Math.random() < repGainP() * (adAutoOn() ? AUTO_DAY.repMul : 1) ? 1 : 0; game.rep += repUp;   // 27단계: 평판 체감·상한 · 🤖 87단계: 자동 영업인 날 평판 오를 확률 ×repMul
     game.totalRev += c.price; game.monthRev += c.price;
     const byBoss = c.payDesigner === boss;
     if (c.mk && !c.nail) game.mkServed = (game.mkServed || 0) + 1;   // 👰 30단계: 본식 해금 기준 (누적 메이크업 손님)
@@ -6192,8 +6193,8 @@ const CTRL_CFG = { drag: true, autoBtn: false, stallH: 1, hitR: 34, dropR: 46 };
 const adAutoOn = () => !!(game.autoUntil && day <= game.autoUntil);
 // 🤖 86단계: 💎 자동 영업 (12/9 사용자 결정 '하루 💎2 · 리뷰·미니게임 없음 · 팁 확률 절반 · 판촉 확률 절반 · 1장 이후')
 //  · 구매 › ☕ 서비스 맨 위에서 산 날(game.autoBank)을 '내일 자동'(game.autoNext)이 ON이면 영업 시작 때 1일씩 써서 그날 game.autoUntil = day
-//  · packs: [일, 💎] · tipMul·retailMul: 자동인 날 팁·판촉 판매 확률 배율 · need: 이 장을 끝내야 열림 (스토리를 안 하면 noStoryDay일차부터)
-const AUTO_DAY = { on: true, packs: [[1, 2], [3, 5], [7, 10]], tipMul: 0.5, retailMul: 0.5, need: 'ch1', noStoryDay: 3 };
+//  · packs: [일, 💎] · tipMul·retailMul: 자동인 날 팁·판촉 판매 확률 배율 · 87단계 repMul: 평판 오를 확률 배율 · revMul: 시술 결제 금액 배율 · need: 이 장을 끝내야 열림 (스토리를 안 하면 noStoryDay일차부터)
+const AUTO_DAY = { on: true, packs: [[1, 2], [3, 5], [7, 10]], tipMul: 0.5, retailMul: 0.5, repMul: 0.9, revMul: 0.95, need: 'ch1', noStoryDay: 3 };
 const autoDayOk = () => { const S = game.story; return S && S.started ? (S.done || []).includes(AUTO_DAY.need) : day >= AUTO_DAY.noStoryDay; };
 const autoDayNext = () => AUTO_DAY.on && !!game.autoNext && (game.autoBank || 0) > 0 && autoDayOk();   // 📺 추후: 광고 보상 n일 자동 플레이 (game.autoUntil = day + n - 1)
 const fullAuto = () => autoMode || bossAuto || adAutoOn();            // 손님 이동까지 전부 자동 (자동 모드 · 1일/30일 스킵 · 광고 자동 플레이)
