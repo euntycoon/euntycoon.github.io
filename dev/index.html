@@ -2952,7 +2952,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "92단계 · 테스트 버전",
+  "m41.cvVer": "93단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3418,6 +3418,7 @@ function addNailTable(){
     box(x + 0.08, ty + 0.1, 0.84, 0.6, 4, 20, '#fffaf6'); box(x + 0.55, ty + 0.18, 0.3, 0.28, 8, 25, '#d9d4f0');
   });
   const p = { kind: 'nail', idx: i, x, y: cy, pos: { x: x + 0.5, y: cy + 0.55 }, acc: [x, cy - 1], work: [x, ty + 1], cust: null, f };
+  addDeco(x + ty + 1.9, () => artStool(x, ty + 1));   // 💅 93단계: 아티스트 의자
   NAILSEATS.push(p); return p;
 }
 function addPedi(){
@@ -3426,7 +3427,8 @@ function addPedi(){
     if (PX.on && pxOk('f:페디 체어:back')){ const p = iso(x + 0.5, y + 1.18); pxDraw('f:페디 체어:back', p.x, p.y); return; }
     box(x + 0.1, y + 0.12, 0.8, 0.76, 8, 10, '#b9a2e0'); box(x + 0.1, y + 0.08, 0.8, 0.16, 30, 18, '#a58bd6');
   });
-  const p = { kind: 'pedi', idx: i, x, y, pos: { x: x + 0.5, y: y + 0.4 }, acc: NAIL_CFG.pediWall ? [x, y + 1] : [x, y - 1], work: [x, y + 1], cust: null, f };   // 70단계: 벽에 붙은 페디는 앞쪽으로 드나듦
+  const p = { kind: 'pedi', idx: i, x, y, pos: { x: x + 0.5, y: y + 0.4 }, acc: NAIL_CFG.pediWall ? [x, y + 1] : [x, y - 1], work: [x, y + 1], cust: null, f };
+  addDeco(x + y + 1.9, () => artStool(x, y + 1));   // 💅 93단계: 아티스트 의자   // 70단계: 벽에 붙은 페디는 앞쪽으로 드나듦
   PEDISEATS.push(p); return p;
 }
 // 💄 30단계: 메이크업 디자이너가 그날 '프리랜서(인센티브제)'인지 — 기본급 기간이면 예약 없어도 정상 출근 · 프리랜서 전환 후엔 예약이 있을 때만 자율 출퇴근
@@ -3635,6 +3637,12 @@ function shelfTileDraw(x, y){
   }
 }
 // 일반 대기석 (옆을 보는 1인 소파 · 등받이는 가벽 쪽, 손님은 시술석 쪽(화면 오른쪽)을 봐요)
+// 💅 93단계: 네일·페디 아티스트 의자 (작업 자리 · 동그란 분홍 쿠션 스툴) — 아티스트는 앉아서 일하고 앉아서 쉼
+function artStool(x, y){
+  if (!PX.on) return box(x + 0.3, y + 0.45, 0.4, 0.3, 10, 0, '#e8a0b8');
+  const q = iso(x + 0.5, y + 0.78, 0); ctx.fillStyle = '#8a6a8a'; ctx.fillRect(Math.round(q.x) - 7, Math.round(q.y) - 10, 2, 10); ctx.fillRect(Math.round(q.x) + 5, Math.round(q.y) - 10, 2, 10); ctx.fillRect(Math.round(q.x) - 1, Math.round(q.y) - 10, 2, 9);
+  wbox(x + 0.3, y + 0.5, x + 0.7, y + 0.72, 10, '#f6c2d4', '#c77f9b');
+}
 function sideSeatDraw(x, y, rev = false){   // rev: 💄💅 89단계 뷰티 대기석 (등받이가 반대쪽 · 분홍)
   if (!PX.on) return box(x + 0.1, y + 0.2, 0.8, 0.7, 12, 0, rev ? '#d98aa8' : '#a8714a');
   wbox(x + 0.1, y + 0.16, x + 0.92, y + 0.3, 24, rev ? '#d895ad' : '#b98157', rev ? '#a8607c' : '#8a5a39');    // 팔걸이 (안쪽)
@@ -5529,7 +5537,7 @@ function nailRestSeat(s){
 function restPose(s){
   const still = !s.task && !s.moving && !(s.path && s.path.length);
   const rs = still ? REST_SEATS.find(r => Math.abs(s.x - r.pos.x) < 0.05 && Math.abs(s.y - r.pos.y) < 0.05) : null;
-  const ns = !rs && still && s.nail && NAIL_REST.on ? NAILSEATS.find(p => !p.cust && Math.abs(s.x - p.work[0] - 0.5) < 0.05 && Math.abs(s.y - p.work[1] - 0.5) < 0.05) : null;   // 💅 92단계: 작업 자리에서 테이블을 보고 앉음
+  const ns = !rs && s.nail && NAIL_REST.on && !s.moving && !(s.path && s.path.length) ? NAILSEATS.concat(PEDISEATS).find(p => Math.abs(s.x - p.work[0] - 0.5) < 0.05 && Math.abs(s.y - p.work[1] - 0.5) < 0.05) : null;   // 💅 92단계: 작업 자리에서 테이블을 보고 앉음 · 93단계: 일할 때도 의자에 앉아서
   if (rs){ s.pose = 'sit'; s.restBack = rs.back; s.restSide = rs.side; }
   else if (ns){ s.pose = 'sit'; s.restBack = true; s.restSide = 0; }
   else if (s.pose === 'sit'){ s.pose = 'stand'; s.restBack = false; s.restSide = 0; }
