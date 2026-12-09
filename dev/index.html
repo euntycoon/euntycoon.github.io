@@ -967,6 +967,7 @@
   .rvRule{font-size:11.5px;color:#8c7766;margin-top:2px} .rvRule summary{cursor:pointer;width:max-content}
   .rvWk{margin-top:8px;padding:7px 9px;border-radius:10px;background:#f1eaff;border:1px solid #c9b3f2;font-size:12.5px;color:#4c3480}
 .btn.adBtn{background:#6a4fc0;color:#fff;border:1px solid #4e3a94;font-weight:bold}.btn.adBtn b{color:#ffe27a}
+.adCnt{margin:-2px 0 8px;font-size:12px;color:#5a4690;text-align:center}.adCnt b{color:#6a4fc0}.adCnt.got{color:#3d6a35}
 .adDay{margin:6px 0 8px}.adDay .btn{width:100%;padding:9px 6px;font-size:14px}.adDay.got{background:#eef8ec;border:1px solid #b9dcb0;border-radius:10px;padding:7px 10px;font-size:13px;color:#3d6a35;text-align:center}
 .adRescue{background:#fff6e0;border:1px solid #e8c77a;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13px;line-height:1.5}
 </style>
@@ -2831,6 +2832,10 @@ Object.assign(I18N.dict.ko, {
   "m86.start": "🤖 오늘은 자동 영업이에요 — 직원들이 알아서 해요 (남은 자동 {$0}일)",
   "m86.chip": "🤖 자동 영업",
   "m86.lbl": " · 🤖자동",
+  "m89.cnt": "<div class=\"adCnt\">📺 오늘 광고 <b>{$0} / {$1}</b> · {$1}번 보면 💎{$2} 보너스</div>",
+  "m89.cntGot": "<div class=\"adCnt got\">📺 오늘 광고 보너스 💎{$0} 받았어요 (내일 다시)</div>",
+  "m89.toastN": "📺 오늘 광고 {$0} / {$1} — {$2}번 더 보면 💎{$3}",
+  "m89.toastGot": "📺 오늘 광고 {$0}번! 보너스 💎{$1} (보유 💎{$2})",
   "m88.simAd": "📺 (테스트) 광고 시청 완료로 처리했어요",
   "m88.adFail": "📺 광고를 끝까지 보지 않아 보상이 없어요",
   "m88.dayBtn": "<div class=\"adDay\"><button class=\"btn adBtn\" data-ad=\"day\">📺 광고 보고 오늘 매출 1.5배 <b>+{$0}</b></button></div>",
@@ -2954,7 +2959,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "88단계 · 테스트 버전",
+  "m41.cvVer": "89단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4463,7 +4468,7 @@ function hsResult(){
     `<div class="hsJ">${judges.map((v, i) => `<div>${T$("m72.judge", [i + 1])}<b>${v}</b></div>`).join('')}</div>` +
     T$("m72.res", [score, gt]) + hsPartsHtml(match, pose, variety, sb, base) +
     T$("m72.reward", [R.rep, R.fol, R.dia ? T$("m72.rewardDia", [R.dia]) : '']) +
-    (AD_CFG.hsAgain && !H.free ? `<div class="mgFoot" style="margin-top:6px"><button class="btn adBtn big" data-hs="again">${T$("m88.hsAgain")}</button></div>` : '') +   // 📺 88단계
+    (AD_CFG.hsAgain && !H.free ? `<div class="mgFoot" style="margin-top:6px"><button class="btn adBtn big" data-hs="again">${T$("m88.hsAgain")}</button></div>` + adCntHtml() : '') +   // 📺 88단계
     `<div class="mgFoot" style="margin-top:6px"><button class="btn go big" data-hs="close">${T$("m72.done")}</button></div>`;
   updateHud();
 }
@@ -10382,26 +10387,38 @@ function requestAdCutBuild(){
 //  showRewardAd(종류, 보상함수): 광고를 끝까지 보면 보상함수 실행 · 횟수 제한 없음 (12/9 사용자 결정)
 //  앱 포장(AdMob 연결) 전에는 sim = true → 누르면 바로 '시청 완료'로 처리 (테스트용 · 출시 전 false)
 //  AdMob 연결: 앱 쪽에서 window.AdBridge.showRewarded(종류, 끝까지 봤으면 true 콜백)를 만들어 주면 자동으로 그쪽을 씀
-const AD_CFG = { sim: true, dayMul: 0.5, hsAgain: true, rescue: true, rescueRound: 100000 };
+const AD_CFG = { sim: true, dayMul: 0.5, hsAgain: true, rescue: true, rescueRound: 100000,
+  bonusN: 3, bonusDia: 5 };   // 🎁 89단계: 하루(게임 날짜)에 광고를 3번 보면 💎5 · 하루 1번 (12/9 사용자 결정) · 기록 game.adToday = { d 날짜, n 본 횟수, got 받음 }
+// 🎁 89단계: 광고를 끝까지 볼 때마다 오늘 횟수 +1 → 3번째에 💎5 (하루 1번)
+const adToday = () => { const A = game.adToday; return A && A.d === day ? A : { d: day, n: 0, got: false }; };
+function adCount(){
+  const A = game.adToday = adToday(); A.n++;
+  if (!A.got && A.n >= AD_CFG.bonusN){ A.got = true; game.dia += AD_CFG.bonusDia; updateHud(); setTimeout(() => toast(T$("m89.toastGot", [A.n, AD_CFG.bonusDia, game.dia])), 900); }
+  else if (!A.got) setTimeout(() => toast(T$("m89.toastN", [A.n, AD_CFG.bonusN, AD_CFG.bonusN - A.n, AD_CFG.bonusDia])), 900);
+}
+function adCntHtml(){
+  if (!AD_CFG.bonusN) return '';
+  const A = adToday(); return A.got ? T$("m89.cntGot", [AD_CFG.bonusDia]) : T$("m89.cnt", [A.n, AD_CFG.bonusN, AD_CFG.bonusDia]);
+}
 let adBusy = false;
 function showRewardAd(kind, onDone){
   if (adBusy) return;
   const B = window.AdBridge;
   if (B && typeof B.showRewarded === 'function'){
     adBusy = true;
-    try { B.showRewarded(kind, ok => { adBusy = false; if (ok) onDone(); else toast(T$("m88.adFail")); }); }
+    try { B.showRewarded(kind, ok => { adBusy = false; if (ok){ adCount(); onDone(); } else toast(T$("m88.adFail")); }); }
     catch (e) { adBusy = false; toast(T$("m88.adFail")); }
     return;
   }
-  if (AD_CFG.sim){ toast(T$("m88.simAd")); onDone(); return; }
+  if (AD_CFG.sim){ toast(T$("m88.simAd")); adCount(); onDone(); return; }
   toast(T$("m88.adFail"));
 }
 // ① 하루 마감 뒤 정비 화면: 오늘 총 매출의 50%를 보너스로 (= 1.5배) · 하루 1번 · 자동 영업인 날도 가능
 const adDayAmt = () => { const D = dayStats; return D && day >= 1 && !D.adBonus ? Math.round((D.income || 0) * AD_CFG.dayMul / 1000) * 1000 : 0; };
 function adDayHtml(){
   const D = dayStats; if (!D || !AD_CFG.dayMul) return '';
-  if (D.adBonus) return T$("m88.dayGot", [won(D.adBonus)]);
-  const a = adDayAmt(); return a > 0 ? T$("m88.dayBtn", [won(a)]) : '';
+  if (D.adBonus) return T$("m88.dayGot", [won(D.adBonus)]) + adCntHtml();
+  const a = adDayAmt(); return a > 0 ? T$("m88.dayBtn", [won(a)]) + adCntHtml() : '';
 }
 function adDayGo(){
   if (phase !== 'maintenance' || !adDayAmt()) return;
