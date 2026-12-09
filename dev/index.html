@@ -966,6 +966,9 @@
   .rvAvg b{color:#c98a12;font-size:15px}
   .rvRule{font-size:11.5px;color:#8c7766;margin-top:2px} .rvRule summary{cursor:pointer;width:max-content}
   .rvWk{margin-top:8px;padding:7px 9px;border-radius:10px;background:#f1eaff;border:1px solid #c9b3f2;font-size:12.5px;color:#4c3480}
+.btn.adBtn{background:#6a4fc0;color:#fff;border:1px solid #4e3a94;font-weight:bold}.btn.adBtn b{color:#ffe27a}
+.adDay{margin:6px 0 8px}.adDay .btn{width:100%;padding:9px 6px;font-size:14px}.adDay.got{background:#eef8ec;border:1px solid #b9dcb0;border-radius:10px;padding:7px 10px;font-size:13px;color:#3d6a35;text-align:center}
+.adRescue{background:#fff6e0;border:1px solid #e8c77a;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -2828,6 +2831,16 @@ Object.assign(I18N.dict.ko, {
   "m86.start": "🤖 오늘은 자동 영업이에요 — 직원들이 알아서 해요 (남은 자동 {$0}일)",
   "m86.chip": "🤖 자동 영업",
   "m86.lbl": " · 🤖자동",
+  "m88.simAd": "📺 (테스트) 광고 시청 완료로 처리했어요",
+  "m88.adFail": "📺 광고를 끝까지 보지 않아 보상이 없어요",
+  "m88.dayBtn": "<div class=\"adDay\"><button class=\"btn adBtn\" data-ad=\"day\">📺 광고 보고 오늘 매출 1.5배 <b>+{$0}</b></button></div>",
+  "m88.dayGot": "<div class=\"adDay got\">📺 광고 보너스 <b>+{$0}</b> 받았어요 (오늘 매출 1.5배)</div>",
+  "m88.dayMsg": "📺 광고 보너스 +{$0} · 보유 돈 {$1}",
+  "m88.hsAgain": "📺 광고 보고 한 번 더 출전 (출전비 무료)",
+  "m88.hsFree": "📺 광고 보너스 출전 — 출전비 무료",
+  "m88.rescueBox": "<div class=\"adRescue\"><b>📺 광고 보고 긴급 자금 받기</b><br>긴급 자금 <b>{$0}</b>으로 대출 한도 안으로 돌아가 계속 운영해요 (한도 초과분 {$1} + 다음 달 버틸 여유 {$2}) · 평판 -10</div>",
+  "m88.rescueBtn": "📺 광고 보고 긴급 자금 {$0}",
+  "m88.rescueWarn": "<div class=\"stWarn\">📺 긴급 자금 <b>+{$0}</b>을 받아 파산을 피했어요 · <b>평판 -10</b> · 다음 달도 모자라면 다시 파산 위기예요</div>",
   "m77.rpSafe": "⚠️ 월말 정산까지 {$1}일 · 정산 돈이 모자라지 않으려면 <b>{$0}</b>까지만 갚는 게 안전해요 (⚠️ 표시 금액은 위험)",
   "m77.rpNone": "⚠️ 지금 갚으면 월말 정산({$0}일 뒤) 때 돈이 모자라요 — 정산을 마친 뒤에 갚는 걸 추천해요",
   "m77.rpBust": "🚨 방금 상환으로 월말 정산 때 약 <b>{$0}</b>이 모자라 <b>파산</b>할 수 있어요 (정산까지 {$1}일)",
@@ -2941,7 +2954,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "87단계 · 테스트 버전",
+  "m41.cvVer": "88단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4169,10 +4182,10 @@ const DRINKS = [
 const DRINK = Object.fromEntries(DRINKS.map(d => [d.id, d]));
 // ===== 22단계: 💵 현금(게임 내 원화) 구매 — 다이아보다 비싸고(고비용) 효과는 낮음(저효율) · 숫자만 바꾸면 됨 =====
 const CASH_TREAT = {
-  drink: { cost: 8000,  boost: 22, tip: 0.07, drain: 0.92 },                // 💎 음료: 인내심 +40 · 팁 +14%
-  snack: { cost: 15000, boost: 38, tip: 0.15, drain: 0.82, bigTip: 0.07 },  // 💎 간식: 인내심 +70 · 팁 +30%
+  drink: { cost: 8000,  boost: 15, tip: 0.05, drain: 0.92 },                // 💎 음료: 인내심 +40 · 팁 +14% · 88단계: 현금 +22 → +15 · 팁 7% → 5%
+  snack: { cost: 15000, boost: 30, tip: 0.15, drain: 0.82, bigTip: 0.05 },  // 💎 간식: 인내심 +70 · 팁 +30% · 88단계: 현금 +38 → +30 · 큰 팁 7% → 5%
 };
-const TONIC_CASH = { cost: 35000, recover: 22 };  // 💎 피로회복제: 체력 +45 · 33단계: 현금분 4만→3.5만 원 · +18→+22
+const TONIC_CASH = { cost: 35000, recover: 20 };   // 88단계: +22 → +20  // 💎 피로회복제: 체력 +45 · 33단계: 현금분 4만→3.5만 원 · +18→+22
 // 33단계: 💊 피로회복제를 먹은 직원은 그날 하루 체력 소모 감소 (정비 시간에 먹이면 다음 날 영업에 적용)
 const TONIC_BUFF = { dia: 0.7, cash: 0.85 };
 // 33단계: 인내심이 높을수록 팁 확률↑ / 낮을수록↓ (인내심 50 기준 · 1포인트당) → 음료·간식으로 인내심을 지키면 팁이 늘어요
@@ -4343,9 +4356,9 @@ function hsOptsFor(all, want){   // 보기 4개: 맞는 것 1~2개 + 나머지
   const good = hsShuf(want, Math.random() < 0.5 ? 1 : 2), bad = hsShuf(keys.filter(k => !want.includes(k)), 4 - good.length);
   return hsShuf(good.concat(bad), 4);
 }
-function hsStart(){
-  const fee = hsFee();
-  if (phase !== 'maintenance' || hsWait() || game.money < fee) return;
+function hsStart(free){   // 📺 88단계: free = 광고 보너스 출전 (출전비 무료 · 기다림 없이 바로)
+  const fee = free ? 0 : hsFee();
+  if (phase !== 'maintenance' || (!free && hsWait()) || game.money < fee) return;
   popClose();
   game.money -= fee;
   const d = hsDesigner();
@@ -4353,7 +4366,7 @@ function hsStart(){
   const rec = S0.recent || [], pool = HS_THEMES.filter(t => !rec.includes(t.name));
   const th = pick(pool.length ? pool : HS_THEMES);
   S0.recent = rec.concat(th.name).slice(-HS_RECENT);
-  hs = { th, d, fee, cur: 0, phase: 'style', left: HS_CFG.styleSec, t0: performance.now(),
+  hs = { th, d, fee, free: !!free, cur: 0, phase: 'style', left: HS_CFG.styleSec, t0: performance.now(),
     models: [0, 1, 2].map(i => ({ skin: pick(['#ffdecc', '#f6cfae', '#ecc09a', '#ffe4d6']), hairO: hsOptsFor(HS_HAIRS, th.hair), colO: hsOptsFor(HS_COLS, th.col), fitO: hsOptsFor(HS_FITS, th.fit), hair: null, col: null, fit: null, pose: 0 })) };
   hsEnsureBg().style.display = 'flex';
   hsRenderStyle();
@@ -4450,6 +4463,7 @@ function hsResult(){
     `<div class="hsJ">${judges.map((v, i) => `<div>${T$("m72.judge", [i + 1])}<b>${v}</b></div>`).join('')}</div>` +
     T$("m72.res", [score, gt]) + hsPartsHtml(match, pose, variety, sb, base) +
     T$("m72.reward", [R.rep, R.fol, R.dia ? T$("m72.rewardDia", [R.dia]) : '']) +
+    (AD_CFG.hsAgain && !H.free ? `<div class="mgFoot" style="margin-top:6px"><button class="btn adBtn big" data-hs="again">${T$("m88.hsAgain")}</button></div>` : '') +   // 📺 88단계
     `<div class="mgFoot" style="margin-top:6px"><button class="btn go big" data-hs="close">${T$("m72.done")}</button></div>`;
   updateHud();
 }
@@ -4469,6 +4483,11 @@ function hsClick(e){
   const a = b.dataset.hs, H = hs;
   if (a === 'tap'){ hsTap(); return; }
   if (a === 'close'){ hs = null; hsBg.style.display = 'none'; $('hsBox').innerHTML = ''; try { renderSales(); renderShop(); } catch (er) {} setTimeout(() => saveGame(true), 0); return; }
+  if (a === 'again'){   // 📺 88단계: 광고 보고 출전비 무료로 바로 한 번 더 (보너스 출전 결과 화면에는 이 버튼 없음)
+    if (H.phase !== 'res' || H.free) return;
+    showRewardAd('hsAgain', () => { hs = null; $('hsBox').innerHTML = ''; hsStart(true); if (!hs){ hsBg.style.display = 'none'; try { renderSales(); } catch (er) {} } else toast(T$("m88.hsFree")); });
+    return;
+  }
   if (H.phase !== 'style') return;
   if (a === 'stage'){ hsToStage(); return; }
   if (a[0] === 'm' && a.length === 2){ H.cur = +a[1]; hsRenderStyle(); return; }
@@ -9769,11 +9788,13 @@ function monthEndRun(){
       kv(T$("retailHtml.4", [Math.round(RETAIL_CFG.share * 100)]), '-' + won(game.monthRetailInc), 'neg') + kv(T$("retailHtml.5"), won(rtNet), rtNet >= 0 ? 'pos' : 'neg') +
       kv(T$("retailHtml.6"), won(game.monthRetailBuy)) + kv(T$("retailHtml.7"), RETAILS.map(r => `${r.icon}${retailStock[r.id]}`).join(' '));
   }
-  if (bankrupt){ gameOver(list, box + loanHtml, total); return; }
+  // 📺 88단계: 파산이면 게임 오버 화면에서 '광고 보고 긴급 자금'을 고를 수 있음 → 받으면 아래 정산 화면으로 이어감
+  const finishMonth = rescued => {
+  if (rescued){ repHit = 10; game.rep -= 10; }
   // ⚠️ 경고는 짧게 (자세한 이유는 상세 섹션)
-  let warn = '';
+  let warn = rescued ? T$("m88.rescueWarn", [won(rescued)]) : '';
   if (intUnpaid) warn += T$("warn.4", [won(intUnpaid), cr0, game.credit, (DEBT_CFG.lateAdd * 100).toFixed(0), game.credit < CREDIT_CFG.blockBelow ? T$("warn.5", [CREDIT_CFG.blockBelow]) : '']);
-  if (repHit) warn += T$("warn.6", [newLoan > 0 ? T$("warn.7", [won(newLoan)]) : T$("warn.8"), won(loanLimit())]);
+  if (repHit && !rescued) warn += T$("warn.6", [newLoan > 0 ? T$("warn.7", [won(newLoan)]) : T$("warn.8"), won(loanLimit())]);
   const sevRows = game.sevList.map(x => T$("sevRows.1", [x.promo ? '🎓' : '👋', x.name, x.day, x.promo ? T$("sevRows.2", [x.newName]) : x.dep ? T$(x.dep === 'indep' ? "m40.sevIndep" : "m40.sevMove", [x.follow || 0]) + (x.feud ? T$("m40.sevFeud", [x.with || '']) : '') + (x.goodwill ? T$("m40.sevSend") : '') : x.feud ? T$("sevRows.3", [x.with || '']) : x.quit ? T$("sevRows.4") : T$("sevRows.5"), won(x.amt), x.promo ? T$("sevRows.6") : T$("sevRows.7"), won(x.wage != null ? x.wage : x.amt), x.retire ? T$("sevRows.8", [won(x.retire), x.tenure]) : ''])).join('');
   const sevRev = game.sevList.filter(x => x.role === 'designer').map(x => kv(T$("sevRev.1", [x.name]), won(x.rev))).join('');
   const allIn = rev + tips + game.monthRetail;
@@ -9820,6 +9841,13 @@ function monthEndRun(){
       : repHit ? T$("monthEndRun.19") : T$("monthEndRun.20", [month, won(total), won(intPaid)]));
     openShop();
   };
+  };
+  if (bankrupt){
+    const R = rescueAmt(Math.min(limBefore, loanLimit()));   // 정산 중 신용도가 떨어져 한도가 줄었으면 줄어든 한도 기준
+    gameOver(list, box + loanHtml, total, AD_CFG.rescue ? { R, go: () => { game.money += R.amt; game.rescueN = (game.rescueN || 0) + 1; phase = 'maintenance'; finishMonth(R.amt); } } : null);
+    return;
+  }
+  finishMonth(0);
 }
 // ===== 26단계: 창업 대출 상환 (월말 정산 화면 · 은행에서 언제든 중도상환) =====
 // 밀린 연체 이자를 먼저 갚고 나머지는 원금 상환 · 원금을 갚을수록 다음 달 이자↓ · 원금 500만 원마다 신용도 +2 (한 달 최대 +20)
@@ -9869,7 +9897,7 @@ setBox.addEventListener('click', e => {
   if (b.dataset.drepay){ debtRepay(parseInt(b.dataset.drepay, 10)); renderSetRepay(); repayAfterWarn(); }
   else if (b.dataset.drepayin){ debtRepay(Math.round((parseFloat(($('drepayAmt') || {}).value) || 0) * 10000)); renderSetRepay(); repayAfterWarn(); }
 });
-function gameOver(list, box, total){
+function gameOver(list, box, total, rsc){
   phase = 'over';
   modalBg.style.display = 'none';
   setBox.innerHTML = T$("gameOver.1") +
@@ -9881,12 +9909,14 @@ function gameOver(list, box, total){
     T$("gameOver.7", [won(game.totalTips)]) +
     T$("gameOver.8", [game.served]) +
     T$("gameOver.9", [CHAIRS.length, BEDS.length, designers.length, interns.length, (mkOpen() ? T$("updateHud.5", [MKSEATS.length, mkTeamD().length, mkTeamI().length]) : '') + (nailOpen() ? T$("nail.hud", [NAILSEATS.length + PEDISEATS.length, nailD().length, nailI().length]) : '')]) +
+    (rsc ? T$("m88.rescueBox", [won(rsc.R.amt), won(rsc.R.over), won(rsc.R.pad)]) + `<div class="mfoot"><span></span><button class="btn adBtn" id="rescueBtn" style="width:100%;padding:10px">${T$("m88.rescueBtn", [won(rsc.R.amt)])}</button></div>` : '') +   // 📺 88단계
     T$("gameOver.10", [box, list]) +
     T$("gameOver.11");
   updateHud(); updateTimer();
   setMsg(T$("gameOver.12"));
   setBg.style.display = 'flex'; setBox.scrollTop = 0;
   $('restartBtn').onclick = () => location.reload();
+  if (rsc) $('rescueBtn').onclick = () => showRewardAd('rescue', () => { setBg.style.display = 'none'; rsc.go(); });
 }
 
 // ===================================================================================
@@ -10261,7 +10291,7 @@ function renderSales(){
   } else {
     body = moneyCard();   // 🗑️ 63단계: 오늘 공과금 카드 삭제 (누적은 돈 카드에서)
   }
-  sm.innerHTML = hero + reviewCard() + kpi + (alerts ? `<div class="alerts">${alerts}</div>` : '') + stockCard() + segBar + body;   // 📝 78단계: 리뷰 카드   // 📦 40단계: 재고는 정산 화면에서
+  sm.innerHTML = hero + adDayHtml() + reviewCard() + kpi + (alerts ? `<div class="alerts">${alerts}</div>` : '') + stockCard() + segBar + body;   // 📝 78단계: 리뷰 카드   // 📦 40단계: 재고는 정산 화면에서
 }
 function startLbl(){
   $('startBtn').textContent = T$("openShop.4", [day + 1, wdOf(day + 1)]);
@@ -10345,9 +10375,50 @@ const AD_DIA = { on: false, dia: 5 };
 function onAdRewardDia(){ if (!AD_DIA.on) return 0; game.dia += AD_DIA.dia; updateHud(); try { renderShop(); } catch (e) {} setMsg(T$("m75.adDia", [AD_DIA.dia, game.dia])); return AD_DIA.dia; }
 function requestAdCutBuild(){
   if (!BUILD_CFG.adReady){ setMsg(T$("requestAdCutBuild.1", [BUILD_CFG.adCutMin])); return; }
-  // TODO(광고 연동): showRewardedAd().then(onAdRewardBuild);
-  onAdRewardBuild();
+  showRewardAd('build', onAdRewardBuild);   // 📺 88단계: 광고 공통 함수로
 }
+// ===================================================================================
+// ===== 📺 88단계: 보상형 광고 (AdMob) 공통 · 하루 매출 1.5배 · 헤어쇼 한 번 더 · 파산 긴급 자금 =====
+//  showRewardAd(종류, 보상함수): 광고를 끝까지 보면 보상함수 실행 · 횟수 제한 없음 (12/9 사용자 결정)
+//  앱 포장(AdMob 연결) 전에는 sim = true → 누르면 바로 '시청 완료'로 처리 (테스트용 · 출시 전 false)
+//  AdMob 연결: 앱 쪽에서 window.AdBridge.showRewarded(종류, 끝까지 봤으면 true 콜백)를 만들어 주면 자동으로 그쪽을 씀
+const AD_CFG = { sim: true, dayMul: 0.5, hsAgain: true, rescue: true, rescueRound: 100000 };
+let adBusy = false;
+function showRewardAd(kind, onDone){
+  if (adBusy) return;
+  const B = window.AdBridge;
+  if (B && typeof B.showRewarded === 'function'){
+    adBusy = true;
+    try { B.showRewarded(kind, ok => { adBusy = false; if (ok) onDone(); else toast(T$("m88.adFail")); }); }
+    catch (e) { adBusy = false; toast(T$("m88.adFail")); }
+    return;
+  }
+  if (AD_CFG.sim){ toast(T$("m88.simAd")); onDone(); return; }
+  toast(T$("m88.adFail"));
+}
+// ① 하루 마감 뒤 정비 화면: 오늘 총 매출의 50%를 보너스로 (= 1.5배) · 하루 1번 · 자동 영업인 날도 가능
+const adDayAmt = () => { const D = dayStats; return D && day >= 1 && !D.adBonus ? Math.round((D.income || 0) * AD_CFG.dayMul / 1000) * 1000 : 0; };
+function adDayHtml(){
+  const D = dayStats; if (!D || !AD_CFG.dayMul) return '';
+  if (D.adBonus) return T$("m88.dayGot", [won(D.adBonus)]);
+  const a = adDayAmt(); return a > 0 ? T$("m88.dayBtn", [won(a)]) : '';
+}
+function adDayGo(){
+  if (phase !== 'maintenance' || !adDayAmt()) return;
+  showRewardAd('day', () => {
+    const a = adDayAmt(); if (!a) return;
+    dayStats.adBonus = a; game.money += a; game.adDayTot = (game.adDayTot || 0) + a;
+    setMsg(T$("m88.dayMsg", [won(a), won(game.money)])); updateHud();
+    try { renderSales(); renderShop(); } catch (e) {}
+    setTimeout(() => saveGame(true), 0);
+  });
+}
+// ⑤ 파산 긴급 자금: 대출 한도 초과분 + 다음 달 버틸 여유(지금 매장 월세 1달치) · 10만 원 단위 올림
+const rescueAmt = lim => { const over = Math.max(0, loanBal() - lim), pad = rentNow(); return { over, pad, amt: Math.ceil((over + pad) / AD_CFG.rescueRound) * AD_CFG.rescueRound }; };
+document.addEventListener('click', e => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-ad]') : null; if (!b || b.disabled) return;
+  if (b.dataset.ad === 'day') adDayGo();
+});
 function skipBuildTest(){
   if (!TEST_MODE) return;
   const cut = cutBuild(buildLeft() + 1000, 'test');
@@ -12956,9 +13027,12 @@ infoBody.addEventListener('click', e => {
 $('storyCard').addEventListener('click', openStoryLog);
 // 💥 파산 시 배드 엔딩 컷신
 const _gameOver = gameOver;
-gameOver = function (list, box, total){
-  _gameOver(list, box, total);
-  if (game.story && game.story.started) setTimeout(() => stPlay(BAD_END), 400);
+gameOver = function (list, box, total, rsc){
+  _gameOver(list, box, total, rsc);
+  if (!(game.story && game.story.started)) return;
+  if (!rsc){ setTimeout(() => stPlay(BAD_END), 400); return; }
+  // 📺 88단계: 긴급 자금을 고를 수 있으면 배드 엔딩은 '새로 시작하기'를 눌렀을 때 보여 주고 새로 시작
+  $('restartBtn').onclick = () => { setBg.style.display = 'none'; stPlay(BAD_END, () => location.reload()); };
 };
 
 // ===== 💾 38단계: 기기 저장 · 불러오기 · 초기화 (localStorage) =====
