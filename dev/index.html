@@ -2927,7 +2927,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "83단계 · 테스트 버전",
+  "m41.cvVer": "84단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4232,22 +4232,26 @@ const repGainP = () => game.rep >= REP_CFG.max ? 0 : game.rep < REP_CFG.soft ? 1
 const HS_CFG = { every: 7, feePer: 100000, events: 3, prep: 2700000, styleSec: 30, walkSec: 2.6, spot: 0.7, win: 90, place: 75, poseFree: 2, posePen: 4,   // 🎤 81단계: 포즈 판정 완화 — 조명 중심 ±2%(약 ±0.05초)는 만점 · 벗어난 1%당 −6 → −4 (우승 기준 90점은 그대로)
   reward: { win: { rep: 30, fol: 500, dia: 5 }, place: { rep: 15, fol: 250, dia: 0 }, join: { rep: 5, fol: 80, dia: 0 } } };
 const hsFee = () => HS_CFG.feePer * HS_CFG.events + HS_CFG.prep;
-const HS_HAIRS = ['bob', 'long', 'short', 'pony', 'perm', 'twoblock', 'wave', 'bun'];
+const HS_HAIRS = ['bob', 'long', 'short', 'pony', 'perm', 'twoblock', 'wave', 'bun',
+  'twin', 'hime', 'hush', 'side', 'afro', 'buzz', 'braid', 'pomp'];   // 💇 84단계: 헤어 8 → 16종
 const HS_COLS = [['choco', '초코 브라운', '#5a3a28'], ['ash', '애쉬 그레이', '#8e8a8c'], ['pink', '핑크 브라운', '#b46a6e'], ['honey', '허니 블론드', '#d8a85a'],
-  ['black', '내추럴 블랙', '#2a2226'], ['wine', '버건디', '#7a2836'], ['blonde', '플래티넘', '#eadcb0'], ['blue', '블루 블랙', '#2c3550']];
+  ['black', '내추럴 블랙', '#2a2226'], ['wine', '버건디', '#7a2836'], ['blonde', '플래티넘', '#eadcb0'], ['blue', '블루 블랙', '#2c3550'],
+  // 🎨 84단계: 컬러 8 → 17종
+  ['milk', '밀크티 베이지', '#c8a27a'], ['orange', '오렌지 브라운', '#b8622e'], ['red', '체리 레드', '#b0303c'], ['rose', '로즈 골드', '#d69a8c'],
+  ['lav', '라벤더', '#a890d0'], ['mint', '민트', '#7cc4b0'], ['sky', '스카이 블루', '#7aa8d8'], ['silver', '실버', '#d4d6dc'], ['khaki', '올리브 카키', '#6e6a44']];
 const HS_FITS = [['white', '화이트', '#f4f2ee'], ['black', '블랙', '#2b2b30'], ['mint', '민트', '#9fd8c4'], ['pink', '파스텔 핑크', '#f4b6c6'],
   ['navy', '네이비', '#344067'], ['beige', '베이지', '#d9c3a0'], ['red', '레드', '#d24a4a'], ['lav', '라벤더', '#c3b3e6']];
-const HS_THEMES = [   // 🎤 82단계: 주제 6 → 10개 · 주제마다 맞는 헤어·컬러·의상을 3~4개로 넓힘 (보기 4개 중 맞는 것은 그대로 1~2개)
-  { icon: '🌸', name: '봄날의 피크닉', hint: '바람에 흔들리는 머리 · 따뜻하고 부드러운 색 · 밝고 가벼운 옷', hair: ['wave', 'long', 'pony', 'perm'], col: ['pink', 'honey', 'choco'], fit: ['white', 'pink', 'mint', 'beige'] },
-  { icon: '🌙', name: '서울의 밤', hint: '날렵하고 짧게 · 깊고 어두운 색 · 시크한 옷', hair: ['short', 'twoblock', 'bob'], col: ['black', 'blue', 'wine', 'ash'], fit: ['black', 'navy', 'red'] },
-  { icon: '👰', name: '화이트 웨딩', hint: '단정하게 묶거나 올린 머리 · 자연스러운 색 · 순백', hair: ['bun', 'pony', 'wave'], col: ['choco', 'black', 'honey', 'blonde'], fit: ['white', 'beige', 'lav'] },
-  { icon: '🎞️', name: '레트로 무드', hint: '볼륨 있는 컬 · 진한 포인트 컬러 · 강렬한 옷', hair: ['perm', 'wave', 'bob'], col: ['wine', 'pink', 'black'], fit: ['red', 'navy', 'black'] },
-  { icon: '❄️', name: '겨울 오로라', hint: '매끈하게 떨어지는 머리 · 차갑게 빛나는 색 · 쿨톤 옷', hair: ['long', 'bob', 'short'], col: ['ash', 'blonde', 'blue'], fit: ['lav', 'white', 'navy', 'mint'] },
-  { icon: '🍂', name: '가을 카페', hint: '차분한 웨이브 · 따뜻한 브라운 · 니트 같은 톤', hair: ['wave', 'bob', 'perm', 'long'], col: ['choco', 'honey', 'wine'], fit: ['beige', 'navy', 'red'] },
-  { icon: '🏖️', name: '여름 바캉스', hint: '가볍게 묶거나 짧게 · 햇살 같은 밝은 색 · 시원한 옷', hair: ['pony', 'bun', 'short', 'twoblock'], col: ['honey', 'blonde', 'pink'], fit: ['white', 'mint', 'red'] },
-  { icon: '💼', name: '오피스 시크', hint: '깔끔한 단발·묶음 · 차분한 자연색 · 단정한 옷', hair: ['bob', 'bun', 'short', 'pony'], col: ['black', 'choco', 'blue'], fit: ['black', 'navy', 'white', 'beige'] },
-  { icon: '🎸', name: 'K-팝 스테이지', hint: '개성 있는 컷·볼륨 · 화려한 컬러 · 눈에 띄는 옷', hair: ['twoblock', 'perm', 'wave', 'short'], col: ['blonde', 'pink', 'wine', 'ash'], fit: ['red', 'black', 'lav'] },
-  { icon: '🌿', name: '내추럴 데일리', hint: '손질 없이 자연스러운 머리 · 내 머리 같은 색 · 편안한 옷', hair: ['long', 'bob', 'pony', 'wave'], col: ['black', 'choco', 'honey'], fit: ['beige', 'mint', 'white'] },
+const HS_THEMES = [   // 💇 84단계: 새 헤어·컬러를 주제마다 나눠 넣음 · 🎤 82단계: 주제 6 → 10개 · 주제마다 맞는 헤어·컬러·의상을 3~4개로 넓힘 (보기 4개 중 맞는 것은 그대로 1~2개)
+  { icon: '🌸', name: '봄날의 피크닉', hint: '바람에 흔들리는 머리 · 따뜻하고 부드러운 색 · 밝고 가벼운 옷', hair: ['wave', 'long', 'pony', 'perm', 'twin', 'braid'], col: ['pink', 'honey', 'choco', 'milk', 'rose'], fit: ['white', 'pink', 'mint', 'beige'] },
+  { icon: '🌙', name: '서울의 밤', hint: '날렵하고 짧게 · 깊고 어두운 색 · 시크한 옷', hair: ['short', 'twoblock', 'bob', 'pomp', 'buzz'], col: ['black', 'blue', 'wine', 'ash'], fit: ['black', 'navy', 'red'] },
+  { icon: '👰', name: '화이트 웨딩', hint: '단정하게 묶거나 올린 머리 · 자연스러운 색 · 순백', hair: ['bun', 'pony', 'wave', 'braid'], col: ['choco', 'black', 'honey', 'blonde', 'milk'], fit: ['white', 'beige', 'lav'] },
+  { icon: '🎞️', name: '레트로 무드', hint: '볼륨 컬·클래식 헤어 · 진한 포인트 컬러 · 강렬한 옷', hair: ['perm', 'wave', 'bob', 'afro', 'pomp'], col: ['wine', 'pink', 'black', 'red', 'orange'], fit: ['red', 'navy', 'black'] },
+  { icon: '❄️', name: '겨울 오로라', hint: '매끈하게 떨어지는 머리 · 차갑게 빛나는 색 · 쿨톤 옷', hair: ['long', 'bob', 'short', 'side', 'hime'], col: ['ash', 'blonde', 'blue', 'silver', 'lav', 'sky'], fit: ['lav', 'white', 'navy', 'mint'] },
+  { icon: '🍂', name: '가을 카페', hint: '차분한 웨이브 · 따뜻한 가을빛 (브라운·카키) · 니트 같은 톤', hair: ['wave', 'bob', 'perm', 'long', 'braid', 'side'], col: ['choco', 'honey', 'wine', 'orange', 'khaki', 'milk'], fit: ['beige', 'navy', 'red'] },
+  { icon: '🏖️', name: '여름 바캉스', hint: '가볍게 묶거나 짧게 · 밝고 상큼한 색 · 시원한 옷', hair: ['pony', 'bun', 'short', 'twoblock', 'twin', 'buzz'], col: ['honey', 'blonde', 'pink', 'mint', 'sky', 'orange'], fit: ['white', 'mint', 'red'] },
+  { icon: '💼', name: '오피스 시크', hint: '깔끔하게 정돈된 머리 · 차분한 자연색 · 단정한 옷', hair: ['bob', 'bun', 'short', 'pony', 'hime', 'side', 'pomp'], col: ['black', 'choco', 'blue', 'milk'], fit: ['black', 'navy', 'white', 'beige'] },
+  { icon: '🎸', name: 'K-팝 스테이지', hint: '개성 있는 컷·볼륨 · 화려한 컬러 · 눈에 띄는 옷', hair: ['twoblock', 'perm', 'wave', 'short', 'hush', 'afro', 'twin'], col: ['blonde', 'pink', 'wine', 'ash', 'red', 'lav', 'mint', 'silver', 'sky'], fit: ['red', 'black', 'lav'] },
+  { icon: '🌿', name: '내추럴 데일리', hint: '손질 없이 자연스러운 머리 · 내 머리 같은 색 · 편안한 옷', hair: ['long', 'bob', 'pony', 'wave', 'hush', 'side'], col: ['black', 'choco', 'honey', 'milk'], fit: ['beige', 'mint', 'white'] },
 ];
 const HS_RECENT = 4;   // 🎤 82단계: 최근 출전한 주제 n개는 다시 안 나와요
 const hsUnlocked = () => { const S = game.story; return !!(S && (S.seen || []).includes('ch7')) || !!(game.show && game.show.n); };
@@ -8902,6 +8906,41 @@ PXA.hair.down = {
   b: { 1: '........KKKKKKKK........', 2: '......KKHHHHHHHHKK......', 3: '.....KHHhHHHHhHHHHK.....', 4: '....KHHHHHHHHHHHHHHK....',
        5: '...KHHHHHHHHHHHHHHHHK...', 6: '...KHHHHHHHHHHHHHHHHK...', 7: '...KHHHHHHHHHHHHHHHHK...', 8: '...KdHHHHHHHHHHHHHHdK...',
        9: '...KddHHHHHHHHHHHHddK...', 10: '....KdHHHHHHHHHHHHdK....', 11: '....KddddddddddddddK....', 12: '.....KKKKKKKKKKKKKK.....' } };
+// 💇 84단계: 헤어쇼 헤어 8종 추가 (양갈래·일자 뱅 단발·허쉬컷·사이드뱅 롱·아프로 펌·버즈컷·땋은 머리·포마드) · 옆모습은 뒷모습에서 자동
+Object.assign(PXA.hair, {
+  twin: {   // 양갈래
+    f: { 1: '........KKKKKKKK........', 2: '......KKhhhHHHHHKK......', 3: '.....KhhHHHHHHHHHHK.....', 4: '.KK.KhHHHHHHHHHHHHdK.KK.', 5: 'KhHrKHHHHHHHHHHHHHHdrHhK', 6: 'KHHKHHHHdHHHHHHHHHHdKHHK', 7: 'KHHKHHHHH..HHH.HHHHHKHHK', 8: 'KHHKHHd..........dHHKHHK', 9: 'KHHKHH............HHKHHK', 10: 'KHdKKK............KKKdHK', 11: 'KHHK................KHHK', 12: 'KHdK................KdHK', 13: 'KHHK................KHHK', 14: '.KHK................KHK.', 15: '..KK................KK..' },
+    b: { 1: '........KKKKKKKK........', 2: '......KKhhhHHHHHKK......', 3: '.....KhhHHHHHHHHHHK.....', 4: '.KK.KhHHHHHHHHHHHHdK.KK.', 5: 'KhHrKHHHHHHHHHHHHHHdrHhK', 6: 'KHHKHHHHHHHHHHHHHHHHKHHK', 7: 'KHHKHHdHHHHHHHHHHdHHKHHK', 8: 'KHHKHHdHHHHHHHHHHdHHKHHK', 9: 'KHHKHHdHHHHHHHHHHdHHKHHK', 10: 'KHdKHHdHHHHHHHHHHdHHKdHK', 11: 'KHHKKdHHHHHHHHHHHHdKKHHK', 12: 'KHdK.KKKKKKKKKKKKKK.KdHK', 13: 'KHHK................KHHK', 14: '.KHK................KHK.', 15: '..KK................KK..' },
+  },
+  hime: {   // 일자 뱅 단발
+    f: { 1: '........KKKKKKKK........', 2: '......KKhhhHHHHHKK......', 3: '.....KhhHHHHHHHHHHK.....', 4: '....KhHHHHHHHHHHHHdK....', 5: '...KhHHHHHHHHHHHHHHdK...', 6: '...KHHHHHHHHHHHHHHHHK...', 7: '...KHHHHHHHHHHHHHHHHK...', 8: '...KHHdddddddddddHHHK...', 9: '...KHH............HHK...', 10: '...KHH............HHK...', 11: '...KHH............HHK...', 12: '...KHH............HHK...', 13: '...KHH............HHK...', 14: '...KHHHK........KHHHK...', 15: '...KKKKK........KKKKK...' },
+    b: { 1: '........KKKKKKKK........', 2: '......KKhhhHHHHHKK......', 3: '.....KhhHHHHHHHHHHK.....', 4: '....KhHHHHHHHHHHHHdK....', 5: '...KhHHHHHHHHHHHHHHdK...', 6: '...KHHHHHHHHHHHHHHHHK...', 7: '...KHHdHHHHHHHHHHdHHK...', 8: '...KHHdHHHHHHHHHHdHHK...', 9: '...KHHdHHHHHHHHHHdHHK...', 10: '...KHHdHHHHHHHHHHdHHK...', 11: '...KHHdHHHHHHHHHHdHHK...', 12: '...KHHdHHHHHHHHHHdHHK...', 13: '...KHHdHHHHHHHHHHdHHK...', 14: '...KHHHHHHHHHHHHHHHHK...', 15: '...KKKKKKKKKKKKKKKKKK...' },
+  },
+  hush: {   // 허쉬컷
+    f: { 1: '........KKKKKKKK........', 2: '......KKhhhHHHHHKK......', 3: '.....KhhHHHHHHHHHHK.....', 4: '....KhHHHHHHHHHHHHdK....', 5: '...KhHHHHHHHHHHHHHHdK...', 6: '...KHHHHdHHHHHHHHHHdK...', 7: '...KHHHHH.HHHH.HHHHHK...', 8: '...KHHd..........dHHK...', 9: '..KHHH............HHHK..', 10: '..KHHd............dHHK..', 11: '..KHH..............HHK..', 12: '..KHHK............KHHK..', 13: '..KdHHK..........KHHdK..', 14: '.KHHdHK..........KHdHHK.', 15: '.KhK.KK..........KK.KhK.', 16: '........................' },
+    b: { 1: '........KKKKKKKK........', 2: '......KKhhhHHHHHKK......', 3: '.....KhhHHHHHHHHHHK.....', 4: '....KhHHHHHHHHHHHHdK....', 5: '...KhHHHHHHHHHHHHHHdK...', 6: '...KHHHHHHHHHHHHHHHHK...', 7: '...KHHdHHHHHHHHHHdHHK...', 8: '...KHHdHHHHHHHHHHdHHK...', 9: '..KHHHdHHHHHHHHHHdHHHK..', 10: '..KHHdHHHHHHHHHHHHdHHK..', 11: '..KHHdHHHdHHHHdHHHdHHK..', 12: '..KHHHHHHdHHHHdHHHHHHK..', 13: '..KdHHdHHHHHHHHHHdHHdK..', 14: '.KHHdHHHdHHHHdHHHdHdHHK.', 15: '.KhK.KHHKHHHHKHHK.K.KhK.', 16: '......KK.KKKK.KK........' },
+  },
+  side: {   // 사이드뱅 롱
+    f: { 1: '........KKKKKKKK........', 2: '......KKhhhHHHHHKK......', 3: '.....KhhHHHHHHHHHHK.....', 4: '....KhHHHHHHHHHHHHdK....', 5: '...KhHHHHHHHHHHHHHHdK...', 6: '...KHHHHHHHHHHHHHHHHK...', 7: '...KHHHHHHHHHHHHdHHHK...', 8: '...KHHHHHHHHd.....HHK...', 9: '...KHHHHd.........HHK...', 10: '...KHH............HHK...', 11: '...KHHK..........KHHK...', 12: '...KHHK..........KHHK...', 13: '...KHHK..........KHHK...', 14: '...KHHK..........KHHK...', 15: '...KHHK..........KHHK...', 16: '...KHHK..........KHHK...', 17: '...KHHK..........KHHK...', 18: '...KHHK..........KHHK...', 19: '...KHHK..........KHHK...', 20: '...KHHK..........KHHK...', 21: '...KKKK..........KKKK...' },
+    b: { 1: '........KKKKKKKK........', 2: '......KKhhhHHHHHKK......', 3: '.....KhhHHHHHHHHHHK.....', 4: '....KhHHHHHHHHHHHHdK....', 5: '...KhHHHHHHHHHHHHHHdK...', 6: '...KHHHHHHHHHHHHHHHHK...', 7: '...KHHdHHHHHHHHHHdHHK...', 8: '...KHHdHHHHHHHHHHdHHK...', 9: '...KHHdHHHHHHHHHHdHHK...', 10: '...KHHdHHHHHHHHHHdHHK...', 11: '...KHHdHHHHHHHHHHdHHK...', 12: '...KHHdHHHHHHHHHHdHHK...', 13: '...KHHdHHHHHHHHHHdHHK...', 14: '...KHHdHHHHHHHHHHdHHK...', 15: '....KHHdHHHHHHHHdHHK....', 16: '....KHHdHHHHHHHHdHHK....', 17: '....KHHdHHHHHHHHdHHK....', 18: '....KHHdHHHHHHHHdHHK....', 19: '....KHHdHHHHHHHHdHHK....', 20: '....KHHdHHHHHHHHdHHK....', 21: '....KKKKKKKKKKKKKKKK....' },
+  },
+  afro: {   // 아프로 펌
+    f: { 0: '.......KKKKKKKKKK.......', 1: '.....KKhhhHHHHHHHKK.....', 2: '....KhhHHHHdHHHHHHHK....', 3: '...KhHHdHHHHHHHdHHHHK...', 4: '..KhHHHHHHdHHHHHHHdHHK..', 5: '.KHHHdHHHHHHHHdHHHHHHHK.', 6: '.KHHHHHHdHHHHHHHHHdHHHK.', 7: '.KHdHHHHHHHHHHdHHHHHdHK.', 8: '.KHHHHd..........dHHHHK.', 9: '.KHHdH............HdHHK.', 10: '.KdHHH............HHHdK.', 11: '..KHHK............KHHK..', 12: '...KK..............KK...' },
+    b: { 0: '.......KKKKKKKKKK.......', 1: '.....KKhhhHHHHHHHKK.....', 2: '....KhhHHHHdHHHHHHHK....', 3: '...KhHHdHHHHHHHdHHHHK...', 4: '..KhHHHHHHdHHHHHHHdHHK..', 5: '.KHHHdHHHHHHHHdHHHHHHHK.', 6: '.KHHHHHHdHHHHHHHHHdHHHK.', 7: '.KHdHHHHHHHHHHdHHHHHdHK.', 8: '.KHHHHdHHHHdHHHHdHHHHHK.', 9: '.KHHdHHHHHHHHHHHHHHdHHK.', 10: '.KdHHHHHdHHHHHdHHHHHHdK.', 11: '..KHHHHHHHHHHHHHHHHHK...', 12: '...KKKKKKKKKKKKKKKKKK...' },
+  },
+  buzz: {   // 버즈컷
+    f: { 1: '........KKKKKKKK........', 2: '......KKddddddddKK......', 3: '.....KddHdHdHdHdddK.....', 4: '....KdHdHdHdHdHdHddK....', 5: '...KdHdHdHdHdHdHdHddK...', 6: '...KddddddddddddddddK...', 7: '...KK..............KK...' },
+    b: { 1: '........KKKKKKKK........', 2: '......KKddddddddKK......', 3: '.....KddHdHdHdHdddK.....', 4: '....KdHdHdHdHdHdHddK....', 5: '...KdHdHdHdHdHdHdHddK...', 6: '...KdHdHdHdHdHdHdHddK...', 7: '...KddHdHdHdHdHdHdddK...', 8: '...KddddddddddddddddK...', 9: '....KKddddddddddddKK....', 10: '......KKKKKKKKKKKK......' },
+  },
+  braid: {   // 옆으로 땋은 머리
+    f: { 1: '........KKKKKKKK........', 2: '......KKhhhHHHHHKK......', 3: '.....KhhHHHHHHHHHHK.....', 4: '....KhHHHHHHHHHHHHdK....', 5: '...KhHHHHHHHHHHHHHHdK...', 6: '...KHHHHdHHHHHHHHHHdK...', 7: '...KHHHHH..HHH.HHHHHK...', 8: '...KHHd..........dHHK...', 9: '...KHH............HHK...', 10: '...KHH............HKK...', 11: '...KHH............K.....', 12: '...KHhK.................', 13: '..KdHHdK................', 14: '..KHddHK................', 15: '..KdHHdK................', 16: '..KHddHK................', 17: '..KdHHdK................', 18: '...KrrK.................', 19: '...KHHK.................', 20: '....KK..................' },
+    b: { 1: '........KKKKKKKK........', 2: '......KKhhhHHHHHKK......', 3: '.....KhhHHHHHHHHHHK.....', 4: '....KhHHHHHHHHHHHHdK....', 5: '...KhHHHHHHHHHHHHHHdK...', 6: '...KHHHHHHHHHHHHHHHHK...', 7: '...KHHdHHHHHHHHHHdHHK...', 8: '...KHHdHHHHHHHHHHdHHK...', 9: '...KHHdHHHHHHHHHHdHHK...', 10: '...KHHdHHHHHHHHHHdHHK...', 11: '...KHHdHHHHHHHHHHdHHK...', 12: '...KHHdHHHHHHHHHHdHHK...', 13: '...KdHHHHHHHHHHHHHHdK...', 14: '....KKKKKKKKKKKKKKKK....' },
+  },
+  pomp: {   // 포마드
+    f: { '-1': '.......KKKKKKKK.........', 0: '.....KKhhhhHHHHKK.......', 1: '....KhhHHHHHHHHHHKK.....', 2: '....KHHHhhHHHHHHHHHK....', 3: '....KHHHHHHhhHHHHHHK....', 4: '...KdHHHHHHHHHHHHHHdK...', 5: '...KddHHHHHHHHHHHHHddK..', 6: '...KddHHHHHHHHHHHHHddK..', 7: '...KddK...........KddK..', 8: '...Kd..............dK...' },
+    b: { '-1': '.......KKKKKKKK.........', 0: '.....KKhhhhHHHHKK.......', 1: '....KhhHHHHHHHHHHKK.....', 2: '....KHHHhhHHHHHHHHHK....', 3: '....KHHHHHHhhHHHHHHK....', 4: '...KdHHHHHHHHHHHHHHdK...', 5: '...KddHHHHHHHHHHHHHHddK.', 6: '...KddddHHHHHHHHHHddddK.', 7: '...KdddddddddddddddddK..', 8: '....KddddddddddddddddK..', 9: '.....KKKKKKKKKKKKKKKK...' },
+  },
+});
 const PX_FIX = { K: [58, 42, 60], B: [255, 160, 172], m: [205, 90, 105], w: [255, 255, 255], r: [235, 90, 110], Y: [196, 146, 96], G: [205, 208, 220], A: [96, 72, 60], a: [130, 100, 84] };
 // ---- 캐릭터 스프라이트 (기본 몸 + 헤어 + 옷 색) ----
 const pxCharCache = new Map();
@@ -12351,6 +12390,15 @@ Object.assign(I18N.dict.ko, {
   "m72.h.twoblock": "투블럭",
   "m72.h.wave": "웨이브",
   "m72.h.bun": "올림머리",
+  // 💇 84단계: 헤어쇼 새 헤어 이름
+  "m72.h.twin": "양갈래",
+  "m72.h.hime": "일자 뱅 단발",
+  "m72.h.hush": "허쉬컷",
+  "m72.h.side": "사이드뱅 롱",
+  "m72.h.afro": "아프로 펌",
+  "m72.h.buzz": "버즈컷",
+  "m72.h.braid": "땋은 머리",
+  "m72.h.pomp": "포마드",
 });
 const CH = [
   { id: 'pro', title: T$("CH.1"), goal: T$("CH.2"), reward: { dia: 1 },
