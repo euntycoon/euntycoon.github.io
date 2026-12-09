@@ -2927,7 +2927,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "81단계 · 테스트 버전",
+  "m41.cvVer": "82단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4248,10 +4248,19 @@ const HS_THEMES = [
 const hsUnlocked = () => { const S = game.story; return !!(S && (S.seen || []).includes('ch7')) || !!(game.show && game.show.n); };
 const hsWait = () => { const L = game.show && game.show.last; return L == null ? 0 : Math.max(0, L + HS_CFG.every - day); };
 const hsDesigner = () => designers.filter(d => !d.fired).sort((a, b) => (b.skill || 1) - (a.skill || 1))[0] || null;
+// 🧪 81단계: 테스트 버전 전용 헤어쇼 바로가기 — 7장 전이거나 다음 출전까지 기다리는 중이어도 바로 출전 (출전비가 모자라면 테스트로 채워 줌 · TEST_MODE = false면 안 보임)
+const hsTestOn = () => TEST_MODE;   // TEST_MODE는 아래쪽에서 선언 → 호출할 때 읽음
+const hsTestChip = () => hsTestOn() && (!hsUnlocked() || hsWait()) ? `<button class="btn chipgo" data-hs="test">${T$("m81.hsTest")} ›</button>` : '';
+function hsTestGo(){
+  if (!hsTestOn() || phase !== 'maintenance') return;
+  if (game.show) game.show.last = null;   // 다음 출전 대기 없앰
+  const fee = hsFee(); if (game.money < fee) game.money = fee;   // 출전비가 모자라면 테스트로 채움
+  updateHud(); hsOpen();
+}
 function hsChip(){
-  if (!hsUnlocked()) return '';
+  if (!hsUnlocked()) return hsTestChip();
   const w = hsWait();
-  return `<button class="btn chipgo ${w ? '' : 'okc'}" data-hs="open">${w ? T$("m72.chipWait", [w]) : T$("m72.chipGo")} ›</button>`;
+  return `<button class="btn chipgo ${w ? '' : 'okc'}" data-hs="open">${w ? T$("m72.chipWait", [w]) : T$("m72.chipGo")} ›</button>` + (w ? hsTestChip() : '');
 }
 function hsOpen(){
   if (phase !== 'maintenance') return;
@@ -4445,6 +4454,7 @@ document.addEventListener('click', e => {
   if (hsBg && hsBg.contains(b)) return;   // 미니게임 안 버튼은 hsClick이 처리
   const a = b.dataset.hs;
   if (a === 'open') hsOpen();
+  else if (a === 'test') hsTestGo();   // 🧪 81단계
   else if (a === 'go') hsStart();
   else if (a === 'menu'){ game.priceSeen = priceOpenLv(); openMenuBoard(); try { renderSales(); } catch (er) {} }
   else if (a === 'p+') priceStep(1);
@@ -12248,6 +12258,7 @@ Object.assign(I18N.dict.ko, {
   "CH.7l": "피날레 조건: 매장 Lv.10 달성 (누적 시술 25,000회 · 평판 990)",
   "CH.77": "다음 장은 마지막 확장(💅 페디 스파)을 마치면 시작돼요",
   "m72.chipGo": "🎤 헤어쇼 출전 가능",
+  "m81.hsTest": "🧪 헤어쇼 테스트",
   "m72.chipWait": "🎤 다음 헤어쇼 D-{$0}",
   "m72.chipPrice": "💰 가격 인상 가능 (등급 {$0})",
   "m72.title": "<h2>🎤 K-뷰티 헤어쇼 · 살롱 부문</h2>",
