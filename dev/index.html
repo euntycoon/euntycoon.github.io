@@ -2383,9 +2383,9 @@ const I18N = {
   "wear.nm.clinic": "🌿 클리닉대",
   "wear.nm.mk": "💄 메이크업석",
   "STAGES.16": "💅 네일실 오픈",
-  "STAGES.17": "💅 네일실 증축(네일 테이블 1개 · 최대 2) · 네일 아티스트 최대 2 · 네일 인턴 최대 1 · 네일 메뉴 판매",
+  "STAGES.17": "💅 네일실 증축(네일 테이블 1개 · 최대 2) · 네일 아티스트 최대 2 · 네일 메뉴 판매",
   "STAGES.18": "💅 네일실 확장 · 페디 스파",
-  "STAGES.19": "네일실 확장 · 네일 테이블 최대 4 · 페디 체어 1개(최대 2) · 네일 아티스트 최대 3 · 네일 인턴 최대 2 · 젤 페디 판매",
+  "STAGES.19": "네일실 확장 · 네일 테이블 최대 4 · 페디 체어 1개(최대 2) · 네일 아티스트 최대 3 · 젤 페디 판매",
   "SERVICES.37": "기본케어",
   "SERVICES.38": "단색 풀컬러",
   "SERVICES.39": "이달의 아트",
@@ -2418,12 +2418,13 @@ const I18N = {
   "nail.lockPedi": "🔒 네일실 확장 (Lv.9)",
   "nail.txtSeat": "💅 네일 테이블을 설치했어요 ({$0}/{$1})",
   "nail.txtPedi": "🦶 페디 스파 체어를 설치했어요 ({$0}/{$1})",
-  "nail.hud": " · 💅 네일석 {$0} · 네일 {$1}+{$2}",
+  "nail.hud": " · 💅 네일석 {$0} · 네일 {$1}",
+  "m88.nailOut": "💅 네일 인턴 제도가 없어져 {$0}이(가) 이번 달 급여(합계 {$1})를 받고 떠났어요. 상담·손질은 네일 아티스트가 직접 해요.",
   "nail.menuNote": "<div class=\"mbNote\">💅 네일은 100% 예약제 · 담당 네일 아티스트가 진행해요</div>",
   "nail.resv": "💅 네일 예약 (100% 예약제)",
   "nail.banner": "💅 네일실 오픈! 네일 메뉴 판매 시작",
   "nail.bannerBig": "🦶 네일실 확장! 젤 페디 판매 시작",
-  "nail.finish": "💅 <b>네일실</b>이 문을 열었어요! 네일 테이블 1개가 설치됐어요. 🏠 월세 {$0}. '직원 › 면접'에서 <b>네일 아티스트</b>(필수)와 <b>네일 인턴</b>을 채용하고, '구매 › 약제'에서 파일·버퍼 · 젤 컬러 세트 · 아트 파츠를 준비하세요.",
+  "nail.finish": "💅 <b>네일실</b>이 문을 열었어요! 네일 테이블 1개가 설치됐어요. 🏠 월세 {$0}. '직원 › 면접'에서 <b>네일 아티스트</b>를 채용하고, '구매 › 약제'에서 파일·버퍼 · 젤 컬러 세트 · 아트 파츠를 준비하세요.",
   "nail.finishBig": "🦶 <b>네일실 확장</b> 완료! 페디 스파 체어 1개가 설치됐고 <b>젤 페디</b> 메뉴가 열렸어요. 🏠 월세 {$0}.",
   "nail.h3": "<div class=\"sec\">💅 메이크업실 다음 업그레이드</div>",
   "nail.room": "💅 NAIL",
@@ -2941,7 +2942,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "87단계 · 테스트 버전",
+  "m41.cvVer": "88단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3376,7 +3377,7 @@ function addFitting(){
 //  자리: 오른쪽 아래 구역 — 네일 테이블 한 줄(x=22·20·18·16 · 위에서부터 손님 의자 y=9 → 테이블 y=10 → 아티스트 y=11) · 페디 스파 체어(x=17·19, y=14 · 아티스트는 앞쪽 y=15)
 const NAIL_CFG = { seatCost: 600000, pediCost: 900000, tableX: [3, 5, 1, 7], chairY: 7, pediX: [5, 2], pediY: 12, zoneX1: 8,   // 🪞 62단계: 네일실은 화면 오른쪽 아래(x < zoneX1)로 반전
   w: { nail_care: 3, nail_gel: 4, nail_art: 2, nail_pedi: 3 }, spawn: [16, 24], perD: 6 };
-const nailCap = (k, st = STAGES[stage]) => !st || !st.nail ? 0 : ({ seats: st.nailBig ? 4 : 2, pedi: st.nailBig ? 2 : 0, designers: st.nailBig ? 3 : 2, interns: st.nailBig ? 2 : 1 })[k];
+const nailCap = (k, st = STAGES[stage]) => !st || !st.nail ? 0 : ({ seats: st.nailBig ? 4 : 2, pedi: st.nailBig ? 2 : 0, designers: st.nailBig ? 3 : 2, interns: 0 })[k];   // 💅 88단계: 네일 인턴 없음 (상담·손질도 아티스트가)
 const NAIL_IDLE = [[4, 9], [6, 9], [2, 9], [4, 6], [6, 6], [2, 6]];   // 🏗️ 48단계: 테이블 사이 빈칸 (작업 자리·손님 접근 줄을 피함)
 let NAILSEATS = [], PEDISEATS = [], nNail = 0, nPedi = 0;
 const nailOpen = () => !!(STAGES[stage] && STAGES[stage].nail);
@@ -5545,7 +5546,8 @@ const UPGRADES = [
   { id: 'pediseat', mk: true, vis: () => nailVis(), name: T$("UPN.3"), icon: '🦶', base: NAIL_CFG.pediCost, step: 0, max: () => nailCap('pedi'), count: () => PEDISEATS.length, desc: T$("UPN.4"),
     lock: () => !pediOpen() ? T$(nailOpen() ? "nail.lockPedi" : "nail.lock") : null },
   { id: 'naildesigner', mk: true, vis: () => nailVis(), name: T$("UPN.5"), icon: '💅', base: 0, step: 0, max: () => nailCap('designers'), count: () => nailD().length, desc: T$("UPN.6"), lock: () => !nailOpen() ? T$("nail.lock") : null },
-  { id: 'nailintern', mk: true, vis: () => nailVis(), name: T$("UPN.7"), icon: '🧴', base: 0, step: 0, max: () => nailCap('interns'), count: () => nailI().length, desc: T$("UPN.8"), lock: () => !nailOpen() ? T$("nail.lock") : null },
+  { id: 'nailintern', mk: true, vis: () => false,   // 💅 88단계: 네일 인턴 채용 없음
+    name: T$("UPN.7"), icon: '🧴', base: 0, step: 0, max: () => nailCap('interns'), count: () => nailI().length, desc: T$("UPN.8"), lock: () => !nailOpen() ? T$("nail.lock") : null },
   // 👰 30단계: 본식 웨딩 오픈 — 메이크업실 운영 후 누적 메이크업 손님 기준을 채우면 열리고, 오픈 시 매장에 탈의실이 함께 추가돼요
   { id: 'bride', mk: true, vis: () => mkVis(), name: T$("UPGRADES.21"), icon: pxi('bride'), base: BRIDE_CFG.cost, step: 0, max: () => brideOpen || brideReady() ? 1 : 0, count: () => brideOpen ? 1 : 0,
     lock: () => !mkOpen() ? null : T$("UPGRADES.22", [BRIDE_CFG.needMk, game.mkServed || 0]),
@@ -13107,6 +13109,10 @@ function applySave(S){
   const lists = { designers, interns, managers, mkDesigners, mkInterns, staff };
   for (const k in lists) lists[k].splice(0, lists[k].length, ...S.L[k].filter(x => x && typeof x === 'object'));
   for (const s of crewAll()){ s.path = []; s.task = null; s.clients = []; s.moving = false; s.pay = s.pay || newPay(); s.offDays = Array.isArray(s.offDays) ? s.offDays : []; }
+  { const out = mkInterns.filter(x => x.nail);   // 💅 88단계: 네일 인턴 제도 삭제 — 이전 저장의 네일 인턴은 이번 달 급여를 받고 떠나요
+    let sum = 0;
+    for (const s of out){ const wage = Math.round(payOf(s) || 0); sum += wage; game.money -= wage; mkInterns.splice(mkInterns.indexOf(s), 1); const k = staff.indexOf(s); if (k >= 0) staff.splice(k, 1); s.fired = true; }
+    if (out.length) setTimeout(() => setMsg(T$("m88.nailOut", [out.map(s => s.name).join(' · '), won(sum)])), 1500); }
   if (S.B) for (const [k, v] of Object.entries(S.B)) if (k in boss) boss[k] = v;
   boss.path = []; boss.task = null; boss.clients = [];
   if (game.story && game.story.name) boss.name = `👑 ${game.story.name}`;
