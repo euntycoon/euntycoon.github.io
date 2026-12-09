@@ -164,7 +164,7 @@ window.BOT = (() => {
       ivBg.style.display = 'none';
     }
   }
-  const FAC = ['chair', 'bed', 'clinicbed', 'spot', 'seat', 'mkseat', 'bride', 'nailseat', 'pediseat'];
+  const FAC = ['chair', 'bed', 'clinicbed', 'spot', 'seat', 'mkseat', 'bseat', 'bride', 'nailseat', 'pediseat'];
   function facilities(){
     for (let rep = 0; rep < 6; rep++){
       let did = false;

@@ -40,7 +40,7 @@ window.MKW = (() => {
   }
   function vsnap(k, y){
     const sv = { user: CAM.user, cx: CAM.cx, cy: CAM.cy, z: CAM.z };
-    const p = iso(RX + 3, y, 20);
+    const p = Array.isArray(y) ? iso(y[0], y[1], 20) : iso(RX + 3, y, 20);
     CAM.user = true; CAM.cx = p.x; CAM.cy = p.y; CAM.z = (window.__BOTOPT.viz.z || 2.6);
     resize(); render();
     R.snaps.push({ name: `v${day}_${String(Math.round(dayT * 10)).padStart(5, '0')}_${k}`, url: cv.toDataURL('image/png') });
@@ -76,7 +76,7 @@ window.MKW = (() => {
     T += dt; dayT += dt;
     const VZ = (window.__BOTOPT || {}).viz;
     if (VZ && Math.floor(dayT / VZ.every) !== Math.floor((dayT - dt) / VZ.every)){
-      const rooms = { mk: (MK_CFG.y0 || 0) + 1, nail: NAIL_CFG.chairY + 0.5, fit: (BRIDE_CFG.slot || [0, 0])[1] + 0.5 };
+      const rooms = { mk: (MK_CFG.y0 || 0) + 1, nail: NAIL_CFG.chairY + 0.5, fit: (BRIDE_CFG.slot || [0, 0])[1] + 0.5, bseat: [typeof BSEAT_CFG !== 'undefined' ? BSEAT_CFG.x + 0.5 : 10.5, 8] };
       for (const k of VZ.rooms || ['mk', 'nail']) vsnap(k, rooms[k]);
     }
     const mine = customers.filter(c => c.mk && !c.remove);

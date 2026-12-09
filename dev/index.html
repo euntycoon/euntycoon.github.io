@@ -2419,6 +2419,11 @@ const I18N = {
   "nail.txtSeat": "💅 네일 테이블을 설치했어요 ({$0}/{$1})",
   "nail.txtPedi": "🦶 페디 스파 체어를 설치했어요 ({$0}/{$1})",
   "nail.hud": " · 💅 네일석 {$0} · 네일 {$1}",
+  "m89.room": "💄💅 뷰티 대기",
+  "m89.up": "💄💅 뷰티 대기석 추가",
+  "m89.upD": "가벽 뒤 메이크업·네일 손님 전용 대기석 +1석 · 메이크업·네일 손님은 여기 먼저 앉고, 꽉 차면 일반 대기석으로 가요",
+  "m89.lock": "🔒 메이크업실 오픈 후",
+  "m89.txt": "💄💅 뷰티 대기석을 추가했어요! ({$0}/{$1})",
   "m88.nailOut": "💅 네일 인턴 제도가 없어져 {$0}이(가) 이번 달 급여(합계 {$1})를 받고 떠났어요. 상담·손질은 네일 아티스트가 직접 해요.",
   "nail.menuNote": "<div class=\"mbNote\">💅 네일은 100% 예약제 · 담당 네일 아티스트가 진행해요</div>",
   "nail.resv": "💅 네일 예약 (100% 예약제)",
@@ -2942,7 +2947,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "88단계 · 테스트 버전",
+  "m41.cvVer": "89단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3293,7 +3298,15 @@ let CHAIR_SLOTS = [], BED_SLOTS = [], CHAIRS = [], BEDS = [], CLINICS = [], SEAT
 let D_IDLE = [], I_IDLE = [], MGR_IDLE = [3, 6];
 let DOOR = [11, 8], OUT = { x: 12.8, y: 8.5 };
 // 🚪 63단계: 일반 대기석은 입구에서 가까운 빈자리부터 앉아요
-function doorSeat(){ let bi = -1, bd = 1e9; SEATS.forEach((s, i) => { if (s.cust) return; const d = Math.hypot(s.t[0] - DOOR[0], s.t[1] - DOOR[1]); if (d < bd - 1e-6){ bd = d; bi = i; } }); return bi; }
+// 💄💅 89단계: 뷰티 대기석 — 일반 대기석 가벽 뒤 통로(메이크업·네일 손님 전용) · max: 최대 · free: 메이크업실을 열면 기본 설치 · cost: 1석 값 · x: 가벽 뒤 칸 · y0: 첫 줄
+const BSEAT_CFG = { on: true, max: 4, free: 1, cost: 200000, x: 10, y0: 6 };
+let nBSeats = 0;
+const bseatOn = () => BSEAT_CFG.on && !!(STAGES[stage] && STAGES[stage].makeup);
+const bseatN = () => SEATS.filter(s => s.beauty).length;
+const hairSeatN = () => SEATS.filter(s => !s.beauty).length;
+// mk: 메이크업·네일 손님이면 뷰티 대기석 먼저(꽉 차면 일반 대기석) · 헤어 손님은 일반 대기석만
+function doorSeat(mk = false){ if (mk){ const b = doorSeatIn(true); if (b >= 0) return b; } return doorSeatIn(false); }
+function doorSeatIn(beauty){ let bi = -1, bd = 1e9; SEATS.forEach((s, i) => { if (s.cust || !!s.beauty !== beauty) return; const d = Math.hypot(s.t[0] - DOOR[0], s.t[1] - DOOR[1]); if (d < bd - 1e-6){ bd = d; bi = i; } }); return bi; }
 let nChairs = 2, nBeds = 1, nClinics = 1;   // 🪞 62단계: 시술석은 섬(2자리)부터 시작
 // 24단계: 첫 시작 일반 대기석 4석 · 보조대기석 2석 → 시설 탭에서 추가 구매 (일반 20만 · 보조 10만)
 let nSeats = 4, nSpots = 2, seatMax = 8;
@@ -3616,11 +3629,12 @@ function shelfTileDraw(x, y){
   }
 }
 // 일반 대기석 (옆을 보는 1인 소파 · 등받이는 가벽 쪽, 손님은 시술석 쪽(화면 오른쪽)을 봐요)
-function sideSeatDraw(x, y){
-  if (!PX.on) return box(x + 0.1, y + 0.2, 0.8, 0.7, 12, 0, '#a8714a');
-  wbox(x + 0.1, y + 0.16, x + 0.92, y + 0.3, 24, '#b98157', '#8a5a39');    // 팔걸이 (안쪽)
-  wbox(x + 0.1, y + 0.3, x + 0.9, y + 0.86, 14, '#e3ad80', '#b07a52');      // 좌석 쿠션
-  wbox(x + 0.66, y + 0.16, x + 0.94, y + 0.88, 36, '#c58c60', '#8a5a39');   // 등받이 (가벽 쪽)
+function sideSeatDraw(x, y, rev = false){   // rev: 💄💅 89단계 뷰티 대기석 (등받이가 반대쪽 · 분홍)
+  if (!PX.on) return box(x + 0.1, y + 0.2, 0.8, 0.7, 12, 0, rev ? '#d98aa8' : '#a8714a');
+  wbox(x + 0.1, y + 0.16, x + 0.92, y + 0.3, 24, rev ? '#d895ad' : '#b98157', rev ? '#a8607c' : '#8a5a39');    // 팔걸이 (안쪽)
+  wbox(x + 0.1, y + 0.3, x + 0.9, y + 0.86, 14, rev ? '#f6c2d4' : '#e3ad80', rev ? '#c77f9b' : '#b07a52');      // 좌석 쿠션
+  if (rev) wbox(x + 0.06, y + 0.16, x + 0.34, y + 0.88, 36, '#e3a0b9', '#a8607c');   // 등받이 (가벽 쪽 = 화면 오른쪽)
+  else wbox(x + 0.66, y + 0.16, x + 0.94, y + 0.88, 36, '#c58c60', '#8a5a39');   // 등받이 (가벽 쪽)
 }
 // 직원실 · 락커룸 · 현관 소품
 function propDraw(k, x, y){
@@ -3685,11 +3699,21 @@ function buildLayout(){
   // ---- 일반 대기석 (가벽 오른쪽 · 시술석 쪽을 봐요) ----
   SEATS = [];
   seatMax = S.seats;
-  const seatOn = Math.max(1, Math.min(nSeats, seatMax));
+  const seatOn = Math.max(1, Math.min(nSeats, seatMax));   // (89단계: SEATS 뒤쪽에 뷰티 대기석이 붙어요 — 일반 대기석 수는 hairSeatN())
   for (let i = 0; i < seatOn; i++){
     const x = 8, y = 5 + i;
     const f = addF(x, y, 1, 1, () => sideSeatDraw(x, y));
     SEATS.push({ t: [x, y], a: [x - 1, y], cust: null, f, face: 1, back: true, side: true, sy: 0.6 });
+  }
+  // 💄💅 89단계: 뷰티 대기석 (가벽 뒤 통로 · 등받이는 가벽 쪽 · 손님은 방 문 쪽을 봐요 · 메이크업·네일 손님 전용)
+  if (bseatOn()){
+    nBSeats = Math.max(BSEAT_CFG.free, Math.min(nBSeats, BSEAT_CFG.max));
+    for (let i = 0; i < nBSeats; i++){
+      const x = BSEAT_CFG.x, y = BSEAT_CFG.y0 + i;
+      if (blocked[x][y]) continue;
+      const f = addF(x, y, 1, 1, () => sideSeatDraw(x, y, true));
+      SEATS.push({ t: [x, y], a: [x + 1, y], cust: null, f, face: -1, back: true, side: true, sy: 0.6, beauty: true });
+    }
   }
   // ---- 카운터 (아래 가운데 · ㄴ자) — 원장은 카운터 뒤(화면 왼쪽)에서 매장 쪽을 봐요 ----
   COUNTER.cx = cx; COUNTER.cy = cy; COUNTER.side = true; COUNTER.flip = true;   // flip: 원장은 카운터 오른쪽(화면) 안쪽 · 손님은 입구 쪽(화면 왼쪽)
@@ -5175,7 +5199,7 @@ function resvTick(){
         continue;
       }
     }
-    const si = doorSeat();
+    const si = doorSeat(!!r.mk);   // 💄💅 89단계: 메이크업·네일 예약은 뷰티 대기석 먼저
     if (si < 0){
       if (m > r.t + RESV_CFG.wait){
         r.st = 'miss'; game.rep -= 1; updateHud(); if (dayStats) dayStats.resvMiss++;
@@ -5526,7 +5550,7 @@ const UPGRADES = [
   { id: 'clinicbed', name: T$("UPGRADES.5"), icon: pxi('clinicbed'), base: 1200000, step: 0, max: () => STAGES[stage].clinics, count: () => CLINICS.length,
     desc: T$("UPGRADES.6") },
   // 24단계: 대기석 추가 구매 (첫 시작 일반 대기석 4석 · 보조대기석 2석)
-  { id: 'seat', name: T$("UPGRADES.7"), icon: pxi('seat'), base: 200000, step: 0, max: () => seatMax, count: () => SEATS.length,
+  { id: 'seat', name: T$("UPGRADES.7"), icon: pxi('seat'), base: 200000, step: 0, max: () => seatMax, count: () => hairSeatN(),
     desc: T$("UPGRADES.8") },
   { id: 'spot', name: T$("UPGRADES.9"), icon: pxi('spot'), base: 100000, step: 0, max: () => spotMax(), count: () => SPOTS.length,
     desc: T$("UPGRADES.10") },
@@ -5537,6 +5561,8 @@ const UPGRADES = [
   // 💄 29단계: 메이크업실 (헤어샵 확장 완료 후 보이고 · 메이크업실 오픈 후 설치/채용 가능)
   { id: 'mkseat', mk: true, vis: () => mkVis(), name: T$("UPGRADES.15"), icon: pxi('mkseat'), base: MK_CFG.seatCost, step: 0, max: () => mkOpen() ? MK_CFG.seats : 0, count: () => MKSEATS.length,
     desc: T$("UPGRADES.16") },
+  { id: 'bseat', mk: true, vis: () => BSEAT_CFG.on && mkVis(), name: T$("m89.up"), icon: pxi('seat'), base: BSEAT_CFG.cost, step: 0, max: () => bseatOn() ? BSEAT_CFG.max : 0, count: () => bseatN(),   // 💄💅 89단계
+    desc: T$("m89.upD"), lock: () => !mkOpen() ? T$("m89.lock") : null },
   { id: 'mkdesigner', mk: true, vis: () => mkVis(), name: T$("UPGRADES.17"), icon: '💄', base: 0, step: 0, max: () => mkOpen() ? MK_CFG.designers : 0, count: () => mkTeamD().length,
     desc: T$("UPGRADES.18") },
   { id: 'mkintern', mk: true, vis: () => mkVis(), name: T$("UPGRADES.19"), icon: '🧽', base: 0, step: 0, max: () => mkOpen() ? MK_CFG.interns : 0, count: () => mkTeamI().length,
@@ -5602,7 +5628,7 @@ function updateHud(){
   $('apInfo').textContent = `${game.ap}/${SNS_CFG.apMax}`;
   const r = $('rep'); r.textContent = game.rep; r.style.color = dk(game.rep < 0 ? '#ff8a8a' : '#8ff0c6');
   $('served').textContent = game.served;
-  $('fac').textContent = T$("updateHud.4", [STAGES[stage].name, CHAIRS.length, BEDS.length, CLINICS.length, SEATS.length, SPOTS.length, designers.length, interns.length, (mkOpen() ? T$("updateHud.5", [MKSEATS.length, mkTeamD().length, mkTeamI().length]) : '') + (nailOpen() ? T$("nail.hud", [NAILSEATS.length + PEDISEATS.length, nailD().length, nailI().length]) : ''), managers.length ? T$("updateHud.6") + managers.length : '']);
+  $('fac').textContent = T$("updateHud.4", [STAGES[stage].name, CHAIRS.length, BEDS.length, CLINICS.length, hairSeatN(), SPOTS.length, designers.length, interns.length, (mkOpen() ? T$("updateHud.5", [MKSEATS.length, mkTeamD().length, mkTeamI().length]) : '') + (nailOpen() ? T$("nail.hud", [NAILSEATS.length + PEDISEATS.length, nailD().length, nailI().length]) : ''), managers.length ? T$("updateHud.6") + managers.length : '']);
   const li = $('loanInfo');
   if (loanBal() > 0){ li.style.display = 'inline'; li.textContent = T$("updateHud.7", [won(loanBal()), won(loanLeft()), rateTxt()]); }
   else li.style.display = 'none';
@@ -5704,7 +5730,7 @@ function bump(b){
   const sp = SPOTS.find(s => !s.cust);
   if (!sp){
     // 보조대기석이 꽉 차면 빈 소파로 잠시 비켜 앉음 (시술석↔샴푸대 자리 교착 방지)
-    const si = doorSeat();
+    const si = doorSeat(!!b.mk);
     if (si < 0) return false;
     const a = release(b);
     SEATS[si].cust = b; b.seat = si; b.loc = 'seat';
@@ -6406,7 +6432,7 @@ function mkSpawnTick(dt){
   mkSpawnT -= dt; if (mkSpawnT > 0) return;
   const onD = mkDesigners.filter(x => !x.fired && (x.present || (x.late && !x.late.came)) && !x.dayOff && !x.sick).length;
   if (!onD){ mkSpawnT = 4; return; }   // 메이크업 디자이너가 출근한 날에만 메이크업 손님이 와요
-  const si = doorSeat();
+  const si = doorSeat(true);
   const svc = mkPickSvc();
   if (si < 0 || nowMin() > CLOSE_MIN - (LAST_CALL[svc] || 30)){ mkSpawnT = 3; return; }
   const c = spawnCustomer(si, 0, null, null, svc);
@@ -7221,7 +7247,8 @@ function drawRoom(){
   const zone = (x0, y0, x1, y1, fill, line) => poly([iso(x0, y0), iso(x1, y0), iso(x1, y1), iso(x0, y1)], fill, line);
   const S70 = STORE_CFG[storeOf()];
   // 일반 대기석 (가벽 옆 러그)
-  if (SEATS.length){ zone(6.95, 4.92, 9.05, 5 + S70.seats + 0.06, 'rgba(214,178,134,0.55)', 'rgba(168,124,82,0.75)'); lbl(T$("drawRoom.1"), 8, 4.45, 'rgba(70,70,80,0.75)'); }   // 연갈색 러그
+  if (SEATS.length){ zone(6.95, 4.92, 9.05, 5 + S70.seats + 0.06, 'rgba(214,178,134,0.55)', 'rgba(168,124,82,0.75)'); lbl(T$("drawRoom.1"), 8, 4.45, 'rgba(70,70,80,0.75)'); }
+  { const nb = SEATS.filter(s => s.beauty).length; if (nb){ const X = BSEAT_CFG.x, Y = BSEAT_CFG.y0; zone(X - 0.05, Y - 0.08, X + 1.05, Y + nb + 0.06, 'rgba(240,170,200,0.45)', 'rgba(200,110,150,0.75)'); lbl(T$("m89.room"), X + 0.5, Y - 0.55, 'rgba(180,60,120,0.85)', 10); } }   // 💄💅 89단계 뷰티 대기석 러그   // 연갈색 러그
   // 보조대기석 라운지 (오른쪽 벽 · 바테이블)
   if (barRange){
     zone(-0.05, barRange[0] - 0.1, 2.05, barRange[1] + 1.1, 'rgba(200,164,106,0.12)', 'rgba(200,164,106,0.35)');
@@ -10179,7 +10206,7 @@ function moneyCard0(){
 }
 function renderSales(){
   const sm = $('summary');
-  const fac = T$("fac.1", [game.level, STAGES[stage].name, CHAIRS.length, BEDS.length, CLINICS.length, SEATS.length, SPOTS.length, designers.length, interns.length, (mkOpen() ? T$("updateHud.5", [MKSEATS.length, mkTeamD().length, mkTeamI().length]) : '') + (nailOpen() ? T$("nail.hud", [NAILSEATS.length + PEDISEATS.length, nailD().length, nailI().length]) : ''), managers.length ? T$("updateHud.6") + managers.length : '']);
+  const fac = T$("fac.1", [game.level, STAGES[stage].name, CHAIRS.length, BEDS.length, CLINICS.length, hairSeatN(), SPOTS.length, designers.length, interns.length, (mkOpen() ? T$("updateHud.5", [MKSEATS.length, mkTeamD().length, mkTeamI().length]) : '') + (nailOpen() ? T$("nail.hud", [NAILSEATS.length + PEDISEATS.length, nailD().length, nailI().length]) : ''), managers.length ? T$("updateHud.6") + managers.length : '']);
   const emp = emptyItems(), risk = riskStaff(), sickN = designers.concat(mkDesigners).filter(sickRisk);
   const alerts = (emp.length ? goChip('buy', T$("alerts.1", [emp.map(it => it.icon + it.name).join(' ')]), 'warnc', 'items') : '') +
     (risk.length ? goChip('hire', T$("alerts.2", [risk.map(x => x.name).join(', ')]), 'warnc', 'mgmt') : '') +
@@ -10812,10 +10839,11 @@ function onUpgrade(e){
   else if (id === 'nailseat'){ addNailTable(); nNail = NAILSEATS.length; txt = T$("nail.txtSeat", [NAILSEATS.length, u.max()]); }   // 💅 47단계
   else if (id === 'pediseat'){ addPedi(); nPedi = PEDISEATS.length; txt = T$("nail.txtPedi", [PEDISEATS.length, u.max()]); }
   else if (id === 'seat' || id === 'spot'){
-    if (id === 'seat') nSeats = SEATS.length + 1; else nSpots = SPOTS.length + 1;
+    if (id === 'seat') nSeats = hairSeatN() + 1; else nSpots = SPOTS.length + 1;
     buildLayout(); placeStaff(); resize();
-    txt = id === 'seat' ? T$("txt.10", [SEATS.length, seatMax]) : T$("txt.11", [SPOTS.length, spotMax()]);
+    txt = id === 'seat' ? T$("txt.10", [hairSeatN(), seatMax]) : T$("txt.11", [SPOTS.length, spotMax()]);
   }
+  else if (id === 'bseat'){ nBSeats = bseatN() + 1; buildLayout(); placeStaff(); resize(); txt = T$("m89.txt", [bseatN(), BSEAT_CFG.max]); }   // 💄💅 89단계
   else { game.money += p; openInterview(id); return; }   // 👥 직원 채용은 면접(후보 중 택 1)을 거쳐요
   updateHud(); renderShop();
   setMsg(p > 0 ? `${txt} (-${won(p)})` : T$("onUpgrade.2", [txt]));
@@ -13033,7 +13061,7 @@ function canSave(){
 }
 function snapshot(){
   return {
-    G: { stage, nChairs, nBeds, nClinics, nSeats, nSpots, nMk, nNail, nPedi, brideOpen, day, sid, internsOff, autoMode, nextId, selDrink },
+    G: { stage, nChairs, nBeds, nClinics, nSeats, nSpots, nMk, nNail, nPedi, nBSeats, brideOpen, day, sid, internsOff, autoMode, nextId, selDrink },
     game, inv, retailStock, drinkStock, drinkStockC, dayStats, ivPool,
     L: { designers, interns, managers, mkDesigners, mkInterns, staff },
     B: bossPrims(),
@@ -13089,7 +13117,7 @@ function applySave(S){
   phase = 'maintenance'; customers = []; payQ = []; floats = []; pendingFire = null;
   stage = G.stage;
   nChairs = Math.min(st.chairs, Math.max(2, Math.ceil(clampN(G.nChairs, 1, st.chairs, 1) / CHAIR_BUY.per) * CHAIR_BUY.per)); nBeds = clampN(G.nBeds, 1, st.beds, 1); nClinics = clampN(G.nClinics, 1, st.clinics, 1);
-  nSeats = clampN(G.nSeats, 1, 99, 4); nSpots = clampN(G.nSpots, 1, 99, 2); nMk = clampN(G.nMk, 0, MK_CFG.seats, 0); nNail = clampN(G.nNail, 0, 4, 0); nPedi = clampN(G.nPedi, 0, 2, 0);
+  nSeats = clampN(G.nSeats, 1, 99, 4); nSpots = clampN(G.nSpots, 1, 99, 2); nMk = clampN(G.nMk, 0, MK_CFG.seats, 0); nNail = clampN(G.nNail, 0, 4, 0); nPedi = clampN(G.nPedi, 0, 2, 0); nBSeats = clampN(G.nBSeats, 0, BSEAT_CFG.max, 0);   // 💄💅 89단계: 이전 저장은 0 → 메이크업실이 있으면 1석 기본
   brideOpen = !!G.brideOpen; day = clampN(G.day, 0, 1e7, 0); sid = Math.max(sid, clampN(G.sid, 0, 1e9, 900));
   internsOff = false; autoMode = CTRL_CFG.autoBtn ? !!G.autoMode : false; nextId = clampN(G.nextId, 1, 1e9, 1);
   if (typeof G.selDrink === 'string') selDrink = selParse(G.selDrink).base;
@@ -13618,7 +13646,7 @@ function dropTargets(c){
   else if (st.loc === 'dress') T = free(FITS, 'dress', 1);
   else if (st.loc === 'neutral') T = free(SPOTS, 'spot', 1).concat(free(CHAIRS, 'chair', 1));
   if (!T.some(t => t.k === 'spot')) T = T.concat(free(SPOTS, 'spot', 0));   // 잠시 비켜 앉기
-  if (!c.started) SEATS.forEach((s, si) => { if (!s.cust && !(c.loc === 'seat' && c.seat === si)) T.push({ seat: si, k: 'seat', ok: 0 }); });   // 🚫 55단계: 시술을 시작한 손님은 일반 대기석으로 못 옮겨요 (보조대기석은 가능)
+  if (!c.started) SEATS.forEach((s, si) => { if (!s.cust && !(c.loc === 'seat' && c.seat === si) && (!s.beauty || c.mk)) T.push({ seat: si, k: 'seat', ok: 0 }); });   // 🚫 55단계: 시술을 시작한 손님은 일반 대기석으로 못 옮겨요 (보조대기석은 가능)
   return T;
 }
 const tPos = t => t.k === 'seat' ? iso(seatSnap(SEATS[t.seat]).x, seatSnap(SEATS[t.seat]).y, 22) : iso(t.p.pos.x, t.p.pos.y, 22);
