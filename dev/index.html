@@ -538,6 +538,7 @@
   .rvTr.on{background:#f1ebff}
   .rvTr.cx{opacity:.45}
   .rvTr.vip{background:#fff1c4;box-shadow:inset 3px 0 0 #e0a800} .rvTr.vip .c-s b{color:#9a6400} .vipT{color:#b07800;font-weight:bold}   /* 👑 92단계: VIP 예약 */
+  .phT{color:#2f8f7a;font-weight:bold}
   .chipgo.vipc{background:#fff1c4;border-color:#e0a800;color:#8a5a00}
   .rvTr .c-t{font-weight:bold;color:#b07415;font-size:11.5px;white-space:nowrap}
   .rvTr .c-c{text-align:center}
@@ -2837,6 +2838,18 @@ Object.assign(I18N.dict.ko, {
   "m90.bar": "<br><small>💵 남음 {$0}/{$1}</small>",
   "m90.used": "💵 오늘 현금 음료·간식 {$0}개를 다 썼어요 — 이제 💎 음료·간식만 줄 수 있어요 (내일 다시)",
   "m90.none": "{$0} 💵 현금 {$1}은 오늘 {$2}개를 다 써서 내일 줄 수 있어요 · 💎 {$1} 재고가 없어요",
+  "m94.t": "5.5장 · 찰칵, 사진관의 초대",
+  "m94.g": "📸 사진관 소개 손님 {$0}명 (메이크업 + 드라이·업스타일 · 30% 할인)",
+  "m94.owner": "지호 실장",
+  "m94.i1": "어느 오후, 길 건너 '빛담 사진관'의 지호 실장이 봄결 문을 두드렸다.",
+  "m94.i2": "프로필이랑 가족사진 찍으러 오는 손님들이, 메이크업이랑 머리를 같이 맡길 곳을 찾더라고요. 봄결이랑 손잡고 싶어요!",
+  "m94.i3": "와, 사진관에서 소개받고 오면 할인도 돼요?",
+  "m94.i4": "사진관 소개 손님은 메이크업이랑 머리까지 30% 할인. 대신 사진 속 봄결 실력, 제대로 보여 주자.",
+  "m94.i5": "📸 사진관 소개 손님 {$0}명 모시기 — 메이크업 + 드라이(또는 업스타일) 예약 · 30% 할인 · 모실 때마다 평판 +1",
+  "m94.c1": "손님들이 이번 사진이 인생 사진이래요! 앞으로도 계속 보낼게요.",
+  "m94.c2": "봄결 이름이 누군가의 액자 속에도 남는구나.",
+  "m94.c3": "📸 사진관 소개 손님은 앞으로도 하루 1~2명씩 예약하고 와요",
+  "m94.rvTag": " · <b class=\"phT\">📸 사진관 30%</b>",
   "m93.diaBtn": "<div class=\"adDay\"><button class=\"btn adBtn\" data-ad=\"dia\">📺 광고 보고 💎 <b>+{$0}</b></button></div>",
   "m93.diaGot": "📺 광고 보상 💎 +{$0} (보유 💎 {$1})",
   "m93.cnt": "<div class=\"adCnt\">📺 오늘 광고 <b>{$0}번</b> · {$1}</div>",
@@ -2981,7 +2994,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "93단계 · 테스트 버전",
+  "m41.cvVer": "94단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4997,6 +5010,11 @@ const RESV_CFG = {
 //  · 스토리 1장(인턴 채용) 이후 (스토리를 안 하면 noStoryDay일차부터) · 자동 영업인 날엔 오지 않고 다음 직접 영업일로 미룸
 //  · game.vip = { m: 마지막으로 처리한 달 · d: 오기로 한 날 · st: 'wait'(기다리는 중) / '' }
 const VIP_CFG = { on: true, need: 'ch1', noStoryDay: 3, svcs: ['dye', 'perm', 'heatperm', 'bleach'], times: [630, 660, 690, 720], tip: 1, rep: 10, dia: [[90, 6], [70, 4], [0, 2]], badge: '#ffd86b' };
+// 📸 94단계: 사진관 제휴 손님 (12/10 사용자 결정) — 5.5장이 시작되면 하루 1~2명 메이크업 예약으로 옴 (이후 계속)
+//  · 촬영/면접 메이크업 + 드라이(긴 머리는 upP 확률로 업스타일) · 결제 금액 disc 할인 · 계산하면 평판 무조건 +1 · 단골이 되지 않는 1회성 손님
+const PHOTO_CFG = { on: true, id: 'ch5p', need: 'ch5', n: 10, perDay: [1, 2], disc: 0.3, upP: 0.5 };
+const photoOn = () => { if (!PHOTO_CFG.on || !mkOpen()) return false; const S = game.story; return S && S.started ? (S.seen || []).includes(PHOTO_CFG.id) : (game.mkServed || 0) >= BRIDE_CFG.needMk; };
+const photoPrice = p => Math.round(p * (1 - PHOTO_CFG.disc) / 1000) * 1000;
 const vipMon = d => Math.floor((Math.max(1, d) - 1) / MONTH);
 const vipOk = () => { if (!VIP_CFG.on) return false; const S = game.story; return (S && S.started ? (S.done || []).includes(VIP_CFG.need) : day >= VIP_CFG.noStoryDay) && VIP_CFG.svcs.some(id => isUnlocked(SVC[id])); };
 const vipDiaOf = pat => (VIP_CFG.dia.find(([t]) => pat >= t) || [0, 0])[1];
@@ -5079,7 +5097,7 @@ const resvRegP = () => RESV_CFG.regBase + (RESV_CFG.regMax - RESV_CFG.regBase) *
 const resvNewShare = () => RESV_CFG.newBase + (RESV_CFG.newMax - RESV_CFG.newBase) * resvGrowth();
 const resvSlots = () => { const a = []; for (let t = RESV_CFG.first; t <= RESV_CFG.last; t += RESV_CFG.slot) a.push(t); return a; };
 const worksOn = (o, d) => { const w = wdIdx(d); return o === boss || (designers.includes(o) && !o.fired && !sickRisk(o) && !(w !== SAT && (o.offDays || []).includes(w))); };
-const rvPrice = r => priceOf(SVC[r.svc].price + (r.clinic ? CLINIC_ADD.price : 0) + (r.down ? DOWN_ADD.price : 0) + (r.mk && r.mkHair ? SVC[r.mkHair].price : 0));   // 💰 72단계
+const rvPrice = r => { const p = priceOf(SVC[r.svc].price + (r.clinic ? CLINIC_ADD.price : 0) + (r.down ? DOWN_ADD.price : 0) + (r.mk && r.mkHair ? SVC[r.mkHair].price : 0)); return r.photo ? photoPrice(p) : p; };   // 📸 94단계: 사진관 할인   // 💰 72단계
 const rvName = r => SVC[r.svc].icon + (r.clinic ? '🌿' : '') + (r.down ? DOWN_ADD.icon : '') + (r.mk && r.mkHair ? SVC[r.mkHair].icon : '') + ' ' + SVC[r.svc].name + (r.clinic ? T$("svcName.1") : '') + (r.down ? T$("svcName.2") : '') + (r.mk && r.mkHair ? '+' + SVC[r.mkHair].name : '');
 const rvOk = r => needSteps(r.mk ? mkStepsOf(r.svc, r.mkHair) : addDownStep(buildSteps(SVC[r.svc], r.clinic), r.down, r.svc)).every(has);
 // 23단계: 예약 소요 시간 (시술 + 클리닉 추가 + 다운펌 추가) · 디자이너 지정/미지정
@@ -5164,16 +5182,19 @@ function genResv(){
     const seatsOf = svc => nl ? nailSeatsFor(svc).length : MKSEATS.length;
     const mkBusy = (o, t, svc) => mkList.some(x => x.mkDes === o && x.t < t + SVC[svc].hours * 60 * MK_RESV.buf && t < x.t + SVC[x.svc].hours * 60 * MK_RESV.buf);
     const mkOv = (t, h, x) => x.t < t + h * 60 * MK_RESV.buf && t < x.t + rvHours(x) * 60 * MK_RESV.buf;   // 자리 점유 (헤어 대기 여유 포함)
-    for (let i = 0; i < mn; i++){
-      const svc = nl ? nailPickSvc() : mkPickSvc(d), bride = !!SVC[svc].bride;
+    const phN = !nl && photoOn() ? PHOTO_CFG.perDay[0] + Math.floor(Math.random() * (PHOTO_CFG.perDay[1] - PHOTO_CFG.perDay[0] + 1)) : 0;   // 📸 94단계
+    for (let i = 0; i < mn + phN; i++){
+      const ph = i < phN;
+      const svc = ph ? 'mk_photo' : nl ? nailPickSvc() : mkPickSvc(d), bride = !!SVC[svc].bride;
       if (seatsOf(svc) <= 0) continue;
       const long = bride || Math.random() < 0.8;
       let mkHair = null;
       if (!nl){
         if (bride) mkHair = 'up';   // 👰 본식은 항상 업스타일 포함 (4단계 공정)
         else if (Math.random() < MK_CFG.hairP[svc]) mkHair = long && isUnlocked(SVC.up) && Math.random() < MK_CFG.upP[svc] ? 'up' : 'dry';
+        if (ph) mkHair = long && isUnlocked(SVC.up) && Math.random() < PHOTO_CFG.upP ? 'up' : 'dry';   // 📸 메이크업 + 드라이(또는 업스타일)
       }
-      const rv = { id: seq, svc, mk: true, nail: nl, mkHair, long, reg: null, st: 'wait', des: null, mkDes: null, clinic: false, down: false };
+      const rv = { id: seq, svc, mk: true, nail: nl, mkHair, long, reg: null, st: 'wait', des: null, mkDes: null, clinic: false, down: false, photo: ph };
       const h = rvHours(rv), lim = rvLast(rv), opts = [];
       for (const t of slots){
         if (t > lim || mkList.filter(x => grp(x.svc) === grp(svc) && mkOv(t, h, x)).length >= seatsOf(svc)) continue;
@@ -5328,7 +5349,7 @@ function resvCard(){
         T$("ed.5", [RESV_CFG.edits, hTxt(rvHours(r)), clockStr(rvLast(D))]);
     }
     return `<div class="rvTr ${off ? 'cx' : ''} ${on ? 'on' : ''} ${r.vip ? 'vip' : ''}"><span class="c-t">${clockStr(r.t)}</span><span class="c-c" title="${r.reg ? T$("rows.1") : T$("resvReject.4")}">${r.vip ? '👑' : r.reg ? '💖' : '👤'}</span>` +
-      `<span class="c-s"><b>${rvName(r)}</b><small>${hTxt(rvHours(r))} · ${won(rvPrice(r))}${r.mk ? T$("rows.2") : ''}${r.vip ? T$("m92.vipTag") : ''}${warn}</small></span><span class="c-d">${r.mk ? (r.mkDes ? `💄 ${r.mkDes.letter}` : '💄') : rvDesShort(r.des)}</span><span class="c-b">${btns}</span></div>${ed}`;
+      `<span class="c-s"><b>${rvName(r)}</b><small>${hTxt(rvHours(r))} · ${won(rvPrice(r))}${r.mk ? T$("rows.2") : ''}${r.vip ? T$("m92.vipTag") : ''}${r.photo ? T$("m94.rvTag") : ''}${warn}</small></span><span class="c-d">${r.mk ? (r.mkDes ? `💄 ${r.mkDes.letter}` : '💄') : rvDesShort(r.des)}</span><span class="c-b">${btns}</span></div>${ed}`;
   }).join('');
   const g = Math.round(R.g * 100), share = Math.round(R.share * 100);
   const table = rows ? T$("table.1", [rows]) : '';
@@ -5846,6 +5867,7 @@ function spawnCustomer(si, lag = 0, reg = null, rv = null, mkSvc = null){
   if (c.regPick && !rv){ c.clinic = c.regPick.clinic && CLINIC_ADD.svcs.includes(c.svc); c.down = c.regPick.down && downFit(c) && DOWN_ADD.svcs.includes(c.svc); }   // 🗓️ 64단계: 단골은 주기가 된 추가 시술만
   if (rv){ c.resv = rv; c.clinic = !!rv.clinic && CLINIC_ADD.svcs.includes(c.svc); c.down = !!rv.down && downFit(c) && DOWN_ADD.svcs.includes(c.svc); }
   if (rv && rv.vip) c.vip = true;   // 👑 92단계
+  if (rv && rv.photo) c.photo = true;   // 📸 94단계
   if (c.mk){ c.clinic = false; c.down = false; }
   c.fv = !c.regular && !c.mk && !c.vip && fvLive();   // ⏳ 34단계: 60일차까지만 · 🎟️ 33단계: 첫방문(신규) 손님 → 계산 때 첫방문 할인
   c.steps = makeSteps(c);
@@ -5966,9 +5988,11 @@ function checkout(c){
       game.monthFvN++; game.monthFvDisc += fvDisc;
       if (dayStats){ dayStats.fvN = (dayStats.fvN || 0) + 1; dayStats.fvDisc = (dayStats.fvDisc || 0) + fvDisc; }
     }
+    if (c.photo && !c.photoDone){ c.photoDone = true; c.price = photoPrice(c.price); }   // 📸 94단계: 사진관 소개 할인
     if (adAutoOn() && AUTO_DAY.revMul !== 1 && !c.autoCut){ c.autoCut = true; c.price = Math.round(c.price * AUTO_DAY.revMul / 1000) * 1000; }   // 🤖 87단계: 자동 영업인 날 결제 금액
     game.money += c.price;
-    const repUp = Math.random() < repGainP() * (adAutoOn() ? AUTO_DAY.repMul : 1) ? 1 : 0; game.rep += repUp;   // 27단계: 평판 체감·상한 · 🤖 87단계: 자동 영업인 날 평판 오를 확률 ×repMul
+    const repUp = c.photo || Math.random() < repGainP() * (adAutoOn() ? AUTO_DAY.repMul : 1) ? 1 : 0; game.rep += repUp;   // 📸 94단계: 사진관 손님은 평판 무조건 +1
+    if (c.photo){ game.photoN = (game.photoN || 0) + 1; if (dayStats) dayStats.photoN = (dayStats.photoN || 0) + 1; }   // 27단계: 평판 체감·상한 · 🤖 87단계: 자동 영업인 날 평판 오를 확률 ×repMul
     game.totalRev += c.price; game.monthRev += c.price;
     const byBoss = c.payDesigner === boss;
     if (c.mk && !c.nail) game.mkServed = (game.mkServed || 0) + 1;   // 👰 30단계: 본식 해금 기준 (누적 메이크업 손님)
@@ -12893,6 +12917,24 @@ const CH = [
         ['R', T$("CH.88")],
       ];
     } },
+  // 📸 94단계: 5.5장 사진관 — 저장된 장 번호(S.ch)가 밀리지 않게 맨 끝에 붙임 · 화면 순서·카메오 진행(peakAs)은 5장 바로 뒤로 봄
+  { id: 'ch5p', peakAs: 'ch5', title: T$("m94.t"), goal: T$("m94.g", [PHOTO_CFG.n]), reward: { dia: 3 },
+    trig: () => game.story.done.includes(PHOTO_CFG.need) && mkOpen(),
+    prog: () => [Math.min(PHOTO_CFG.n, Math.max(0, (game.photoN || 0) - (game.story.base.photo || 0))), PHOTO_CFG.n],
+    onStart: () => { game.story.base.photo = game.photoN || 0; },
+    intro: [
+      ['T', T$("m94.t")],
+      ['N', T$("m94.i1")],
+      [{ n: T$("m94.owner"), e: '📷', c: '#7fb8a8' }, T$("m94.i2")],
+      ['sora', T$("m94.i3")],
+      ['B', T$("m94.i4")],
+      ['G', T$("m94.i5", [PHOTO_CFG.n])],
+    ],
+    clear: [
+      [{ n: T$("m94.owner"), e: '📷', c: '#7fb8a8' }, T$("m94.c1")],
+      ['B', T$("m94.c2")],
+      ['G', T$("m94.c3")],
+    ] },
 ];
 const CH_ID = Object.fromEntries(CH.map((c, i) => [c.id, i]));
 const BAD_END = [
@@ -13039,12 +13081,12 @@ function storyCanShow(){
 let stPrevPhase = null;
 // 📖 71단계: 다음 장 고르기 — 4.5·4.6·4.7·5·6장은 조건이 먼저 채워진 장부터 (메이크업실·본식을 일찍 열면 1주년을 기다리지 않음)
 //  · 그 밖의 장은 순서대로 · 피날레는 다른 장을 모두 마친 뒤
-const ST_FLEX = ['ch4a', 'ch4b', 'ch4c', 'ch5', 'ch6'];
+const ST_FLEX = ['ch4a', 'ch4b', 'ch4c', 'ch5', 'ch6', 'ch7'];   // 📸 94단계: ch7도 (뒤에 붙은 5.5장을 볼 수 있게 · 7장 뒤엔 피날레뿐이라 기존 순서는 그대로)
 function stNextIdx(){
   const S = game.story;
   for (let i = 1; i < CH.length; i++){
     const c = CH[i]; if (S.done.includes(c.id)) continue;
-    if (c.id === 'fin' && CH.some(x => x.id !== 'fin' && !S.done.includes(x.id))) return -1;
+    if (c.id === 'fin' && CH.some(x => x.id !== 'fin' && !S.done.includes(x.id))) continue;   // 📸 94단계: 피날레 뒤에 붙은 장도 확인
     if (c.trig()) return i;
     if (!ST_FLEX.includes(c.id)) return -1;
   }
@@ -13070,7 +13112,7 @@ function storyTick(){
   if (!S.active && phase === 'maintenance' && !S.queue.length && !S.ending){
     const ni = stNextIdx(), n = ni >= 0 ? CH[ni] : null;
     if (n){
-      S.ch = ni; S.peak = Math.max(S.peak || 0, ni); S.active = true; S.base = { posts: game.posts, shorts: game.shorts || 0, regs: game.regSeq || 0 };
+      S.ch = ni; S.peak = Math.max(S.peak || 0, n.peakAs ? CH_ID[n.peakAs] : ni); S.active = true; S.base = { posts: game.posts, shorts: game.shorts || 0, regs: game.regSeq || 0 };
       if (n.onStart) n.onStart();
       S.seen.push(n.id);
       S.queue.push(n.intro);
@@ -13117,7 +13159,8 @@ function storyBoot(){
 // 📚 스토리 다시 보기 (설정 메뉴)
 function storyLogHtml(){
   const S = game.story; if (!S) return '';
-  const chs = CH.filter(c => S.seen.includes(c.id));
+  const ordOf = c => c.peakAs ? CH_ID[c.peakAs] + 0.5 : CH_ID[c.id];   // 📸 94단계: 5.5장은 5장 바로 뒤에
+  const chs = CH.filter(c => S.seen.includes(c.id)).sort((a, b) => ordOf(a) - ordOf(b));
   return `<div class="setList noinfo"><div class="stGoalBox">${storyGoalHtml() || T$("storyLogHtml.1")}</div>` +
     chs.map(c => `<button class="btn" type="button" data-streplay="${c.id}" style="background:#a38b78">▶ ${c.title}${S.done.includes(c.id) ? ' ✓' : ''}</button>`).join('') +
     S.eps.map((e, i) => `<button class="btn" type="button" data-step="${i}" style="background:#8f7766">▶ ${e.t}</button>`).join('') +
