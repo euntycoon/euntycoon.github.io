@@ -792,7 +792,8 @@
   .depRow .dTag.move{background:#dfe9ff;color:#3a5aa0}
   .depRow .dd{margin-left:auto;color:#b0384d}
   .depRow .dDet{font-size:11.5px;color:#7a6658;margin:4px 0;line-height:1.5}
-  .depRow .btns{display:flex;gap:6px}
+  .depRow .btns{display:flex;gap:6px;flex-wrap:wrap}
+  .depRow .btns .btn.dia{flex-basis:100%;background:#4f7fd0;box-shadow:0 3px 0 #2c4f8f;color:#fff}.depRow .btns .btn.dia small{color:#e6eeff}.depRow .btns .btn.dia:disabled{background:#cdbfb3;box-shadow:none}
   .depRow .btns .btn{flex:1;font-size:12px;padding:6px 8px;background:#d98a4a}
   .depRow .btns .btn.send{background:#3fb8a2}
   .depRow .btns .btn small{font-weight:normal;font-size:10.5px}
@@ -2767,6 +2768,9 @@ Object.assign(I18N.dict.ko, {
   "m40.depCardHd": "🚪 디자이너 퇴사 관리",
   "m40.depRow": "<div class=\"depRow keep\"><div class=\"dTop\"><b style=\"color:{$0}\">{$1}</b> <span class=\"dTag {$2}\">{$3}</span> <b class=\"dd\">D-{$4}</b></div><div class=\"dDet\">💖 단골 {$5}명 중 약 {$6}명이 따라갈 수 있어요 · 남은 예약은 다른 디자이너에게 넘기거나 취소 · 미정산 급여 {$7} 즉시 지급 (프리랜서 · 퇴직금 없음)</div><div class=\"btns\">{$8}</div></div>",
   "m40.depRetain": "<button class=\"btn\" data-dep=\"retain\" data-id=\"{$0}\" {$1}>💰 만류하기<br><small>보너스 {$2} · 성공 약 {$3}%</small></button>",
+  "m99.retDia": "<button class=\"btn dia\" data-dep=\"dia\" data-id=\"{$0}\" {$1}>💎 확실히 붙잡기 <small>💎{$2} · 100% · 보유 💎{$3}</small></button>",
+  "m99.retOk": "💎 {$0}을(를) 붙잡았어요! (💎{$1} 사용) · 한동안 퇴사 고민 없이 일해요",
+  "m99.retNo": "💎 다이아가 모자라요 (💎{$0} 필요 · 보유 💎{$1})",
   "m40.depTried": "<button class=\"btn\" disabled>💬 이미 만류함<br><small>마음을 굳혔어요</small></button>",
   "m40.depSend": "<button class=\"btn send\" data-dep=\"send\" data-id=\"{$0}\">🎉 응원하며 보내기<br><small>오늘 바로 · 평판 +1 · 따라가는 단골↓</small></button>",
   "m40.depRisk": "<div class=\"depRisk keep\">💭 <b style=\"color:{$0}\">{$1}</b> {$2} 고민 중 <span class=\"rk\">{$3}</span> <button class=\"btn talk\" data-dep=\"talk\" data-id=\"{$4}\" {$5}>☕ 면담 ⚡{$6}</button></div>",
@@ -3059,7 +3063,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "98단계 · 테스트 버전",
+  "m41.cvVer": "99단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -11968,6 +11972,7 @@ const DEP_CFG = {
   follow: { indep: 0.6, move: 0.35 },   // 떠날 때 따라가는 단골 비율
   sendOffCut: 0.15,   // 🎉 응원하며 보내면 따라가는 단골 비율 감소
   retain: { indep: { p: 0.35, cost: 3000000 }, move: { p: 0.6, cost: 1500000 } },   // 💰 만류 (1회)
+  dia: { indep: 40, move: 20 },   // 💎 99단계: 다이아로 확실히 붙잡기 (100% · 💰 만류에 실패한 뒤에도 가능 · 12/10 사용자 결정 '💎는 퇴사 막기에만')
   calmDays: 30, calmMul: 0.3, retainCalm: 60,   // ☕ 면담·만류 성공 후 퇴사 고민 감소 기간·배율
   talkAp: 1,          // ☕ 면담 행동력
   showRisk: 0.0012,   // 이 확률(하루) 이상이면 '고민 중'으로 표시
@@ -12065,7 +12070,8 @@ function depCard(){
   const rows = pend.map(s => {
     const R = DEP_CFG.retain[s.depart.type], rg = regCount(s);
     const p = Math.round(Math.min(0.9, R.p + (incOf(s) >= INC_CFG.def ? 0.1 : 0)) * 100);
-    const btns = (s.depart.tried ? T$("m40.depTried") : T$("m40.depRetain", [s.id, game.money >= R.cost ? '' : 'disabled', won(R.cost), p])) + T$("m40.depSend", [s.id]);
+    const dn = DEP_CFG.dia ? DEP_CFG.dia[s.depart.type] : 0;   // 💎 99단계
+    const btns = (dn ? T$("m99.retDia", [s.id, game.dia >= dn ? '' : 'disabled', dn, game.dia]) : '') + (s.depart.tried ? T$("m40.depTried") : T$("m40.depRetain", [s.id, game.money >= R.cost ? '' : 'disabled', won(R.cost), p])) + T$("m40.depSend", [s.id]);
     return T$("m40.depRow", [dk(s.tagColor), s.name, s.depart.type, s.depart.type === 'indep' ? T$("m40.depIndepL") : T$("m40.depMoveL"), Math.max(0, s.depart.until - day), rg, Math.round(rg * DEP_CFG.follow[s.depart.type]), won(payOf(s)), btns]);
   }).join('');
   const rk = risky.map(([s, r]) => T$("m40.depRisk", [dk(s.tagColor), s.name, r.indep > r.move ? T$("m40.depIndepL") : T$("m40.depMoveL"),
@@ -12088,6 +12094,11 @@ function depAct(act, id){
     const p = Math.min(0.9, R.p + (incOf(s) >= INC_CFG.def ? 0.1 : 0));
     if (Math.random() < p){ s.depart = null; s.calmT = day + DEP_CFG.retainCalm; setMsg(T$("m40.depRetOk", [s.name, won(R.cost)])); }
     else setMsg(T$("m40.depRetNo", [s.name, won(R.cost), Math.max(0, s.depart.until - day)]));
+  } else if (act === 'dia' && s.depart && DEP_CFG.dia){   // 💎 99단계
+    const dn = DEP_CFG.dia[s.depart.type];
+    if (game.dia < dn){ setMsg(T$("m99.retNo", [dn, game.dia])); return; }
+    game.dia -= dn; s.depart = null; s.calmT = day + DEP_CFG.retainCalm; game.diaRetN = (game.diaRetN || 0) + 1;
+    setMsg(T$("m99.retOk", [s.name, dn])); toast(T$("m99.retOk", [s.name, dn]));
   } else if (act === 'send' && s.depart){
     const t = depLeave(s, s.depart.type, { goodwill: true }); if (t) setMsg(t + T$("m40.sevSend"));
   }
