@@ -969,7 +969,7 @@
   .rvRule{font-size:11.5px;color:#8c7766;margin-top:2px} .rvRule summary{cursor:pointer;width:max-content}
   .rvWk{margin-top:8px;padding:7px 9px;border-radius:10px;background:#f1eaff;border:1px solid #c9b3f2;font-size:12.5px;color:#4c3480}
 .btn.adBtn{background:#6a4fc0;color:#fff;border:1px solid #4e3a94;font-weight:bold}.btn.adBtn b{color:#ffe27a}
-.adCnt{margin:-2px 0 8px;font-size:12px;color:#5a4690;text-align:center}.adCnt b{color:#6a4fc0}.adCnt.got{color:#3d6a35}
+.adCnt{margin:-2px 0 8px;font-size:12px;color:#5a4690;text-align:center}.adCnt .adOk{color:#3d6a35;font-weight:bold}.adCnt b{color:#6a4fc0}.adCnt.got{color:#3d6a35}
 .adDay{margin:6px 0 8px}.adDay .btn{width:100%;padding:9px 6px;font-size:14px}.adDay.got{background:#eef8ec;border:1px solid #b9dcb0;border-radius:10px;padding:7px 10px;font-size:13px;color:#3d6a35;text-align:center}
 .adRescue{background:#fff6e0;border:1px solid #e8c77a;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13px;line-height:1.5}
 </style>
@@ -2837,6 +2837,13 @@ Object.assign(I18N.dict.ko, {
   "m90.bar": "<br><small>💵 남음 {$0}/{$1}</small>",
   "m90.used": "💵 오늘 현금 음료·간식 {$0}개를 다 썼어요 — 이제 💎 음료·간식만 줄 수 있어요 (내일 다시)",
   "m90.none": "{$0} 💵 현금 {$1}은 오늘 {$2}개를 다 써서 내일 줄 수 있어요 · 💎 {$1} 재고가 없어요",
+  "m93.diaBtn": "<div class=\"adDay\"><button class=\"btn adBtn\" data-ad=\"dia\">📺 광고 보고 💎 <b>+{$0}</b></button></div>",
+  "m93.diaGot": "📺 광고 보상 💎 +{$0} (보유 💎 {$1})",
+  "m93.cnt": "<div class=\"adCnt\">📺 오늘 광고 <b>{$0}번</b> · {$1}</div>",
+  "m93.step": "{$0}번 💎{$1}",
+  "m93.stepGot": "<span class=\"adOk\">✅ {$0}번 💎{$1}</span>",
+  "m93.toastN": "📺 오늘 광고 {$0}번 — {$1}번 더 보면 보너스 💎{$2}",
+  "m93.toastGot": "📺 오늘 광고 {$0}번! 보너스 💎{$1} (보유 💎{$2})",
   "m92.vipNew": "👑 내일 {$0} VIP 손님 예약이 들어왔어요! 클리닉제·약제 재고를 확인해 두세요",
   "m92.vipChip": "👑 내일 {$0} VIP 예약 · 클리닉제 확인",
   "m92.vipChipAuto": "👑 내일 VIP 예약 · 자동 영업이면 다음 직접 영업일로 미뤄져요",
@@ -2974,7 +2981,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "92단계 · 테스트 버전",
+  "m41.cvVer": "93단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -10373,7 +10380,7 @@ function renderSales(){
   } else {
     body = moneyCard();   // 🗑️ 63단계: 오늘 공과금 카드 삭제 (누적은 돈 카드에서)
   }
-  sm.innerHTML = hero + adDayHtml() + reviewCard() + kpi + (alerts ? `<div class="alerts">${alerts}</div>` : '') + stockCard() + segBar + body;   // 📝 78단계: 리뷰 카드   // 📦 40단계: 재고는 정산 화면에서
+  sm.innerHTML = hero + adDayHtml() + adDiaHtml() + adCntHtml() + reviewCard() + kpi + (alerts ? `<div class="alerts">${alerts}</div>` : '') + stockCard() + segBar + body;   // 📝 78단계: 리뷰 카드   // 📦 40단계: 재고는 정산 화면에서
 }
 function startLbl(){
   $('startBtn').textContent = T$("openShop.4", [day + 1, wdOf(day + 1)]);
@@ -10453,8 +10460,10 @@ function onAdRewardBuild(){
   refreshBuildUI();
 }
 // 📺 75단계: 광고 시청 보상 💎 — 광고 SDK의 '시청 완료' 콜백에서 onAdRewardDia()만 부르면 됨 (AD_DIA.on = false면 아직 꺼짐)
-const AD_DIA = { on: false, dia: 5 };
-function onAdRewardDia(){ if (!AD_DIA.on) return 0; game.dia += AD_DIA.dia; updateHud(); try { renderShop(); } catch (e) {} setMsg(T$("m75.adDia", [AD_DIA.dia, game.dia])); return AD_DIA.dia; }
+const AD_DIA = { on: true, dia: 5 };   // 📺 93단계: 켬 — '광고 보고 💎+5' 버튼 (횟수 제한 없음 · 12/10 사용자 결정)
+function onAdRewardDia(){ if (!AD_DIA.on) return 0; game.dia += AD_DIA.dia; updateHud(); try { renderShop(); renderSales(); } catch (e) {} setMsg(T$("m75.adDia", [AD_DIA.dia, game.dia])); toast(T$("m93.diaGot", [AD_DIA.dia, game.dia])); setTimeout(() => saveGame(true), 0); return AD_DIA.dia; }
+const adDiaHtml = () => AD_DIA.on ? T$("m93.diaBtn", [AD_DIA.dia]) : '';   // 📺 93단계: 정비 매출 탭(매출 1.5배 아래) · 구매 › 서비스 맨 위
+function adDiaGo(){ if (!AD_DIA.on) return; showRewardAd('dia', onAdRewardDia); }
 function requestAdCutBuild(){
   if (!BUILD_CFG.adReady){ setMsg(T$("requestAdCutBuild.1", [BUILD_CFG.adCutMin])); return; }
   showRewardAd('build', onAdRewardBuild);   // 📺 88단계: 광고 공통 함수로
@@ -10465,17 +10474,21 @@ function requestAdCutBuild(){
 //  앱 포장(AdMob 연결) 전에는 sim = true → 누르면 바로 '시청 완료'로 처리 (테스트용 · 출시 전 false)
 //  AdMob 연결: 앱 쪽에서 window.AdBridge.showRewarded(종류, 끝까지 봤으면 true 콜백)를 만들어 주면 자동으로 그쪽을 씀
 const AD_CFG = { sim: true, dayMul: 0.5, hsAgain: true, rescue: true, rescueRound: 100000,
-  bonusN: 3, bonusDia: 5 };   // 🎁 89단계: 하루(게임 날짜)에 광고를 3번 보면 💎5 · 하루 1번 (12/9 사용자 결정) · 기록 game.adToday = { d 날짜, n 본 횟수, got 받음 }
+  bonusN: 3, bonusDia: 5,
+  bonus: [[3, 5], [5, 5]] };   // 🎁 93단계: 하루에 광고 3번 → 💎5 · 5번 → 💎5 더 (12/10 사용자 결정 · 89단계 bonusN·bonusDia는 안 씀)   // 🎁 89단계: 하루(게임 날짜)에 광고를 3번 보면 💎5 · 하루 1번 (12/9 사용자 결정) · 기록 game.adToday = { d 날짜, n 본 횟수, got 받음 }
 // 🎁 89단계: 광고를 끝까지 볼 때마다 오늘 횟수 +1 → 3번째에 💎5 (하루 1번)
-const adToday = () => { const A = game.adToday; return A && A.d === day ? A : { d: day, n: 0, got: false }; };
+//  · 93단계: game.adToday = { d 날짜, n 본 횟수, k 받은 보너스 수 } (89단계 저장의 got: true는 k 1로 봄)
+const adToday = () => { const A = game.adToday; if (A && A.d === day){ if (A.k == null) A.k = A.got ? 1 : 0; return A; } return { d: day, n: 0, k: 0 }; };
 function adCount(){
   const A = game.adToday = adToday(); A.n++;
-  if (!A.got && A.n >= AD_CFG.bonusN){ A.got = true; game.dia += AD_CFG.bonusDia; updateHud(); setTimeout(() => toast(T$("m89.toastGot", [A.n, AD_CFG.bonusDia, game.dia])), 900); }
-  else if (!A.got) setTimeout(() => toast(T$("m89.toastN", [A.n, AD_CFG.bonusN, AD_CFG.bonusN - A.n, AD_CFG.bonusDia])), 900);
+  const B = AD_CFG.bonus || [], nx = B[A.k];
+  if (nx && A.n >= nx[0]){ A.k++; game.dia += nx[1]; updateHud(); try { renderShop(); } catch (e) {} setTimeout(() => toast(T$("m93.toastGot", [A.n, nx[1], game.dia])), 900); }
+  else if (nx) setTimeout(() => toast(T$("m93.toastN", [A.n, nx[0] - A.n, nx[1]])), 900);
 }
 function adCntHtml(){
-  if (!AD_CFG.bonusN) return '';
-  const A = adToday(); return A.got ? T$("m89.cntGot", [AD_CFG.bonusDia]) : T$("m89.cnt", [A.n, AD_CFG.bonusN, AD_CFG.bonusDia]);
+  const B = AD_CFG.bonus || []; if (!B.length) return '';
+  const A = adToday();
+  return T$("m93.cnt", [A.n, B.map(([n, d], i) => T$(i < A.k ? "m93.stepGot" : "m93.step", [n, d])).join(' · ')]);
 }
 let adBusy = false;
 function showRewardAd(kind, onDone){
@@ -10494,8 +10507,8 @@ function showRewardAd(kind, onDone){
 const adDayAmt = () => { const D = dayStats; return D && day >= 1 && !D.adBonus ? Math.round((D.income || 0) * AD_CFG.dayMul / 1000) * 1000 : 0; };
 function adDayHtml(){
   const D = dayStats; if (!D || !AD_CFG.dayMul) return '';
-  if (D.adBonus) return T$("m88.dayGot", [won(D.adBonus)]) + adCntHtml();
-  const a = adDayAmt(); return a > 0 ? T$("m88.dayBtn", [won(a)]) + adCntHtml() : '';
+  if (D.adBonus) return T$("m88.dayGot", [won(D.adBonus)]);
+  const a = adDayAmt(); return a > 0 ? T$("m88.dayBtn", [won(a)]) : '';
 }
 function adDayGo(){
   if (phase !== 'maintenance' || !adDayAmt()) return;
@@ -10512,6 +10525,7 @@ const rescueAmt = lim => { const over = Math.max(0, loanBal() - lim), pad = rent
 document.addEventListener('click', e => {
   const b = e.target && e.target.closest ? e.target.closest('[data-ad]') : null; if (!b || b.disabled) return;
   if (b.dataset.ad === 'day') adDayGo();
+  else if (b.dataset.ad === 'dia') adDiaGo();   // 📺 93단계
 });
 function skipBuildTest(){
   if (!TEST_MODE) return;
@@ -10724,7 +10738,7 @@ function renderShop(){
     .concat(svT({ icon: TONIC.icon, name: TONIC.name, cost: TONIC.dia, own: T$("diaTiles.3", [game.tonic, TONIC.unit]), eff: T$("diaTiles.4", [TONIC.recover, Math.round((1 - TONIC_BUFF.dia) * 100)]), q: 'tonic' }));
   const cashTiles = DRINKS.map(d => { const v = drinkVar(d.id, true); return svT({ cash: true, icon: d.icon, name: d.name, cost: v.cost, own: T$("diaTiles.1", [drinkStockC[d.id], d.unit]), eff: T$("diaTiles.2", [v.boost, Math.round((1 - v.drain) * 100), Math.round(v.tip * 100), v.bigTip ? T$("serveDrink.6") : '']), q: 'cdrink', qid: d.id }); })
     .concat(svT({ cash: true, icon: TONIC.icon, name: TONIC.name, cost: TONIC_CASH.cost, own: T$("diaTiles.3", [game.tonicC, TONIC.unit]), eff: T$("diaTiles.4", [TONIC_CASH.recover, Math.round((1 - TONIC_BUFF.cash) * 100)]), q: 'ctonic' }));
-  $('drinkShop').innerHTML = autoDayHtml() + T$("renderShop.1", [AUTO_CFG.drink, AUTO_CFG.snack, AUTO_CFG.tonicSta, autoRowHtml()]) +
+  $('drinkShop').innerHTML = (AD_DIA.on ? adDiaHtml() + adCntHtml() : '') + autoDayHtml() + T$("renderShop.1", [AUTO_CFG.drink, AUTO_CFG.snack, AUTO_CFG.tonicSta, autoRowHtml()]) +
     T$("renderShop.2", [game.dia, diaTiles.join('')]) +
     T$("renderShop.3", [cashTiles.join(''), CASH_DAY.max]) +
     T$("renderShop.4", [DRINK_CFG.threshold, DRINK_CFG.paid ? T$("renderShop.5") : '']) +
