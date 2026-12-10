@@ -537,6 +537,8 @@
   .rvTr.rvHd{position:sticky;top:0;z-index:1;background:#f3e6d6;color:#8c7766;font-size:11px;font-weight:bold;padding:4px 6px}
   .rvTr.on{background:#f1ebff}
   .rvTr.cx{opacity:.45}
+  .rvTr.vip{background:#fff1c4;box-shadow:inset 3px 0 0 #e0a800} .rvTr.vip .c-s b{color:#9a6400} .vipT{color:#b07800;font-weight:bold}   /* 👑 92단계: VIP 예약 */
+  .chipgo.vipc{background:#fff1c4;border-color:#e0a800;color:#8a5a00}
   .rvTr .c-t{font-weight:bold;color:#b07415;font-size:11.5px;white-space:nowrap}
   .rvTr .c-c{text-align:center}
   .rvTr .c-s{min-width:0;line-height:1.3}
@@ -2835,6 +2837,16 @@ Object.assign(I18N.dict.ko, {
   "m90.bar": "<br><small>💵 남음 {$0}/{$1}</small>",
   "m90.used": "💵 오늘 현금 음료·간식 {$0}개를 다 썼어요 — 이제 💎 음료·간식만 줄 수 있어요 (내일 다시)",
   "m90.none": "{$0} 💵 현금 {$1}은 오늘 {$2}개를 다 써서 내일 줄 수 있어요 · 💎 {$1} 재고가 없어요",
+  "m92.vipNew": "👑 내일 {$0} VIP 손님 예약이 들어왔어요! 클리닉제·약제 재고를 확인해 두세요",
+  "m92.vipChip": "👑 내일 {$0} VIP 예약 · 클리닉제 확인",
+  "m92.vipChipAuto": "👑 내일 VIP 예약 · 자동 영업이면 다음 직접 영업일로 미뤄져요",
+  "m92.vipLater": "👑 오늘은 자동 영업이라 VIP 손님 예약을 다음에 직접 영업하는 날로 미뤘어요",
+  "m92.vipRow": "VIP",
+  "m92.vipTag": " · <b class=\"vipT\">👑 VIP</b>",
+  "m92.vipArrive": "👑 {$0} VIP 손님이 도착했어요! 빨리 모실수록 💎를 더 받아요",
+  "m92.vipPaid": "👑 VIP 손님 만족! 팁 {$0} · ⭐ +{$1} · 💎 +{$2}",
+  "m92.vipGone": "👑 VIP 손님이 그냥 돌아가셨어요… 다음 달에 다시 와요",
+  "m92.wkStar": "★{$0} 이상",
   "m89.cnt": "<div class=\"adCnt\">📺 오늘 광고 <b>{$0} / {$1}</b> · {$1}번 보면 💎{$2} 보너스</div>",
   "m89.cntGot": "<div class=\"adCnt got\">📺 오늘 광고 보너스 💎{$0} 받았어요 (내일 다시)</div>",
   "m89.toastN": "📺 오늘 광고 {$0} / {$1} — {$2}번 더 보면 💎{$3}",
@@ -2863,11 +2875,11 @@ Object.assign(I18N.dict.ko, {
   "m78.noRevFew": "손님이 {$0}명 미만이라 오늘은 리뷰가 없어요",
   "m78.r5": "“완벽한 하루! 기다린 줄도 몰랐어요”", "m78.r4": "“실수 없이 깔끔했어요”", "m78.r3": "“전반적으로 좋았어요”", "m78.r2": "“조금 아쉬웠어요”", "m78.r1": "“다음엔 더 잘해 주세요…”",
   "m78.wkT": "🎯 주간 도전",
-  "m78.wkGoal": "{$0}일~{$1}일차 중 <b>★{$2} 리뷰 {$3}일</b> 받기 · 보상 💎{$4}",
+  "m78.wkGoal": "{$0}일~{$1}일차 중 <b>{$2} 리뷰 {$3}일</b> 받기 · 보상 💎{$4}",
   "m78.wkProg": "진행 <b>{$0} / {$1}</b>일 · 남은 날 {$2}일",
   "m78.wkDone": "🎉 달성! 💎{$0}를 받았어요",
   "m78.wkFail": "이번 도전은 끝났어요 ({$0} / {$1}일)",
-  "m78.wkNew": "🎯 주간 도전 등장! 다음 7일 중 ★{$0} 리뷰 {$1}일 → 💎{$2}",
+  "m78.wkNew": "🎯 주간 도전 등장! 다음 7일 중 {$0} 리뷰 {$1}일 → 💎{$2}",
   "m78.wkClear": "🎯 주간 도전 달성! 💎 +{$0}",
   "m78.chipAvg": "📝 평점 {$0}",
   "m78.chipWk": "🎯 ★{$0} {$1}/{$2}",
@@ -2962,7 +2974,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "91단계 · 테스트 버전",
+  "m41.cvVer": "92단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4973,6 +4985,41 @@ const RESV_CFG = {
   desP: 0.4,         // 23단계: 일반 예약 손님이 디자이너를 지정할 확률 (나머지는 미지정 → 순번 배정)
   wait: 60,          // 좌석이 없어 예약 손님이 밖에서 기다릴 수 있는 최대 시간(분) → 넘기면 예약 취소 · 평판 -1
 };
+// 👑 92단계: VIP 손님 (12/10 사용자 결정) — 한 달(30일)에 1번 · 무조건 예약(오전) · 화학 시술(염색·펌·열펌·탈색 중 열린 것) + 클리닉 추가
+//  · 계산 때 팁 = 결제 금액 × tip · 평판 +rep · 💎 = 계산 순간 인내심 기준 dia [[이상, 개수]] · 화나서·불만족으로 가면 보상 없음
+//  · 스토리 1장(인턴 채용) 이후 (스토리를 안 하면 noStoryDay일차부터) · 자동 영업인 날엔 오지 않고 다음 직접 영업일로 미룸
+//  · game.vip = { m: 마지막으로 처리한 달 · d: 오기로 한 날 · st: 'wait'(기다리는 중) / '' }
+const VIP_CFG = { on: true, need: 'ch1', noStoryDay: 3, svcs: ['dye', 'perm', 'heatperm', 'bleach'], times: [630, 660, 690, 720], tip: 1, rep: 10, dia: [[90, 6], [70, 4], [0, 2]], badge: '#ffd86b' };
+const vipMon = d => Math.floor((Math.max(1, d) - 1) / MONTH);
+const vipOk = () => { if (!VIP_CFG.on) return false; const S = game.story; return (S && S.started ? (S.done || []).includes(VIP_CFG.need) : day >= VIP_CFG.noStoryDay) && VIP_CFG.svcs.some(id => isUnlocked(SVC[id])); };
+const vipDiaOf = pat => (VIP_CFG.dia.find(([t]) => pat >= t) || [0, 0])[1];
+// 내일(d) 예약에 넣을 VIP 손님 — 이번 달 VIP를 아직 안 정했으면 이번 달 안의 하루를 정해 둠
+function vipResv(d, id){
+  if (!vipOk()) return null;
+  const V = game.vip || (game.vip = { m: -1, d: 0, st: '' });
+  if (V.st !== 'wait'){
+    const m = vipMon(d); if (m <= V.m) return null;
+    const end = (m + 1) * MONTH; V.m = m; V.st = 'wait'; V.d = d + Math.floor(Math.random() * (end - d + 1));
+  }
+  if (V.d > d || autoDayNext()) return null;   // 🤖 자동 영업인 날엔 미룸
+  const svcs = VIP_CFG.svcs.filter(x => isUnlocked(SVC[x])), long = Math.random() < 0.7;
+  const rv = { id, svc: pick(svcs), long, hs: hsPick(long), reg: null, st: 'wait', des: null, vip: true, clinic: true, down: false };
+  const ts = VIP_CFG.times.filter(t => t <= rvLast(rv));
+  rv.t = ts.length ? pick(ts) : RESV_CFG.first;
+  return rv;
+}
+function vipEnd(){ const V = game.vip; if (V){ V.st = ''; V.m = Math.max(V.m, vipMon(day)); } }
+function vipGoneMsg(){ vipEnd(); setTimeout(() => toast(T$("m92.vipGone")), 300); }
+function vipPaid(c, h){
+  c.vipPaid = true; vipEnd();
+  const tip = Math.round(c.price * VIP_CFG.tip / 1000) * 1000, pat = Math.max(0, Math.min(100, c.patience)), dia = vipDiaOf(pat);
+  game.money += tip; game.monthTips += tip; game.totalTips += tip;
+  game.rep += VIP_CFG.rep; game.dia += dia; game.vipN = (game.vipN || 0) + 1;
+  if (dayStats){ dayStats.tips += tip; dayStats.tipN++; dayStats.vip = { tip, dia, pat: Math.round(pat) }; }
+  addFloat(h.x, h.y - 64, `👑 💎+${dia} ⭐+${VIP_CFG.rep}`, '#ffd86b');
+  addFloat(h.x - 30, h.y - 44, '💝 +' + won(tip), '#ff9ad5');
+  toast(T$("m92.vipPaid", [won(tip), VIP_CFG.rep, dia]));
+}
 // 26단계: 매장 처리 능력 기반 예약 한도 — 시술석·출근 디자이너(+사장님)·샴푸대·인턴으로 하루에 소화 가능한 예약 건수·시술 시간을 계산 (숫자만 바꾸면 됨)
 //  use: 영업 10시간 중 예약에 내줄 비율(나머지는 워크인 몫) · perWorker: 시술 인력 1명당 최대 예약 건수 · bossW: 사장님 시술 인력 환산 · minN: 최소 한도
 const RESV_CAP = { use: 0.65, perWorker: 5,   /* 64단계: 진행도(lateW)만큼 use +0.3 · perWorker +2 */ bossW: 0.6, minN: 2, bedW: 0.15, internW: 0.12, supBase: 0.55 };
@@ -5065,6 +5112,9 @@ function genResv(){
     return t;
   };
   let seq = 1;
+  // 👑 92단계: VIP 손님 예약 (한 달에 1번 · 오전)
+  const vrv = vipResv(d, seq);
+  if (vrv){ usedH += rvHours(vrv); perSlot[vrv.t] = 1; seq++; list.push(vrv); setTimeout(() => toast(T$("m92.vipNew", [clockStr(vrv.t)])), 900); }
   // 💖 단골 예약: 재방문 날짜가 된 단골 + 지명 디자이너가 그날 출근
   for (const r of game.regulars){
     if (r.inShop || r.booked || r.next > d || !worksOn(r.owner, d) || Math.random() >= regP) continue;
@@ -5167,7 +5217,7 @@ function resvApply(id){
 function resvConsult(c){
   if (!c.resv || c.resvDone) return '';
   c.resvDone = true;
-  if (c.mk) return '';   // 💄 메이크업 예약은 예약 메뉴 그대로 진행
+  if (c.mk || c.vip) return '';   // 💄 메이크업 예약은 예약 메뉴 그대로 진행 · 👑 VIP도 그대로
   if (Math.random() >= RESV_CFG.change) return '';
   const before = `${svcIcon(c)} ${svcName(c)}`;
   const opts = ['svc', 'svc'];
@@ -5198,7 +5248,7 @@ function resvTick(){
     if (r.reg && !game.regulars.includes(r.reg)) r.reg = null;          // 담당 디자이너 퇴사 등으로 단골 관계가 끊긴 경우 일반 예약으로
     if (!r.rolled){
       r.rolled = true;
-      if (Math.random() < (r.reg ? RESV_CFG.noShowReg : RESV_CFG.noShow)){
+      if (!r.vip && Math.random() < (r.reg ? RESV_CFG.noShowReg : RESV_CFG.noShow)){   // 👑 VIP는 노쇼 없음
         r.st = 'noshow'; if (dayStats) dayStats.resvNo++;
         if (r.reg){ const g = r.reg; g.booked = null; regPlan(g); const t = day + Math.round(rand(REG_CFG.retry[0], REG_CFG.retry[1])); Object.keys(g.due).forEach(s => { if (g.due[s] < t) g.due[s] = t; }); g.next = regMinDue(g); }
         setMsg(T$("resvTick.1", [clockStr(r.t), r.reg ? T$("resvReject.3", [regOwnerName(r.reg.owner)]) : '', rvName(r)]));
@@ -5209,6 +5259,7 @@ function resvTick(){
     if (si < 0){
       if (m > r.t + RESV_CFG.wait){
         r.st = 'miss'; game.rep -= 1; updateHud(); if (dayStats) dayStats.resvMiss++;
+        if (r.vip) vipGoneMsg();
         if (r.reg){ r.reg.booked = null; r.reg.next = day + 2; }
         setMsg(T$("resvTick.2", [clockStr(r.t)]));
       } else blocked = true;
@@ -5233,6 +5284,7 @@ function resvTick(){
     else { c.nominee = null; if (want) extra = T$("extra.1", [regOwnerName(want)]); }
     c.rvRot = !c.nominee;
     const late = m > r.t + 5 ? T$("late.1", [Math.round(m - r.t)]) : '';
+    if (r.vip) toast(T$("m92.vipArrive", [clockStr(r.t)]));
     setMsg(T$("resvTick.7", [clockStr(r.t), reg ? T$("resvTick.8") : '', c.nominee ? T$("resvTick.9", [regOwnerName(c.nominee)]) : T$("resvTick.10"), c.id, rvName(r), late, extra]));
   }
   return blocked;
@@ -5242,6 +5294,7 @@ function resvCloseDay(){
   for (const r of R.list){
     if (r.st !== 'wait') continue;
     r.st = 'miss'; if (dayStats) dayStats.resvMiss++;
+    if (r.vip) vipEnd();
     if (r.reg){ r.reg.booked = null; r.reg.next = day + 2; }
   }
 }
@@ -5255,7 +5308,7 @@ function resvCard(){
     const off = r.st !== 'wait', on = resvEditing === r.id && !off && !r.mk;   // 💄 메이크업 예약은 거절만 가능 (담당 메이크업 디자이너 고정)
     const warn = (!off && !rvOk(r) ? T$("warn.1") : '') + (!off && r.des && !rvDesOk(r.des, d) ? T$("warn.2") : '') +
       (r.edited ? ' <span class="rvTag">✏️</span>' : '') + (r.st === 'cancel' ? T$("warn.3") : '');
-    const btns = off ? '<span class="use">-</span>' : (r.mk ? '' : `<button class="btn" data-rve="${r.id}" ${!on && R.edits <= 0 ? 'disabled' : ''}>${on ? '✕' : '✏️'}</button>`) + `<button class="btn x" data-rvx="${r.id}" ${R.edits <= 0 ? 'disabled' : ''}>🙅</button>`;
+    const btns = off ? '<span class="use">-</span>' : r.vip ? `<span class="use vipT">${T$("m92.vipRow")}</span>` : (r.mk ? '' : `<button class="btn" data-rve="${r.id}" ${!on && R.edits <= 0 ? 'disabled' : ''}>${on ? '✕' : '✏️'}</button>`) + `<button class="btn x" data-rvx="${r.id}" ${R.edits <= 0 ? 'disabled' : ''}>🙅</button>`;
     let ed = '';
     if (on){
       if (!rvDraft || rvDraft.id !== r.id) rvDraft = { id: r.id, t: r.t, des: r.des || null, svc: r.svc, clinic: !!r.clinic, down: !!r.down, long: r.long, hs: r.hs };
@@ -5267,8 +5320,8 @@ function resvCard(){
         T$("ed.4", [r.id, R.edits <= 0 ? 'disabled' : '']) +
         T$("ed.5", [RESV_CFG.edits, hTxt(rvHours(r)), clockStr(rvLast(D))]);
     }
-    return `<div class="rvTr ${off ? 'cx' : ''} ${on ? 'on' : ''}"><span class="c-t">${clockStr(r.t)}</span><span class="c-c" title="${r.reg ? T$("rows.1") : T$("resvReject.4")}">${r.reg ? '💖' : '👤'}</span>` +
-      `<span class="c-s"><b>${rvName(r)}</b><small>${hTxt(rvHours(r))} · ${won(rvPrice(r))}${r.mk ? T$("rows.2") : ''}${warn}</small></span><span class="c-d">${r.mk ? (r.mkDes ? `💄 ${r.mkDes.letter}` : '💄') : rvDesShort(r.des)}</span><span class="c-b">${btns}</span></div>${ed}`;
+    return `<div class="rvTr ${off ? 'cx' : ''} ${on ? 'on' : ''} ${r.vip ? 'vip' : ''}"><span class="c-t">${clockStr(r.t)}</span><span class="c-c" title="${r.reg ? T$("rows.1") : T$("resvReject.4")}">${r.vip ? '👑' : r.reg ? '💖' : '👤'}</span>` +
+      `<span class="c-s"><b>${rvName(r)}</b><small>${hTxt(rvHours(r))} · ${won(rvPrice(r))}${r.mk ? T$("rows.2") : ''}${r.vip ? T$("m92.vipTag") : ''}${warn}</small></span><span class="c-d">${r.mk ? (r.mkDes ? `💄 ${r.mkDes.letter}` : '💄') : rvDesShort(r.des)}</span><span class="c-b">${btns}</span></div>${ed}`;
   }).join('');
   const g = Math.round(R.g * 100), share = Math.round(R.share * 100);
   const table = rows ? T$("table.1", [rows]) : '';
@@ -5785,8 +5838,9 @@ function spawnCustomer(si, lag = 0, reg = null, rv = null, mkSvc = null){
   c.down = downFit(c) && DOWN_ADD.svcs.includes(c.svc) && isUnlocked(SVC.down) && Math.random() < DOWN_ADD.chance;   // 짧은 머리 손님의 다운펌 추가
   if (c.regPick && !rv){ c.clinic = c.regPick.clinic && CLINIC_ADD.svcs.includes(c.svc); c.down = c.regPick.down && downFit(c) && DOWN_ADD.svcs.includes(c.svc); }   // 🗓️ 64단계: 단골은 주기가 된 추가 시술만
   if (rv){ c.resv = rv; c.clinic = !!rv.clinic && CLINIC_ADD.svcs.includes(c.svc); c.down = !!rv.down && downFit(c) && DOWN_ADD.svcs.includes(c.svc); }
+  if (rv && rv.vip) c.vip = true;   // 👑 92단계
   if (c.mk){ c.clinic = false; c.down = false; }
-  c.fv = !c.regular && !c.mk && fvLive();   // ⏳ 34단계: 60일차까지만 · 🎟️ 33단계: 첫방문(신규) 손님 → 계산 때 첫방문 할인
+  c.fv = !c.regular && !c.mk && !c.vip && fvLive();   // ⏳ 34단계: 60일차까지만 · 🎟️ 33단계: 첫방문(신규) 손님 → 계산 때 첫방문 할인
   c.steps = makeSteps(c);
   c.price = sv.price + (c.clinic ? CLINIC_ADD.price : 0) + (c.down ? DOWN_ADD.price : 0) + (c.mkHair ? SVC[c.mkHair].price : 0);
   seat.cust = c;
@@ -5807,6 +5861,7 @@ function freeLinks(c, keepDesigner){
   if (!keepDesigner && c.mkD){ if (c.mkD.task && c.mkD.task.cust === c) c.mkD.task = null; c.mkD.clients = c.mkD.clients.filter(x => x !== c); c.mkD = null; }   // 💄 담당 메이크업 디자이너
 }
 function leave(c, mood){
+  if (c.vip && !c.vipPaid && !c.vipGone){ c.vipGone = true; vipGoneMsg(); }   // 👑 92단계: VIP가 그냥 가면 이번 달은 끝
   if (c.mkHold){ c.mkHold.hold = null; c.mkHold = null; }   // 👰 홀드해 둔 메이크업석 해제
   if (c.regular){ const r = c.regular; r.inShop = false; if (r.visitDay !== day){ regPlan(r); const t = day + Math.round(rand(REG_CFG.retry[0], REG_CFG.retry[1])); Object.keys(r.due).forEach(s => { if (r.due[s] < t) r.due[s] = t; }); r.next = regMinDue(r); } }   // 🗓️ 64단계: 시술 못 받고 가면 1~2주 뒤 다시
   const a = release(c);
@@ -5939,6 +5994,7 @@ function checkout(c){
       addFloat(h.x + 30, h.y - 42, '💝 +' + won(tip), '#ff9ad5');
       tipTxt = T$("tipTxt.1", [won(tip)]);
     }
+    if (c.vip) vipPaid(c, h);   // 👑 92단계
     const dn = (c.mk && c.payMk ? ` · ${c.nail ? '💅' : '💄'} ${c.payMk.name}` : '') + (byBoss ? T$("dn.1") : c.payDesigner ? T$("resvTick.4", [c.payDesigner.name]) : '');
     const rtTxt = tryRetail(c, h);
     const rgTxt = c.mk ? '' : regAfter(c, tip, h);   // 메이크업 손님은 헤어 단골 전환 대상 아님
@@ -6227,7 +6283,8 @@ const adAutoOn = () => !!(game.autoUntil && day <= game.autoUntil);
 // 🤖 86단계: 💎 자동 영업 (12/9 사용자 결정 '하루 💎2 · 리뷰·미니게임 없음 · 팁 확률 절반 · 판촉 확률 절반 · 1장 이후')
 //  · 구매 › ☕ 서비스 맨 위에서 산 날(game.autoBank)을 '내일 자동'(game.autoNext)이 ON이면 영업 시작 때 1일씩 써서 그날 game.autoUntil = day
 //  · packs: [일, 💎] · tipMul·retailMul: 자동인 날 팁·판촉 판매 확률 배율 · 87단계 repMul: 평판 오를 확률 배율 · revMul: 시술 결제 금액 배율 · need: 이 장을 끝내야 열림 (스토리를 안 하면 noStoryDay일차부터)
-const AUTO_DAY = { on: true, packs: [[1, 2], [3, 5], [7, 10]], tipMul: 0.5, retailMul: 0.5, repMul: 0.9, revMul: 0.95, speed: 2,   // ⏩ 91단계: 자동 영업인 날은 2배속 (12/10 사용자 결정 '자동만으론 메리트 부족')
+const AUTO_DAY = { on: true, packs: [[1, 1], [3, 3], [7, 7]],   // 💎 92단계: 하루 💎1 · 묶음 할인 없음 (예전 1일 💎2 · 3일 💎5 · 7일 💎10)
+  tipMul: 0.5, retailMul: 0.5, repMul: 0.9, revMul: 0.95, speed: 2,   // ⏩ 91단계: 자동 영업인 날은 2배속 (12/10 사용자 결정 '자동만으론 메리트 부족')
   need: 'ch1', noStoryDay: 3 };
 const autoDayOk = () => { const S = game.story; return S && S.started ? (S.done || []).includes(AUTO_DAY.need) : day >= AUTO_DAY.noStoryDay; };
 const autoDayNext = () => AUTO_DAY.on && !!game.autoNext && (game.autoBank || 0) > 0 && autoDayOk();   // 📺 추후: 광고 보상 n일 자동 플레이 (game.autoUntil = day + n - 1)
@@ -8553,8 +8610,8 @@ function patienceBar(x, y, v){
   rr(x - w/2, y, Math.max(3, w * v / 100), h, h/2, col);
 }
 
-const BADGE_BG = { resv: '#a9dcf7', reg: '#ffbfdc', cur: null };   // 🎈 61단계: 시술 풍선 배경색 (예약 하늘색 · 단골 핑크)
-const badgeBgOf = c => c.resv && c.regular ? [BADGE_BG.resv, BADGE_BG.reg] : c.resv ? [BADGE_BG.resv] : c.regular ? [BADGE_BG.reg] : null;
+const BADGE_BG = { resv: '#a9dcf7', reg: '#ffbfdc', vip: VIP_CFG.badge, cur: null };   // 🎈 61단계: 시술 풍선 배경색 (예약 하늘색 · 단골 핑크)
+const badgeBgOf = c => c.vip ? [BADGE_BG.vip] : c.resv && c.regular ? [BADGE_BG.resv, BADGE_BG.reg] : c.resv ? [BADGE_BG.resv] : c.regular ? [BADGE_BG.reg] : null;
 // 🔣 38단계: 손님 머리 위 아이콘 배지 — 흰 원 + 상태 아이콘 + 색 테두리 · pr(0~1)이면 진행 링 · o.sub: 오른쪽 아래 작은 보조 아이콘 · o.tag: 담당자 글자 원
 function iconBadge(x, y, icon, col, pr, o){
   const S = US * Math.max(0.8, PILL_S), R = 12 * S, cy = y - R;
@@ -9939,7 +9996,9 @@ function gameOver(list, box, total, rsc){
 //  하루 리뷰: 실수(화난 + 불만족) · 옮기는 순간 인내심 평균(dragDrop · 음료·간식 효과 포함)으로 매김
 //  다시 하기 대신 '다음 날로 만회' — 평점은 최근 avgDays일 평균이라 망친 하루도 며칠 잘하면 회복
 const REVIEW_CFG = { on: true, minServed: 5, s5: 75, s4: 60, s3: 0.02, s2: 0.05, avgDays: 7, keep: 30 };
-const WEEK_CFG = { on: true, fromDay: 7, chance: 0.4, len: 7, star: 5, need: 5, dia: 5, noRepeat: true };
+const WEEK_CFG = { on: true, fromDay: 7, chance: 0.4, len: 7, star: 5, need: 5, dia: 5, noRepeat: true, lateLv: 8, lateStar: 4 };   // 🎯 92단계: 매장 Lv.8부터는 ★4 이상
+const wkStarNow = () => game.level >= WEEK_CFG.lateLv ? WEEK_CFG.lateStar : WEEK_CFG.star;
+const wkStarTxt = n => n < 5 ? T$("m92.wkStar", [n]) : '★' + n;
 function reviewStar(D){
   const C = REVIEW_CFG, miss = (D.angry || 0) + (D.unsat || 0), n = (D.served || 0) + miss;
   const pat = D.mvN ? D.mvPat / D.mvN : 100, rate = n ? miss / n : 0;
@@ -9974,8 +10033,9 @@ function weekTick(s){
   if (day >= WEEK_CFG.fromDay && day % WEEK_CFG.len === 0 && (!game.wk || game.wk.end)){
     const prev = game.wk, rested = !prev || !WEEK_CFG.noRepeat || prev.to < day;
     if (rested && Math.random() < WEEK_CFG.chance){
-      game.wk = { from: day + 1, to: day + WEEK_CFG.len, star: WEEK_CFG.star, need: WEEK_CFG.need, dia: WEEK_CFG.dia, got: 0, end: '' };
-      setTimeout(() => toast(T$("m78.wkNew", [WEEK_CFG.star, WEEK_CFG.need, WEEK_CFG.dia])), 1200);
+      const st = wkStarNow();
+      game.wk = { from: day + 1, to: day + WEEK_CFG.len, star: st, need: WEEK_CFG.need, dia: WEEK_CFG.dia, got: 0, end: '' };
+      setTimeout(() => toast(T$("m78.wkNew", [wkStarTxt(st), WEEK_CFG.need, WEEK_CFG.dia])), 1200);
     }
   }
 }
@@ -9992,7 +10052,7 @@ function reviewCard(){
   h += `<details class="rvRule"><summary>(i)</summary>${T$("m78.rule", [C.s5, C.s4, Math.round(C.s3 * 100), Math.round(C.s2 * 100)])}</details>`;
   const W = game.wk;
   if (W && (!W.end || W.endDay === day)){
-    h += `<div class="rvWk"><b>${T$("m78.wkT")}</b> ${T$("m78.wkGoal", [W.from, W.to, W.star, W.need, W.dia])}<br>` +
+    h += `<div class="rvWk"><b>${T$("m78.wkT")}</b> ${T$("m78.wkGoal", [W.from, W.to, wkStarTxt(W.star), W.need, W.dia])}<br>` +
       (W.end === 'ok' ? T$("m78.wkDone", [W.dia]) : W.end === 'fail' ? T$("m78.wkFail", [W.got, W.need]) : T$("m78.wkProg", [W.got, W.need, Math.max(0, W.to - day)])) + `</div>`;
   }
   return `<div class="card rvCard"><h3>${T$("m78.revT")}</h3>${h}</div>`;
@@ -10024,7 +10084,8 @@ function startDay(){
   const autoToday = autoDayNext(); if (autoToday){ game.autoBank--; game.autoUntil = day; }   // 🤖 86단계: 자동 영업 1일 사용 closeT = 0; wrapT = 0; otDone = false; walkShut = '';
   if (STAGE_CFG.hallCam){ CAM.user = false; camClamp(); }   // 🎥 77단계: 영업은 늘 홀 가운데 시점에서 시작 (확대 배율은 그대로)
   banner = { text: T$("wrap.am", [day, wdOf(day)]), t: 0 };
-  if (autoToday) setTimeout(() => toast(T$("m86.start", [game.autoBank])), 1200);   // ☀️ 39단계: 개점 알림 (금·토·분위기 배너가 있으면 그쪽이 우선)
+  if (autoToday) setTimeout(() => toast(T$("m86.start", [game.autoBank])), 1200);
+  if (autoToday){ const RT = resvToday(), vr = RT && RT.list.find(r => r.vip && r.st === 'wait'); if (vr){ vr.st = 'later'; setTimeout(() => toast(T$("m92.vipLater")), 3000); } }   // 👑 92단계: 자동인 날 VIP는 다음 직접 영업일로 (game.vip.st 'wait' 그대로)   // ☀️ 39단계: 개점 알림 (금·토·분위기 배너가 있으면 그쪽이 우선)
   if (fvOpt() && day === FV_CFG.endDay + 1 && !game.fvEnded){ game.fvEnded = true; setTimeout(() => setMsg(T$("startDay.1", [fvPct(), FV_CFG.endDay])), 2500); } spawnT = 1.5; mkSpawnT = rand(3, 6); payQ = []; pendingFire = null;
   game.ap = Math.max(game.ap, SNS_CFG.apMax);   // 사장 행동력 매일 아침 회복
   boss.clients = []; boss.task = null;
@@ -10185,6 +10246,12 @@ modalEl.addEventListener('touchend', e => {
 let salesSeg = 'sum';
 const kv = (a, b, cls = '') => `<div class="kv"><span>${a}</span><b class="${cls}">${b}</b></div>`;
 const card = (title, body, sub = '', cls = '') => `<div class="card${cls ? ' ' + cls : ''}"><h4>${title}${sub ? ` <small>${sub}</small>` : ''}</h4>${body}</div>`;
+function vipChip(){
+  if (phase !== 'maintenance') return '';
+  if (!resvNext()) genResv();
+  const R = resvNext(), r = R && R.list.find(x => x.vip && x.st === 'wait'); if (!r) return '';
+  return goChip('sales', autoDayNext() ? T$("m92.vipChipAuto") : T$("m92.vipChip", [clockStr(r.t)]), 'vipc', 'sum');
+}
 const goChip = (tab, txt, cls = '', seg = '') => `<button class="btn chipgo ${cls}" data-go="${tab}"${seg ? ` data-gseg="${seg}"` : ''}>${txt} ›</button>`;
 function emptyItems(){ return ITEMS.filter(it => USED_BY[it.id].some(isUnlocked) && !has(it.id)); }
 function riskStaff(){ return crewAll().filter(x => !x.fired && (x.fatigue >= FATIGUE.limit || (x.maxed && x.fatigue >= FATIGUE.limit - 25))); }
@@ -10228,7 +10295,7 @@ function renderSales(){
     (risk.length ? goChip('hire', T$("alerts.2", [risk.map(x => x.name).join(', ')]), 'warnc', 'mgmt') : '') +
     (game.ap > 0 && momN() ? goChip('sns', T$("m40.snsAlert", [momN()])) : '') +   // 📱 40단계: 올릴 소재가 있을 때만 (숙제 알림 X)
     (() => { const r = monthRisk(); return r && r.lv ? goChip('sales', T$(r.lv === 'bust' ? 'm76.chipBust' : 'm76.chipWarn'), 'warnc', 'money') : ''; })() +   // 🚨 76단계: 월말 정산 위험
-    hsChip() + priceChip() +   // 🎤💰 72단계
+    hsChip() + priceChip() + vipChip() +   // 🎤💰 72단계 · 👑 92단계
     (expReady() ? goChip('buy', T$("m63.expReady", [STAGES[stage + 1].name]), 'okc', 'exp') : '') +   // 🏗️ 63단계: 확장 조건(레벨·돈)을 채우면 표시
     (depList().length ? goChip('hire', T$("m40.depAlert", [depList().length]), 'warnc', 'mgmt') : '') +
     (raiseList().length ? goChip('hire', T$("raise.alert", [raiseList().length]), 'warnc', 'mgmt') : '') +
