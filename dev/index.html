@@ -2889,7 +2889,7 @@ Object.assign(I18N.dict.ko, {
   "m97.msg": "📣 SNS 유료 광고를 올렸어요 · 광고비 {$0} · 평판 +{$1} · 팔로워 +{$2}명 · 다음 광고는 {$3}일차부터",
   "m97.banner": "📣 유료 광고 효과! 평판 +{$0} · 팔로워 +{$1}명",
   "m97.chip": "📣 유료 광고 가능",
-  "m96.note": "연수 가 있는 동안 출근하지 않고 지명·단골 예약도 받지 않아요 · 그 디자이너 단골은 돌아온 뒤로 미뤄져요 · 나라마다 한 번씩",
+  "m96.note": "연수 가 있는 동안 출근하지 않고 지명·단골 예약도 받지 않아요 · 그 디자이너 단골은 돌아온 뒤로 미뤄져요 · 나라마다 한 번씩 · 🛡️ 다녀오면 180일 동안 그만두지 않고, 그 뒤에도 그만둘 확률이 줄어요",
   "m96.go": "✈️ {$0} 디자이너 {$1} 연수 출발! (-{$2}) · {$3}~{$4}일차 출근 안 함 · 단골 예약은 미뤄요",
   "m96.back": "✈️ {$0} 디자이너가 {$1} 연수에서 돌아왔어요! {$2}",
   "m96.noMoney": "✈️ 연수 비용 {$0}이 모자라요",
@@ -3059,7 +3059,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "97단계 · 테스트 버전",
+  "m41.cvVer": "98단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4661,6 +4661,7 @@ const SNS_CFG = {
   perFlow: 1000,       // 팔로워 이 수만큼마다 손님 유입 +25%
   flowStep: 0.25,
   flowMax: 1.5,        // 팔로워로 늘어나는 유입 최대 +150%
+  perFlow2: 2000, flowStep2: 0.05, flowMax2: 2.0,   // 📈 98단계: 최대(+150%)를 넘은 팔로워는 2,000명마다 +5% 더 · 최대 +200% (2만 6천 명 · 12/10 사용자 결정 '팔로워 효과 상한 늘리기')
   repDiv: 400,         // 평판 보너스: 1 + 평판/400 (완만하게)
   bigDamp: 3000,       // 팔로워가 많아질수록 증가량 감소: ÷ (1 + 팔로워/3000)
 };
@@ -5082,6 +5083,7 @@ const ABROAD_CFG = { on: true, list: [
   { id: 'jp', days: 7,  cost: 8000000,  skill: 0.10, speed: 0.10, charm: 0 },
   { id: 'us', days: 14, cost: 25000000, skill: 0.20, speed: 0.15, charm: 0.10 },
   { id: 'uk', days: 21, cost: 40000000, skill: 0.30, speed: 0.20, charm: 0.15 } ] };
+const ABROAD_STAY = { calm: 180, mul: 0.7 };   // 🛡️ 98단계: 연수를 다녀오면 180일 동안 퇴사 고민 없음 · 그 뒤에도 다녀온 나라 1곳당 퇴사 확률 ×0.7 (12/10 사용자 결정)
 const abroadOn = (s, d) => !!(s && s.abroad && !s.abroad.done && d >= s.abroad.from && d <= s.abroad.to);
 const abroadOk = s => ABROAD_CFG.on && designers.includes(s) && !s.fired && (s.trainLv || 0) >= TRAIN.designer.max;
 let pendingAb = '';
@@ -5138,7 +5140,7 @@ function abroadBack(){
   for (const s of designers) if (s.abroad && !s.abroad.done && day > s.abroad.to){
     const C = ABROAD_CFG.list.find(x => x.id === s.abroad.c); s.abroad.done = true; if (!C) continue;
     s.skill = +(s.skill + C.skill).toFixed(2); s.speed = +(s.speed + C.speed).toFixed(2); if (C.charm) s.charm = +((s.charm || 1) + C.charm).toFixed(2);
-    s.abroadDone = (s.abroadDone || []).concat([C.id]); game.abroadN = (game.abroadN || 0) + 1;
+    s.abroadDone = (s.abroadDone || []).concat([C.id]); game.abroadN = (game.abroadN || 0) + 1; s.abStay = day + ABROAD_STAY.calm;   // 🛡️ 98단계
     out.push(T$("m96.back", [s.name, T$("m96." + C.id), abilTxt(s)]));
     banner = { text: `✈️ ${s.name} · ${T$("m96." + C.id)} ✅`, t: 0 };
   }
@@ -5891,7 +5893,10 @@ function setMsg(t){ if (typeof msgHold === 'string'){ msgHold = t; return; } msg
 function addFloat(x, y, text, color){ floats.push({ x, y, text, color, t: 0 }); }
 const $ = id => document.getElementById(id);
 const repFlow = () => Math.min(FLOW_MAX, 1 + Math.max(0, game.rep) / REP_FLOW);
-const snsBonus = () => Math.min(SNS_CFG.flowMax, Math.floor(game.followers / SNS_CFG.perFlow * 100) / 100 * SNS_CFG.flowStep);
+const snsBonusAt = f => { const C = SNS_CFG, cap1 = C.flowMax / C.flowStep * C.perFlow;   // 📈 98단계: 1구간(+150%까지) 뒤 2구간
+  if (f <= cap1 || !C.flowMax2) return Math.min(C.flowMax, Math.floor(f / C.perFlow * 100) / 100 * C.flowStep);
+  return Math.min(C.flowMax2, C.flowMax + Math.floor((f - cap1) / C.perFlow2 * 100) / 100 * C.flowStep2); };
+const snsBonus = () => snsBonusAt(game.followers);
 const flowRate = () => repFlow() * (1 + snsBonus()) * fvFlow() * storyFlow() * snsBuzzF() * (game.level >= LV_TOP.lv ? 1 + LV_TOP.flow : 1) * (1 - PRICE_CFG.flowCut * priceLv());   // 🏆 47단계: Lv.10 보너스   // 🏷️ 40단계: SNS 예약 이벤트 글 → 방문 유입   // 📖 35단계: 3장 경쟁 살롱 유입 감소   // 🎟️ 33단계: 첫방문 할인 유입 보너스   // 평판 유입 × SNS 팔로워 보너스
 const groupChance = () => Math.min(GROUP_MAX, Math.max(0, game.rep) / GROUP_REP);
 function updateHud(){
@@ -11639,11 +11644,12 @@ let dbT = 0;
 // ===== SNS 마케팅 =====
 function renderSNS(){
   const dots = Array.from({ length: SNS_CFG.apMax }, (_, i) => `<i class="${i < game.ap ? 'on' : ''}"></i>`).join('');
-  const nextStep = (Math.floor(game.followers / SNS_CFG.perFlow) + 1) * SNS_CFG.perFlow;
-  const maxed = snsBonus() >= SNS_CFG.flowMax;
+  const cap1 = SNS_CFG.flowMax / SNS_CFG.flowStep * SNS_CFG.perFlow, f0 = game.followers;   // 📈 98단계
+  const nextStep = f0 < cap1 ? (Math.floor(f0 / SNS_CFG.perFlow) + 1) * SNS_CFG.perFlow : cap1 + (Math.floor((f0 - cap1) / SNS_CFG.perFlow2) + 1) * SNS_CFG.perFlow2;
+  const maxed = snsBonus() >= (SNS_CFG.flowMax2 || SNS_CFG.flowMax);
   const repMul = snsMul();
   const html = T$("html.1", [game.followers.toLocaleString('ko-KR'), game.posts]) +
-    T$("html.2", [Math.round(snsBonus() * 100), maxed ? T$("html.3") : T$("html.4", [nextStep.toLocaleString('ko-KR'), Math.round(Math.min(SNS_CFG.flowMax, (nextStep / SNS_CFG.perFlow) * SNS_CFG.flowStep) * 100)])]) +
+    T$("html.2", [Math.round(snsBonus() * 100), maxed ? T$("html.3") : T$("html.4", [nextStep.toLocaleString('ko-KR'), Math.round(snsBonusAt(nextStep) * 100)])]) +
     T$("html.5", [dots, game.ap, SNS_CFG.apMax]) +
     T$("html.6", [repMul.toFixed(2), SNS_CFG.perFlow.toLocaleString('ko-KR'), Math.round(SNS_CFG.flowStep * 100), Math.round(SNS_CFG.flowMax * 100)]) +
     snsAdHtml() +   // 📣 97단계
@@ -11971,7 +11977,8 @@ function depRisk(s){
   const r = { indep: 0, move: 0, why: [] };
   if (!s || s.fired || s.role !== 'designer' || s.depart) return r;
   const ten = tenureOf(s); if (ten < DEP_CFG.minTen) return r;
-  const calm = s.calmT && day < s.calmT ? DEP_CFG.calmMul : 1;
+  if (s.abStay && day < s.abStay) return r;   // 🛡️ 98단계: 연수 다녀온 뒤 180일은 퇴사 고민 없음
+  const calm = (s.calmT && day < s.calmT ? DEP_CFG.calmMul : 1) * Math.pow(ABROAD_STAY.mul, (s.abroadDone || []).length);
   if (ten >= DEP_CFG.indepTen){
     const rg = regCount(s);
     r.indep = DEP_CFG.indepBase * (1 + rg * DEP_CFG.indepReg) * (s.skill >= DEP_CFG.indepSkill ? 1.5 : 1) * calm;
