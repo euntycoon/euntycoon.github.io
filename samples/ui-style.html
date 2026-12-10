@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>미용실 타이쿤 · UI 스타일 샘플</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Galmuri11';src:url(fonts/Galmuri11.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Galmuri11';src:url(fonts/Galmuri11-Bold.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box}
+html,body{margin:0;background:#2b2b33;color:#222;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+
+/* ── 샘플 고르기 (샘플 페이지 전용) ── */
+#pick{position:sticky;top:0;z-index:50;background:#1d1d24;padding:8px 8px 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#pick button{border:2px solid #555;background:#33333d;color:#ddd;border-radius:8px;padding:7px 2px;font-size:12.5px;font-weight:bold;line-height:1.25}
+#pick button.on{background:#fff;color:#111;border-color:#fff}
+#pick button small{display:block;font-weight:normal;font-size:10.5px;opacity:.75}
+#opts{background:#1d1d24;color:#bbb;font-size:12px;padding:0 10px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#opts label{display:flex;align-items:center;gap:5px}
+#note{color:#ccc;font-size:12px;line-height:1.6;padding:10px 14px 18px;max-width:430px;margin:0 auto}
+
+.phone{position:relative;width:100%;max-width:412px;height:820px;margin:0 auto;overflow:hidden}
+.scr{position:absolute;inset:0;padding:10px 12px;overflow:hidden;display:flex;flex-direction:column;gap:9px}
+.dim{position:absolute;inset:0;background:rgba(30,20,20,.38)}
+.sheet{position:absolute;left:0;right:0;bottom:0}
+.noSheet .dim,.noSheet .sheet{display:none}
+.v{display:none}.v.on{display:block}
+
+/* 공통 배치 */
+.top{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:6px}
+.top .st{display:flex;flex-direction:column;min-width:0}
+.top .st small{font-size:10.5px}
+.top .st b{font-size:14px;white-space:nowrap}
+.ttl{margin:2px 0 0;font-size:18px}
+.goal .gb{height:7px;margin-top:6px;overflow:hidden}
+.goal .gb i{display:block;height:100%;width:20%}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{min-height:44px;font-size:14px;font-weight:bold}
+.hero small{display:block;font-size:12px}
+.hero .big{font-size:28px;font-weight:800;margin:2px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:bold;padding:7px 10px;min-height:34px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.fund .rw{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0}
+.sheet h3{margin:0 0 4px;font-size:19px}
+.sheet .sub{font-size:12.5px;margin-bottom:12px}
+.opts3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px}
+.opt .tg{font-size:12px;font-weight:bold;padding:2px 9px}
+.opt .pc{font-size:30px;font-weight:800;line-height:1.1}
+.opt .ef{font-size:12px;font-weight:bold}
+.sheet .foot{font-size:12px;text-align:center;margin-top:10px;line-height:1.7}
+.sheet .hint{font-size:12px;text-align:right;margin-top:6px;padding-bottom:16px}
+
+/* ════════ 0. 지금 ════════ */
+.t0{background:#fdf3e6;color:#4a3428}
+.t0 .top .st,.t0 .goal,.t0 .card,.t0 .fund,.t0 .stat{background:#fffaf3;border-radius:12px;padding:6px 10px;box-shadow:0 3px 0 #e2cdb3}
+.t0 .top small,.t0 .stat small{color:#9a8574}
+.t0 .goal{border:1px solid #e9c9a0;background:#fff3e3;font-size:13px}
+.t0 .goal b{color:#b8732e}
+.t0 .goal .gb{background:rgba(140,100,60,.14);border-radius:4px}.t0 .goal .gb i{background:linear-gradient(90deg,#8ff0c6,#ffd98a);border-radius:4px}
+.t0 .tab{background:#f8eee1;color:#8c7766;border:2px solid #e4cfb7;border-radius:12px}
+.t0 .tab.on{background:#f5c97a;color:#5a3a1a;border-color:#d9a24a}
+.t0 .hero{background:linear-gradient(135deg,#e2f6ee,#f0f7f4);border:2px solid #3fb8a2;border-radius:14px;padding:10px 12px;color:#4a6a5a}
+.t0 .hero .big{color:#2f8f5f}
+.t0 .stat{display:flex;flex-direction:column;font-size:15px}
+.t0 .chip{background:#f1ebff;border:1px solid #8a7bd9;color:#5b47b8;border-radius:10px}
+.t0 .fund .rw{border-bottom:1px solid #ecdcc8}
+.t0 .sheet{background:#fffaf3;border-radius:18px 18px 0 0;padding:16px 12px 0;box-shadow:0 -6px 30px rgba(120,80,40,.18)}
+.t0 .sheet .sub,.t0 .sheet .foot,.t0 .sheet .hint{color:#8c7766}
+.t0 .opt{border-radius:16px;border:3px solid var(--c);background:var(--bg);color:var(--c);box-shadow:0 4px 0 var(--c)}
+.t0 .opt .tg{background:var(--c);color:#fff;border-radius:999px}
+.t0 .o1{--c:#3d6a9e;--bg:#eaf2fb}.t0 .o2{--c:#6a4fc0;--bg:#f1ecff}.t0 .o3{--c:#b8324a;--bg:#fdecef}
+
+/* ════════ 1. 도트 RPG 창 ════════
+   모서리 깎인 도트 테두리 = box-shadow 4방향 · 둥근 모서리 없음 · 계단식 그림자 */
+.t1{--ink:#3b2418;--paper:#fff1d6;--paper2:#f6dfb8;--shade:#d9b783;
+  font-family:'Galmuri11',monospace;color:var(--ink);
+  background:#8fc7b5;
+  background-image:linear-gradient(45deg,rgba(255,255,255,.09) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.09) 75%),linear-gradient(45deg,rgba(255,255,255,.09) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.09) 75%);
+  background-size:16px 16px;background-position:0 0,8px 8px;
+  -webkit-font-smoothing:none;font-smooth:never}
+.t1 .scr{gap:11px;padding:12px 14px}
+.t1 .px{background:var(--paper);margin:3px;
+  box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),
+             inset 0 -3px 0 0 var(--shade),inset 3px 3px 0 0 #fffaf0,
+             3px 6px 0 0 rgba(40,20,10,.35)}
+.t1 .top .st{padding:5px 7px}
+.t1 .top small{font-size:12px;color:#8a6a50}
+.t1 .top b{font-size:12px}
+.t1 .ttl{font-size:12px;font-weight:700;align-self:flex-start;background:var(--ink);color:#ffe9b8;padding:6px 12px;margin:3px 3px 0;
+  box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink)}
+.t1 .goal{padding:8px 10px;font-size:12px;line-height:1.7}
+.t1 .goal b{color:#a2541a}
+.t1 .goal .gb{height:9px;background:#5a3a2a;padding:2px;margin-top:4px}
+.t1 .goal .gb i{background:repeating-linear-gradient(90deg,#ffd23f 0 6px,#ffb000 6px 8px)}
+.t1 .tabs{gap:9px}
+.t1 .tab{border:none;font-size:12px;font-weight:700;color:#6b4c38;min-height:42px;padding:0}
+.t1 .tab.on{background:#ff8fab;color:#fff;box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),inset 0 -4px 0 0 #d8577d,inset 0 3px 0 0 #ffc4d4;transform:translateY(2px)}
+.t1 .hero{padding:10px 12px;background:#fff8e6}
+.t1 .hero small{font-size:12px;color:#7a5a44}
+.t1 .hero .big{font-size:24px;font-weight:700;color:#f0a800;text-shadow:2px 2px 0 #7a4a10;letter-spacing:1px;margin:6px 0}
+.t1 .stat{padding:6px 10px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.t1 .stat b{font-size:12px;font-weight:700}
+.t1 .chips{gap:10px}
+.t1 .chip{border:none;font-size:12px;font-weight:700;color:#fff;background:#7e6bd6;padding:6px 10px;
+  box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),inset 0 -3px 0 0 #5643a8,inset 0 3px 0 0 #a99cf0;margin:3px}
+.t1 .chip:active,.t1 .opt:active,.t1 .tab:active{transform:translateY(3px)}
+.t1 .card{padding:8px 10px;font-size:12px}
+.t1 .fund{padding:8px 12px}
+.t1 .fund .rw{font-size:12px;border-bottom:2px dotted #c9a67a;padding:6px 0}
+.t1 .fund .rw:last-child{border:none}
+.t1 .fund .red{color:#c8323c;font-weight:700}
+.t1 .dim{background:rgba(30,15,10,.45)}
+.t1 .sheet{background:var(--paper);margin:0 6px 6px;padding:0 12px;
+  box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),inset 0 -3px 0 0 var(--shade),inset 3px 3px 0 0 #fffaf0}
+.t1 .sheet h3{font-size:12px;font-weight:700;background:var(--ink);color:#ffe9b8;margin:0 -12px 10px;padding:9px 12px;text-align:center}
+.t1 .sheet .sub{font-size:12px;color:#7a5a44;text-align:center}
+.t1 .opts3{gap:12px;padding:0 3px}
+.t1 .opt{border:none;background:var(--bg);color:var(--c);
+  box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),inset 0 -5px 0 0 var(--sh),inset 0 3px 0 0 #fff,0 7px 0 0 rgba(40,20,10,.35)}
+.t1 .opt .tg{background:var(--c);color:#fff;font-size:12px;font-weight:700}
+.t1 .opt .pc{font-size:24px;font-weight:700;margin:4px 0;text-shadow:2px 2px 0 var(--sh)}
+.t1 .opt .ef{font-size:12px;font-weight:400;color:var(--ink)}
+.t1 .o1{--c:#2f63a8;--bg:#e4f0ff;--sh:#b5cdee}.t1 .o2{--c:#6b4ac9;--bg:#efe8ff;--sh:#cfc1f5}.t1 .o3{--c:#c42d4c;--bg:#ffe6ea;--sh:#f3b8c3}
+.t1 .sheet .foot{font-size:12px;color:#7a5a44}
+.t1 .sheet .hint{font-size:12px;color:#a2541a;text-align:center}
+.t1 .blink{animation:t1b 1s steps(1) infinite}
+@keyframes t1b{50%{opacity:0}}
+
+/* ════════ 2. 캐주얼 모바일 게임 ════════
+   진한 남색 외곽선 · 볼록 3D 버튼 · 쨍한 원색 · 굵은 둥근 글꼴(주아) */
+.t2{--line:#1d2f5e;font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;color:var(--line);
+  background:linear-gradient(180deg,#59c8ff 0%,#9be3ff 55%,#c8f1ff 100%)}
+.t2 .j{font-family:'Jua',sans-serif;font-weight:400}
+.t2 .top .st{background:var(--line);color:#fff;border-radius:999px;padding:3px 10px;flex-direction:row;align-items:center;gap:4px;border:2px solid #fff}
+.t2 .top small{display:none}
+.t2 .top b{font-family:'Jua';font-weight:400;font-size:14px}
+.t2 .ttl{font-family:'Jua';font-weight:400;font-size:24px;color:#fff;
+  -webkit-text-stroke:5px var(--line);paint-order:stroke fill;letter-spacing:.5px}
+.t2 .box{background:#fff;border:3px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line)}
+.t2 .goal{padding:8px 12px;font-size:13px;font-weight:700;background:#fff7c2}
+.t2 .goal b{font-family:'Jua';font-weight:400;font-size:15px;color:#e8562a}
+.t2 .goal .gb{height:12px;background:#e3e9f5;border:2px solid var(--line);border-radius:999px}
+.t2 .goal .gb i{background:linear-gradient(180deg,#9bf06a,#3fbf3a);border-radius:999px}
+.t2 .tab{font-family:'Jua';font-weight:400;font-size:16px;background:#e8eefb;color:#6a7aa6;border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line)}
+.t2 .tab.on{background:linear-gradient(180deg,#ffb347,#ff7a1a);color:#fff;-webkit-text-stroke:3px #8a3a00;paint-order:stroke fill}
+.t2 .tab:active,.t2 .chip:active,.t2 .opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.t2 .hero{background:linear-gradient(180deg,#5fe39a,#21b86a);padding:10px 14px;color:#fff}
+.t2 .hero small{font-weight:700;color:#eafff2}
+.t2 .hero .big{font-family:'Jua';font-weight:400;font-size:38px;color:#fff;-webkit-text-stroke:6px #0d5a32;paint-order:stroke fill}
+.t2 .stat{padding:6px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}
+.t2 .stat b{font-family:'Jua';font-weight:400;font-size:20px}
+.t2 .chip{font-family:'Jua';font-weight:400;font-size:14px;background:linear-gradient(180deg,#c78bff,#8a4dff);color:#fff;border:3px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
+.t2 .card{padding:8px 12px;font-weight:700}
+.t2 .card .chip{background:linear-gradient(180deg,#ffe066,#ffc400);color:var(--line)}
+.t2 .fund{padding:8px 14px}
+.t2 .fund .rw{font-weight:700;border-bottom:2px dashed #c9d3ea}
+.t2 .fund .red{color:#e8333f}
+.t2 .dim{background:rgba(10,20,60,.5)}
+.t2 .sheet{background:#fff;border:4px solid var(--line);border-bottom:none;border-radius:26px 26px 0 0;padding:0 12px}
+.t2 .sheet h3{font-family:'Jua';font-weight:400;font-size:22px;color:#fff;background:linear-gradient(180deg,#ff6b8a,#e8335c);
+  -webkit-text-stroke:5px #7a0f2a;paint-order:stroke fill;text-align:center;margin:-22px 18px 8px;padding:6px 0;border:3px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
+.t2 .sheet{overflow:visible;top:auto}
+.t2 .sheet .sub{text-align:center;font-weight:700;color:#6a7aa6}
+.t2 .opt{border:3px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--a),var(--b));color:#fff;box-shadow:0 5px 0 var(--line)}
+.t2 .opt .tg{font-family:'Jua';font-weight:400;font-size:14px;background:#fff;color:var(--b);border-radius:999px;border:2px solid var(--line)}
+.t2 .opt .pc{font-family:'Jua';font-weight:400;font-size:36px;-webkit-text-stroke:5px var(--line);paint-order:stroke fill}
+.t2 .opt .ef{font-size:12px;color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill}
+.t2 .o1{--a:#6fc2ff;--b:#2a7de1}.t2 .o2{--a:#c69bff;--b:#7d45e8}.t2 .o3{--a:#ff8a8a;--b:#e8333f}
+.t2 .sheet .foot{font-weight:700;color:#6a7aa6}
+.t2 .sheet .hint{font-family:'Jua';font-size:15px;text-align:center;color:#e8562a}
+
+/* ════════ 3. 미용실 소품 ════════
+   종이 메모·마스킹테이프·영수증·가격표 · 손글씨 제목(개구) + 본문(고운돋움) */
+.t3{--ink:#3a3340;font-family:'Gowun Dodum',sans-serif;color:var(--ink);
+  background:#f4ede4;
+  background-image:linear-gradient(#e6dccf 1px,transparent 1px),linear-gradient(90deg,#e6dccf 1px,transparent 1px);background-size:22px 22px}
+.t3 .hw{font-family:'Gaegu',cursive;font-weight:700}
+.t3 .scr{gap:11px}
+.t3 .top .st{background:#fff;padding:4px 8px;border-radius:3px;box-shadow:1px 2px 0 rgba(0,0,0,.08)}
+.t3 .top small{color:#9a8f99;font-size:10.5px}
+.t3 .top b{font-size:13.5px}
+.t3 .ttl{font-family:'Gaegu',cursive;font-weight:700;font-size:28px;line-height:1;margin-top:4px;
+  background:linear-gradient(transparent 58%,#ffd0de 58%,#ffd0de 90%,transparent 90%);align-self:flex-start;padding:0 4px}
+.t3 .memo{background:#fffdf7;position:relative;box-shadow:1px 3px 6px rgba(60,40,30,.12)}
+.t3 .tape::before{content:'';position:absolute;top:-8px;left:50%;width:70px;height:16px;margin-left:-35px;transform:rotate(-3deg);
+  background:repeating-linear-gradient(45deg,rgba(255,170,195,.75) 0 6px,rgba(255,205,220,.75) 6px 12px)}
+.t3 .goal{background:#fff6b8;padding:12px 12px 9px;font-size:13px;transform:rotate(-.6deg);line-height:1.6}
+.t3 .goal b{font-family:'Gaegu';font-size:17px;color:#c2456b}
+.t3 .goal .gb{height:8px;background:transparent;border:1.5px solid var(--ink);border-radius:6px}
+.t3 .goal .gb i{background:repeating-linear-gradient(45deg,#ff8fb1 0 4px,#ffb6cb 4px 8px)}
+.t3 .tabs{gap:4px;align-items:end;border-bottom:2px solid var(--ink)}
+.t3 .tab{font-family:'Gaegu';font-size:19px;border:2px solid var(--ink);border-bottom:none;border-radius:12px 12px 0 0;background:#e9e1d6;color:#8a7f88;min-height:40px;margin-bottom:-2px}
+.t3 .tab.on{background:#fffdf7;color:var(--ink);min-height:46px}
+.t3 .hero{background:#fff;padding:12px 16px 20px;font-family:'Gowun Dodum';transform:rotate(.4deg);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.t3 .hero small{color:#8a7f88;letter-spacing:.5px}
+.t3 .hero .rcpt{border-top:1.5px dashed #aaa;border-bottom:1.5px dashed #aaa;margin:6px 0;padding:4px 0;display:flex;justify-content:space-between;align-items:baseline}
+.t3 .hero .rcpt span{font-family:'Gaegu';font-size:17px;font-weight:700}
+.t3 .hero .big{font-family:'Gaegu';font-weight:700;font-size:34px;color:#2c7a5a}
+.t3 .stat{background:#fff;border-radius:50px 50px 50px 50px/12px;padding:6px 12px;border:1.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+.t3 .stat b{font-family:'Gaegu';font-size:20px}
+.t3 .chip{font-family:'Gaegu';font-size:17px;font-weight:700;background:#fff;color:#7a4fc0;border:2px dashed #7a4fc0;border-radius:999px;padding:4px 14px}
+.t3 .card{background:#fffdf7;padding:10px 12px;border-left:6px solid #a8d8c8;box-shadow:1px 3px 6px rgba(60,40,30,.12)}
+.t3 .card .chip{color:#2c7a5a;border-color:#2c7a5a}
+.t3 .fund{padding:12px 14px;transform:rotate(-.3deg)}
+.t3 .fund .rw{border-bottom:1px solid #e3dad0;font-size:13px}
+.t3 .fund .red{color:#c2456b;font-weight:bold}
+.t3 .dim{background:rgba(60,45,40,.35)}
+.t3 .sheet{background:#fffdf7;padding:22px 14px 0;border-radius:4px 4px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.18);
+  background-image:linear-gradient(90deg,transparent 34px,#ffc2d1 34px,#ffc2d1 36px,transparent 36px),repeating-linear-gradient(transparent 0 27px,#dfe9f5 27px 28px)}
+.t3 .sheet::before{content:'';position:absolute;top:-10px;left:50%;width:110px;height:22px;margin-left:-55px;transform:rotate(2deg);
+  background:repeating-linear-gradient(45deg,rgba(150,210,190,.8) 0 7px,rgba(190,235,220,.8) 7px 14px)}
+.t3 .sheet h3{font-family:'Gaegu';font-weight:700;font-size:27px;padding-left:30px}
+.t3 .sheet .sub{padding-left:30px;color:#6a6070}
+.t3 .opts3{gap:10px}
+.t3 .opt{position:relative;background:var(--bg);border:2px solid var(--ink);border-radius:6px 6px 14px 14px;padding:22px 4px 12px;box-shadow:2px 3px 0 var(--ink)}
+.t3 .opt:nth-child(1){transform:rotate(-2deg)}.t3 .opt:nth-child(3){transform:rotate(2deg)}
+.t3 .opt::before{content:'';position:absolute;top:7px;left:50%;width:9px;height:9px;margin-left:-5px;border-radius:50%;background:#fffdf7;border:2px solid var(--ink)}
+.t3 .opt::after{content:'';position:absolute;top:-14px;left:50%;width:2px;height:22px;background:#b08a6a;transform:rotate(12deg)}
+.t3 .opt .tg{font-family:'Gaegu';font-size:16px;color:var(--c)}
+.t3 .opt .pc{font-family:'Gaegu';font-weight:700;font-size:38px;color:var(--c)}
+.t3 .opt .ef{font-size:11.5px;color:var(--ink);border-top:1.5px dashed #bbb;padding-top:4px}
+.t3 .o1{--c:#2f63a8;--bg:#eaf4ff}.t3 .o2{--c:#7a4fc0;--bg:#f3edff}.t3 .o3{--c:#c42d4c;--bg:#ffeef1}
+.t3 .sheet .foot{color:#6a6070}
+.t3 .sheet .hint{font-family:'Gaegu';font-size:17px;color:#c2456b;text-align:center}
+</style>
+</head>
+<body>
+<div id="pick">
+  <button data-v="0">지금<small>비교용</small></button>
+  <button data-v="1" class="on">1번<small>도트 RPG</small></button>
+  <button data-v="2">2번<small>캐주얼 게임</small></button>
+  <button data-v="3">3번<small>미용실 소품</small></button>
+</div>
+<div id="opts"><span id="vname"></span><label><input type="checkbox" id="shtog" checked> 할인 창 보기</label></div>
+<div id="views"></div>
+<div id="note">샘플 화면이에요 (버튼은 눌림 느낌만 있고 동작하지 않아요). 아이콘은 게임과 똑같이 도트로 바뀌어 보여요.<br>글꼴: 1번 갈무리(무료 도트 글꼴) · 2번 주아 · 3번 개구(손글씨)+고운돋움 — 모두 무료 상업 사용 가능.</div>
+<template id="tpl">
+<div class="phone">
+ <div class="scr">
+  <div class="top">
+   <div class="st px box"><small>날짜</small><b>📅 1일</b></div>
+   <div class="st px box"><small>시간</small><b>🕙 9:00</b></div>
+   <div class="st px box"><small>평판</small><b>⭐ 0</b></div>
+   <div class="st px box"><small>자금</small><b>💰 500만</b></div>
+  </div>
+  <h2 class="ttl">🏠 봄결 개점 준비</h2>
+  <div class="goal px box memo tape"><b>📖 프롤로그 · 다시 여는 문</b><div>😊 첫 손님 10명 맞이하기 <b class="n">0/10</b> · 🎁 💎1</div><div class="gb"><i></i></div></div>
+  <div class="tabs"><button class="tab px on">📈 매출</button><button class="tab px">👥 직원</button><button class="tab px">🛒 구매</button><button class="tab px">📱 SNS</button></div>
+  <div class="hero px box memo"><small>🏦 개점 준비 · 시작 운영자금</small><div class="rcpt"><span>TOTAL</span></div><div class="big">5,000,000원</div><small>첫날 월요일 · 사장님 1인 운영으로 시작</small></div>
+  <div class="row2"><div class="stat px box"><small>💎 다이아</small><b>10</b></div><div class="stat px box"><small>⭐ 평판</small><b>0</b></div></div>
+  <div class="chips"><button class="chip">💈 헤어쇼 테스트 ›</button><button class="chip">📺 유료 광고 가능 ›</button></div>
+  <div class="card px box"><span><b>📦 재고 현황</b> 모두 여유 있음</span><button class="chip">🛒 구매하러 가기 ›</button></div>
+  <div class="fund px box memo">
+   <div class="rw"><span>🏦 창업 대출 (초기 부채)</span><span class="red">150,000,000원</span></div>
+   <div class="rw"><span>└ 🏠 보증금 (자산)</span><span>50,000,000원</span></div>
+   <div class="rw"><span>└ 🤝 권리금 (사용 완료)</span><span>50,000,000원</span></div>
+  </div>
+ </div>
+ <div class="dim"></div>
+ <div class="sheet">
+  <h3>🎟 오픈 기념 첫방문 할인</h3>
+  <div class="sub">신규 손님 할인율을 골라주세요 · <b>60일차까지</b> 적용</div>
+  <div class="opts3">
+   <button class="opt o1"><span class="tg">알뜰형</span><span class="pc">20%</span><span class="ef">초반 유입 +15%</span></button>
+   <button class="opt o2"><span class="tg">균형형</span><span class="pc">30%</span><span class="ef">초반 유입 +35%</span></button>
+   <button class="opt o3"><span class="tg">공격형</span><span class="pc">50%</span><span class="ef">초반 유입 +75%</span></button>
+  </div>
+  <div class="foot">📈 할인이 클수록 오픈 초반 손님이 많이 와요<br>📋 기본 시술만 할인 · ✂ 커트·드라이는 제외</div>
+  <div class="hint"><span class="blink">▶</span> 하나를 골라야 시작돼요</div>
+ </div>
+</div>
+</template>
+<script>
+(() => {
+  const names = ['지금 화면 (비교용)', '1번 · 도트 RPG 창', '2번 · 캐주얼 모바일 게임', '3번 · 미용실 소품 (메모지·영수증·가격표)'];
+  const box = document.getElementById('views'), tpl = document.getElementById('tpl');
+  for (let i = 0; i < 4; i++){ const d = document.createElement('div'); d.className = 'v t' + i; d.dataset.v = i; d.appendChild(tpl.content.cloneNode(true)); box.appendChild(d); }
+  // 3번은 영수증 TOTAL 줄을 쓰고, 나머지는 숨겨요
+  document.querySelectorAll('.v:not(.t3) .rcpt').forEach(e => e.remove());
+  const q = new URLSearchParams(location.search);
+  const show = v => { document.querySelectorAll('.v').forEach(e => e.classList.toggle('on', e.dataset.v == v)); document.querySelectorAll('#pick button').forEach(b => b.classList.toggle('on', b.dataset.v == v)); document.getElementById('vname').textContent = names[v]; };
+  document.querySelectorAll('#pick button').forEach(b => b.onclick = () => show(b.dataset.v));
+  const tog = document.getElementById('shtog'); tog.onchange = () => box.classList.toggle('noSheet', !tog.checked);
+  if (q.has('nosheet')) { tog.checked = false; box.classList.add('noSheet'); }
+  show(q.get('v') || 1);
+})();
+</script>
+<script>
+// ── 게임 본체(dev/index.html)의 이모지 → 도트 아이콘 코드를 그대로 가져왔어요 ──
+const PXE_CFG = { on: true, scale: 1.05, adv: 1.15, fallback: 'sparkle', skip: 'SCRIPT,STYLE,TEXTAREA,INPUT,TITLE,NOSCRIPT,CANVAS,SELECT,OPTION' };
+const PXE_PAL = {"K": "#2a1f2a", "W": "#ffffff", "w": "#f4ecdf", "R": "#e8485a", "r": "#ff9aa8", "P": "#ff6fae", "p": "#ffc2dc", "O": "#ff9f1c", "o": "#ffd08a", "Y": "#ffd23f", "y": "#fff2a8", "G": "#43b06a", "g": "#a6e3a1", "B": "#3f8fd9", "b": "#a9dcf7", "U": "#7a5ac8", "u": "#c9b8ff", "N": "#8a5a3a", "n": "#c99a6a", "S": "#8a8a96", "s": "#cfd0d8", "D": "#4a4a55", "F": "#f5d3b8", "f": "#e0a884"};
+const PXE_G = {"scissors": "............,.KK......KK.,KssK....KssK,.KssK..KssK.,..KssKKssK..,...KssssK...,....KsKK....,...KKssK....,..KRRKKRRK..,.KR..RR..RK.,.KR..RR..RK.,..KRRKKRRK..", "wind": "............,.....KKK....,....KbbbK...,.KKKKKKbK...,KbbbbbbKK...,.KKKKKKK.KK.,KbbbbbbbKbbK,.KKKKKKKKKbK,...KbbbbbKK.,....KKKKK...,............,............", "leaf": "............,........KKK.,......KKggK.,....KKgggGK.,...KgggGGGK.,..KggGGGGK..,..KgGGGGGK..,.KgGGGGGK...,.KGGGGKK....,.KGKKK......,KGK.........,KK..........", "bubbles": "............,.....KKK....,....KbWbK...,.KK.KbbbK...,KbWK.KKK.KK.,KbbK....KWbK,.KK..KK.KbbK,....KbWK.KK.,.KKKKbbKKK..,KbWbbKKbbbK.,KbbbbbbbbbK.,.KKKKKKKKK..", "drop": ".....KK.....,....KbbK....,....KbbK....,...KbbbbK...,...KbbbbK...,..KbWbbbbK..,..KbWbbbbK..,.KbWbbbbbBK.,.KbbbbbbbBK.,.KbbbbbbBBK.,..KBbbbBBK..,...KKKKKK...", "palette": "..........KK,.........KnK,........KnK.,.......KnK..,......KnK...,.....KsK....,....KUUK....,.KKKUUKKKKK.,.KUUUuUUUUK.,.KWWWWWWWsK.,..KWWWWWsK..,...KKKKKK...", "swirl": "............,...KKKKKK...,..KuuuuuuK..,.KuKKKKKKuK.,.KuK.KKKKuK.,.KuK.KuuKuK.,.KuK.KuKKuK.,.KuK.KKKuuK.,.KuKKKKuuK..,..KuuuuuK...,...KKKKK....,............", "flame": ".....K......,....KOK.....,....KOOK....,...KOOOK..K.,..KOOYOOKKOK,..KOYYOOOOOK,.KOOYYYOOOK.,.KOYYyYYOOK.,.KOYyyyYOOK.,.KOOYyyYOOK.,..KOOYYOOK..,...KKKKKK...", "down": "............,....KKKK....,....KbbK....,....KbbK....,....KbbK....,.KKKKbbKKKK.,.KbbbbbbbbK.,..KbbbbbbK..,...KbbbbK...,....KbbK....,.....KK.....,............", "crown": "............,............,.K...KK...K.,KYK.KYYK.KYK,KYYKKYYKKYYK,KYYYYYYYYYYK,KYYRYYYYRYYK,KYYYYYYYYYYK,KOOOOOOOOOOK,KKKKKKKKKKKK,............,............", "heart": "............,.KKK...KKK..,KPPPK.KPPPK.,KPWPPKPPPPPK,KPWPPPPPPPPK,KPPPPPPPPPPK,.KPPPPPPPPK.,..KPPPPPPK..,...KPPPPK...,....KPPK....,.....KK.....,............", "heartbreak": "............,.KKK...KKK..,KPPPK.KPPPK.,KPWPPKKPPPPK,KPPPPK.KPPPK,KPPPK.KPPPPK,.KPPPK.KPPK.,..KPPPK.PK..,...KPPK.K...,....KPK.....,.....K......,............", "star": ".....KK.....,.....KYK....,....KYYK....,KKKKKYYKKKKK,KYYYYYYYYYYK,.KYYYyYYYYK.,..KYYYYYYK..,..KYYYYYYK..,.KYYYKKYYYK.,.KYYK..KYYK.,KYKK....KKYK,KK........KK", "sparkle": "....K.......,...KyK......,..KYyYK.....,.KYyyyYK..K.,..KYyYK..KyK,...KyK..KYyY,....K....KyK,.......K..K.,......KyK...,.....KYyYK..,......KyK...,.......K....", "gem": "............,...KKKKKK...,..KbbWbbbK..,.KbWbbbbBBK.,KKKKKKKKKKKK,KbbWbbbbbBBK,.KbbbbbbBBK.,..KbbbbBBK..,...KbbbBK...,....KbBK....,.....KK.....,............", "moneybag": "....KKKK....,.....KK.....,....KnnK....,...KKKKKK...,..KYYYYYYK..,.KYYYKYYYYK.,KYYYKKKYYYYK,KYYYYKKYYYYK,KYYYKKKYYYYK,KYYYYKYYYYYK,.KYYYYYYYYK.,..KKKKKKKK..", "bill": "............,............,KKKKKKKKKKKK,KGgggggggggK,KgGKKgggKKgK,KggKgGGgKggK,KggKgGGgKggK,KgKKgggKKGgK,KgggggggggGK,KKKKKKKKKKKK,............,............", "card": "............,............,KKKKKKKKKKKK,KuuuuuuuuuuK,KKKKKKKKKKKK,KDDDDDDDDDDK,KuuuuuuuuuuK,KuYYuuuuuuuK,KuYYuuuWWWuK,KKKKKKKKKKKK,............,............", "ticket": "............,............,KKKKKKKKKKKK,KoooooKooooK,.KoRRoooooK.,.KoRRoKooooK,.KoooooooK.K,KoooooKooooK,KKKKKKKKKKKK,............,............,............", "calendar": "..K....K....,.KKKKKKKKKK.,KRRRRRRRRRRK,KRRRRRRRRRRK,KKKKKKKKKKKK,KWWWWWWWWWWK,KWSWSWSWSWWK,KWWWWWWWWWWK,KWSWSWRRSWWK,KWWWWWRRWWWK,KWSWSWWWSWWK,KKKKKKKKKKKK", "clock": "............,...KKKKKK...,..KWWWWWWK..,.KWWWKWWWWK.,KWWWWKWWWWWK,KWWWWKWWWWWK,KWWWWKKKKWWK,KWWWWWWWWWWK,.KWWWWWWWWK.,..KWWWWWWK..,...KKKKKK...,............", "hourglass": ".KKKKKKKKKK.,.KnnnnnnnnK.,..KWWWWWWK..,..KYYYYYYK..,...KYYYYK...,....KYYK....,....KYYK....,...KWWYWK...,..KWWYYWWK..,..KYYYYYYK..,.KnnnnnnnnK.,.KKKKKKKKKK.", "clipboard": "....KKKK....,.KKKKSSKKKK.,.KnKSSSSKnK.,.KnKKKKKKnK.,.KnWWWWWWnK.,.KnWKKKKWnK.,.KnWWWWWWnK.,.KnWKKKKWnK.,.KnWWWWWWnK.,.KnWKKKWWnK.,.KnnnnnnnnK.,.KKKKKKKKKK.", "chartup": "............,KK..........,KW......KKK.,KW.......GK.,KW.....KGGK.,KW....KG.KK.,KW.KKKG.....,KW.KGGK.....,KWKG........,KWK.........,KWWWWWWWWWWK,KKKKKKKKKKKK", "chartdown": "............,KK..........,KWKK........,KW.RKKK.....,KW..RRRK....,KW.....RK...,KW......RKK.,KW.......RK.,KW......KRK.,KW.....KKKK.,KWWWWWWWWWWK,KKKKKKKKKKKK", "phone": "...KKKKKK...,...KDDDDK...,...KbbbbK...,...KbWbbK...,...KbbbbK...,...KbbbbK...,...KbbbbK...,...KbbbbK...,...KbbbbK...,...KDDDDK...,...KDWWDK...,...KKKKKK...", "camera": "............,............,...KKKK.....,.KKKDDKKKKK.,KDDDDDDDDRDK,KDDKKKKDDDDK,KDKbbWbKDDDK,KDKbbbbKDDDK,KDDKKKKDDDDK,KDDDDDDDDDDK,.KKKKKKKKKK.,............", "house": ".....KK.....,....KRRK....,...KRRRRK...,..KRRRRRRK..,.KRRRRRRRRK.,KKKKKKKKKKKK,.KwwwwwwwwK.,.KwKKwwKKwK.,.KwKbwwKnwK.,.KwKKwwKnwK.,.KwwwwwKnwK.,.KKKKKKKKKK.", "shop": "............,KKKKKKKKKKKK,KRWRWRWRWRWK,KRWRWRWRWRWK,.KKKKKKKKKK.,.KwwwwwwwwK.,.KwKKKwKKwK.,.KwKbKwKnwK.,.KwKKKwKnwK.,.KwwwwwKnwK.,.KKKKKKKKKK.,............", "bank": ".....KK.....,...KKSSKK...,.KKSSSSSSKK.,KKKKKKKKKKKK,.KsK.KsK.KsK,.KsK.KsK.KsK,.KsK.KsK.KsK,.KsK.KsK.KsK,.KsK.KsK.KsK,KKKKKKKKKKKK,KSSSSSSSSSSK,KKKKKKKKKKKK", "wrench": "............,.KK.........,KsK.........,KssKK.......,.KsssK......,..KKssK.....,....KssK....,.....KssK...,......KsnK..,.......KnnK.,........KnnK,.........KK.", "gear": "............,....KKKK....,.KK.KssK.KK.,KssKKssKKssK,.KssssssssK.,.KssKKKKssK.,KKssK..KssKK,KsssK..KsssK,.KssKKKKssK.,.KssssssssK.,KssKKssKKssK,.KK.KKKK.KK.", "lock": "............,...KKKKK....,..KSSSSSK...,..KSK.KSK...,..KSK.KSK...,.KKKKKKKKK..,.KYYYYYYYK..,.KYYYKYYYK..,.KYYYKYYYK..,.KOYYYYYOK..,.KKKKKKKKK..,............", "unlock": "............,...KKKKK....,..KSSSSSK...,..KSK.KSK...,..KSK..K....,.KKKKKKKKK..,.KYYYYYYYK..,.KYYYKYYYK..,.KYYYKYYYK..,.KOYYYYYOK..,.KKKKKKKKK..,............", "chair": "............,..KKKKKK....,..KnnnnK....,..KnnnnK....,..KnnnnK....,..KnnnnKKKK.,..KnnnnnnnK.,..KKKKKKKKK.,..KN.....NK.,..KN.....NK.,..KN.....NK.,..KK.....KK.", "sofa": "............,............,..KKKKKKKK..,.KPPPPPPPPK.,.KPPPPPPPPK.,KKKKKKKKKKKK,KPKppppppKPK,KPKppppppKPK,KPPPPPPPPPPK,KKKKKKKKKKKK,.KK......KK.,............", "person": "....KKKK....,...KNNNNK...,..KNFFFFNK..,..KFKFFKFK..,..KFFFFFFK..,...KFFFFK...,..KKBBBBKK..,.KBBBBBBBBK.,.KBKBBBBKBK.,.KFKBBBBKFK.,...KBKKBK...,...KKK.KKK..", "group": "............,.KKK...KKK..,KNNNK.KnnnK.,KFFFK.KFFFK.,KFFFK.KFFFK.,.KKK...KKK..,KBBBK.KGGGK.,KBBBBKGGGGK.,KBBBBKGGGGK.,KBBBBKGGGGK.,.KKKK.KKKK..,............", "bride": "....KKKK....,...KWWWWK...,..KWNNNNWK..,..KWFFFFWK..,..KWFKKFWK..,..KWFFFFWK..,...KWWWWK...,..KWWWWWWK..,.KWWWPWWWWK.,.KWWWWWWWWK.,KWWWWWWWWWWK,KKKKKKKKKKKK", "dress": "...KK..KK...,...KPK.KPK..,...KPPKPPK..,....KPPPK...,....KPPPK...,...KPPWPPK..,...KPPPPPK..,..KPPPPPPPK.,..KPPPPPPPK.,.KPPPPPPPPPK,.KpPpPpPpPpK,.KKKKKKKKKKK", "ribbon": "............,............,KK.......KK.,KPKK...KKPK.,KPPPKKKPPPK.,KPPPPKPPPPK.,KPPPKKKPPPK.,KPKKKPKKKPK.,KK.KPPPK.KK.,..KPK.KPK...,..KK...KK...,............", "lipstick": ".....KK.....,....KRRK....,....KRRK....,...KRRRK....,...KRRRK....,...KKKKKK...,...KYYYYK...,...KYYYYK...,..KKKKKKKK..,..KDDDDDDK..,..KDDDDDDK..,..KKKKKKKK..", "lips": "............,............,............,.KKK..KKK...,KRRRKKRRRK..,KRRRRRRRRRK.,KKKKKKKKKKK.,KRRRRRRRRRK.,.KRRRRRRRK..,..KKKKKKK...,............,............", "nail": "............,....KKKK....,....KDDK....,....KDDK....,...KKKKKK...,..KPPPPPPK..,..KPWPPPPK..,..KPWPPPPK..,..KPPPPPPK..,..KPPPPPPK..,..KPPPPPPK..,..KKKKKKKK..", "coffee": "...K..K.....,....K..K....,...K..K.....,............,.KKKKKKKK...,.KWWWWWWKKK.,.KWnnnnWK.K.,.KWWWWWWK.K.,.KWWWWWWKKK.,..KWWWWK....,KKKKKKKKKK..,.KKKKKKKK...", "cookie": "............,...KKKKKK...,..KnnnnnnK..,.KnnNnnnnnK.,KnnnnnnNnnnK,KnNnnnnnnnnK,KnnnnnNnnnnK,KnnnnnnnnNnK,.KnNnnnnnnK.,..KnnnNnnK..,...KKKKKK...,............", "pill": "............,.......KKK..,......KWWWK.,.....KWWWWK.,....KWWWWK..,...KRKWWK...,..KRRRKK....,.KRRRRRK....,.KRRRRK.....,.KRRRK......,..KKK.......,............", "battery": "............,............,KKKKKKKKKK..,KGGGGGGGsKK.,KGGGGGGGsKK.,KGGGGGGGsKK.,KGGGGGGGsKK.,KKKKKKKKKK..,............,............,............,............", "bolt": "......KKKK..,.....KYYK...,....KYYK....,...KYYK.....,..KYYYKKK...,.KYYYYYYK...,.KKKKYYK....,....KYK.....,...KYK......,..KYK.......,..KK........,............", "check": "KKKKKKKKKKKK,KGGGGGGGGGGK,KGGGGGGGGWGK,KGGGGGGGWWGK,KGGGGGGWWGGK,KGWGGGWWGGGK,KGWWGWWGGGGK,KGGWWWGGGGGK,KGGGWGGGGGGK,KGGGGGGGGGGK,KGGGGGGGGGGK,KKKKKKKKKKKK", "no": "...KKKKKK...,..KRRRRRRK..,.KRRRRRRRRK.,KRRRRRRRRRRK,KRRRRRRRRRRK,KRWWWWWWWWRK,KRWWWWWWWWRK,KRRRRRRRRRRK,KRRRRRRRRRRK,.KRRRRRRRRK.,..KRRRRRRK..,...KKKKKK...", "warn": ".....KK.....,....KYYK....,....KYYK....,...KYYYYK...,...KYKKYK...,..KYYKKYYK..,..KYYKKYYK..,.KYYYKKYYYK.,.KYYYYYYYYK.,KYYYYKKYYYYK,KYYYYYYYYYYK,KKKKKKKKKKKK", "bell": ".....KK.....,....KYYK....,...KYYYYK...,..KYYYYYYK..,..KYyYYYYK..,..KYyYYYYK..,..KYYYYYYK..,.KYYYYYYYYK.,KYYYYYYYYYYK,KKKKKKKKKKKK,....KOOK....,.....KK.....", "hand": "....KK......,...KFFK.....,...KFFK.....,...KFFKKK...,...KFFKFFKK.,.KKKFFKFFKFK,KFFKFFFFFFFK,KFFFFFFFFFFK,.KFFFFFFFFFK,..KFFFFFFFK.,...KFFFFFK..,....KKKKK...", "shake": "............,............,KK........KK,KBKKK..KKKGK,KBFFFKKFFFGK,KBFFKFFKFFGK,KBFFFKFFFFGK,KBKFFFKFFKGK,KK.KFFFFKKKK,....KFFK....,.....KK.....,............", "door": "..KKKKKKKK..,..KnnnnnnK..,..KnNNNNnK..,..KnNnnNnK..,..KnNNNNnK..,..KnnnnnnK..,..KnnnnYnK..,..KnNNNNnK..,..KnNnnNnK..,..KnNNNNnK..,..KnnnnnnK..,.KKKKKKKKKK.", "bag": "............,....KKKK....,...K....K...,...K....K...,.KKKKKKKKKK.,.KPPPPPPPPK.,.KPPPPPPPPK.,.KPPPWPPPPK.,.KPPWWWPPPK.,.KPPPWPPPPK.,.KPPPPPPPPK.,.KKKKKKKKKK.", "cart": "............,KK..........,.K..........,.KKKKKKKKKKK,.KBBBBBBBBBK,..KBBBBBBBK.,..KBBBBBBBK.,...KKKKKKK..,...K........,...KKKKKKK..,...KK...KK..,...KK...KK..", "box": "............,...KKKKKK...,..KnnnnnnK..,.KKKKKKKKKK.,.KnnnnNnnnK.,.KnnnnNnnnK.,.KnnnnNnnnK.,.KnnnnNnnnK.,.KnnnnNnnnK.,.KnnnnnnnnK.,.KKKKKKKKKK.,............", "gift": "...KK..KK...,..KRRKKRRK..,...KKRRKK...,.KKKKRRKKKK.,.KYYYRRYYYK.,.KKKKRRKKKK.,..KYYRRYYK..,..KYYRRYYK..,..KYYRRYYK..,..KYYRRYYK..,..KYYRRYYK..,..KKKKKKKK..", "party": ".R....Y...B.,...K......P.,..KYK..G....,..KOYK....R.,.KYOOK..B...,.KYYOYK.....,KOYYYOK..Y..,KYOYYYOK....,KYYOYYYK.G..,KOYYOYYK....,KKKKKKKK....,............", "book": "............,............,.KKKK.KKKK..,KWWWWKWWWWK.,KWSSWKWSSWK.,KWWWWKWWWWK.,KWSSWKWSSWK.,KWWWWKWWWWK.,KWSSWKWSSWK.,KWWWWKWWWWK.,KBBBBKBBBBK.,.KKKKKKKKK..", "books": "............,.KKK........,.KRK.KKK....,.KRK.KBK.KK.,.KRK.KBKKGK.,.KYK.KYKKGK.,.KRK.KBKKGK.,.KRK.KBKKGK.,.KRK.KBKKGK.,.KRK.KBKKGK.,KKKKKKKKKKKK,............", "grad": "............,.....KK.....,...KKDDKK...,.KKDDDDDDKK.,KDDDDDDDDDDK,.KKDDDDDDKKY,...KKKKKK.KY,..KDDDDDDK.Y,..KDDDDDDK.Y,...KKKKKK..K,............,............", "target": "............,...KKKKKK...,..KRRRRRRK..,.KRWWWWWWRK.,KRWRRRRRRWRK,KRWRWWWWRWRK,KRWRWRRWRWRK,KRWRWWWWRWRK,KRWRRRRRRWRK,.KRWWWWWWRK.,..KRRRRRRK..,...KKKKKK...", "pin": "............,...KKKK.....,..KRRRRK....,.KRWRRRRK...,.KRRRRRRK...,.KRRRRRRK...,..KRRRRK....,...KKKK.....,....KK......,....KK......,....KK......,.....K......", "speech": "............,.KKKKKKKKKK.,KWWWWWWWWWWK,KWWWWWWWWWWK,KWKKWKKWKKWK,KWWWWWWWWWWK,KWWWWWWWWWWK,.KKKWKKKKKK.,...KWK......,...KK.......,............,............", "happy": "...KKKKKK...,..KYYYYYYK..,.KYYYYYYYYK.,KYYKYYYYKYYK,KYYKYYYYKYYK,KYYYYYYYYYYK,KYrYYYYYYrYK,KYYKYYYYKYYK,.KYYKKKKYYK.,..KYYYYYYK..,...KKKKKK...,............", "angry": "...KKKKKK...,..KRRRRRRK..,.KRKRRRRKRK.,KRRRKRRKRRRK,KRRKKRRKKRRK,KRRRRRRRRRRK,KRRRRRRRRRRK,KRRRKKKKRRRK,.KRKRRRRKRK.,..KRRRRRRK..,...KKKKKK...,............", "sad": "...KKKKKK...,..KbbbbbbK..,.KbbbbbbbbK.,KbbKbbbbKbbK,KbbKbbbbKbbK,KbBbbbbbbbbK,KbBbbbbbbbbK,KbbbKKKKbbbK,.KbKbbbbKbK.,..KbbbbbbK..,...KKKKKK...,............", "dizzy": "...KKKKKK...,..KuuuuuuK..,.KuuuuuuuuK.,KuKuKuuKuKuK,KuuKuuuuKuuK,KuKuKuuKuKuK,KuuuuuuuuuuK,KuuuuKKuuuuK,.KuuKuuKuuK.,..KuuKKuuK..,...KKKKKK...,............", "new": "............,............,KKKKKKKKKKKK,KBBBBBBBBBBK,KWBWBWWBWBWK,KWWWBWBBWBWK,KWWWBWWBWWWK,KWWWBWBBWWWK,KWBWBWWBWBWK,KBBBBBBBBBBK,KKKKKKKKKKKK,............", "robot": ".....KK.....,.....KK.....,..KKKKKKKK..,.KssssssssK.,.KsKbsssKbK.,.KsKKsssKKK.,.KssssssssK.,.KssKKKKssK.,..KKKKKKKK..,.KsssssssK..,KKsKsssKsKK.,..KK...KK...", "save": "KKKKKKKKKKK.,KBBWWWWWBBKK,KBBWWWWWBBBK,KBBWWWKWBBBK,KBBWWWWWBBBK,KBBBBBBBBBBK,KBWWWWWWWWBK,KBWSSSSSSWBK,KBWWWWWWWWBK,KBWSSSSSSWBK,KBWWWWWWWWBK,KKKKKKKKKKKK", "magnify": "............,..KKKKK.....,.KbbbbbK....,KbWbbbbbK...,KbWbbbbbK...,KbbbbbbbK...,KbbbbbbbK...,.KbbbbbKK...,..KKKKKKnK..,.......KnnK.,........KnnK,.........KK.", "moon": "............,....KKKK....,...KYYK.....,..KYYK......,.KYYK.......,.KYYK.......,.KYYK.......,.KYYYK......,..KYYYKKKK..,...KYYYYYK..,....KKKKK...,............", "sun": ".....KK.....,.K...KK...K.,..K......K..,....KKKK....,...KYYYYK...,KK.KYYYYK.KK,KK.KYYYYK.KK,...KYYYYK...,....KKKK....,..K......K..,.K...KK...K.,.....KK.....", "bulb": "...KKKKKK...,..KyyyyyyK..,.KyyWyyyyyK.,.KyWyyyyyyK.,.KyyyyyyyyK.,.KyyyyyyyyK.,..KyyyyyyK..,...KyyyyK...,...KKKKKK...,...KssssK...,...KKKKKK...,....KKKK....", "rocket": ".........KKK,........KRRK,.......KWWRK,......KWWWK.,..KK.KWbWK..,.KRRKWWWK...,..KKWWWK....,...KWWKRK...,..KRKK.KRK..,.KOK....KK..,KOK.........,KK..........", "foot": "............,..K.K.K.....,.KFKFKFKK...,.KFKFKFKFK..,..KFFFFFFK..,..KFFFFFFK..,..KFFFFFFK..,..KFFFFFK...,..KFFFFFK...,..KFFFFFK...,...KFFFK....,....KKK.....", "bottle": "....KKKK....,....KDDK....,....KDDK....,...KKKKKK...,..KbbbbbbK..,..KbWbbbbK..,..KbWbbbbK..,..KbbKKbbK..,..KbKWWKbK..,..KbbKKbbK..,..KbbbbbbK..,..KKKKKKKK..", "globe": "...KKKKKK...,..KbbGGbbK..,.KbGGGbbbbK.,KbbGGGGbbGbK,KbbbGGbbGGGK,KbbbbbbbGGbK,KbbbGbbbbbbK,KbbGGGbbbbbK,.KbbGGbbbbK.,..KbbbbbbK..,...KKKKKK...,............", "car": "............,............,...KKKKKK...,..KBbbbbBK..,.KBBbbbbBBK.,KBBBBBBBBBBK,KBYBBBBBBYBK,KBBBBBBBBBBK,KKKKKKKKKKKK,.KDK....KDK.,..K......K..,............", "play": "............,..KK........,..KGK.......,..KGGK......,..KGGGK.....,..KGGGGK....,..KGGGGK....,..KGGGK.....,..KGGK......,..KGK.......,..KK........,............", "ffwd": "............,............,.KK...KK....,.KGK..KGK...,.KGGK.KGGK..,.KGGGKKGGGK.,.KGGGKKGGGK.,.KGGK.KGGK..,.KGK..KGK...,.KK...KK....,............,............", "eye": "............,............,...KKKKKK...,..KWWWWWWK..,.KWWKKKKWWK.,KWWKBBBBKWWK,KWWKBKKBKWWK,.KWWKKKKWWK.,..KWWWWWWK..,...KKKKKK...,............,............", "plant": "............,...K...K....,..KGK.KGK...,..KGGKGGK...,...KGGGK....,.KK.KGK.KK..,KGGKKGKKGGK.,.KGGGGGGGK..,..KKKKKKK...,..KnnnnnK...,...KnnnK....,...KKKKK....", "flower": "............,....KKKK....,...KPPPPK...,.KKKPpPPKKK.,KPPPKpKKPPPK,KPPPKYYKPPPK,.KKKKYYKKKK.,..KPPKKPPK..,.KPPPKKPPPK.,.KPPK.KKPPK.,..KK.KGK.KK.,.....KGK....", "brush": "..........KK,.........KnK,........KnK.,.......KnK..,......KnK...,.....KsK....,....KssK....,...KUUK.....,..KUUUK.....,.KUUUK......,.KUUK.......,..KK........", "pencil": ".........KK.,........KRRK,.......KYYRK,......KYYYK.,.....KYYYK..,....KYYYK...,...KYYYK....,..KnYYK.....,..KnnK......,.KDnK.......,.KKK........,............", "bike": "............,............,......KKK...,.......K....,...KKKKKK...,..K..K...K..,.KKK.K..KKK.,K..KK..K...K,K.K.K..K.K.K,K...K..K...K,.KKK....KKK.,............", "food": "............,............,....KKKK....,..KKoooOKK..,.KoooooooOK.,KoooOooooooK,KKKKKKKKKKKK,KWWWWWWWWWWK,.KWWWWWWWWK.,..KKKKKKKK..,............,............", "umbrella": ".....KK.....,...KKBBKK...,..KBBBBBBK..,.KBBBBBBBBK.,KBBBBBBBBBBK,KKKKKKKKKKKK,.....KK.....,.....KK.....,.....KK.....,.....KK.K...,......KK....,............", "joystick": "....KKK.....,...KRRRK....,...KRRRK....,....KKK.....,.....K......,.....K......,..KKKKKKK...,.KssssssKK..,KssRsssssK..,KssssssssK..,KKKKKKKKKK..,............", "bird": "............,............,KK......KK..,KWK....KWK..,.KWK..KWK...,.KWWKKWWK...,..KWWWWWKKK.,...KWWWWWWYK,...KWWWWWKK.,....KWWWK...,.....KKK....,............", "hammer": "............,..KKKKK.....,.KSSSSSK....,.KSSSSSKK...,..KKKKnnK...,.....KnK....,....KnK.....,...KnK......,..KnK.......,.KnK........,.KK.........,............", "brick": "............,............,KKKKKKKKKKKK,KRRRRKRRRRRK,KKKKKKKKKKKK,KRRKRRRRRKRK,KKKKKKKKKKKK,KRRRRKRRRRRK,KKKKKKKKKKKK,KRRKRRRRRKRK,KKKKKKKKKKKK,............", "broom": ".........KK.,........KnK.,.......KnK..,......KnK...,.....KnK....,...KKKKK....,..KYYYYYK...,.KYYYYYK....,KYYYYYK.....,KYKYKK......,KKKK........,............", "trash": "....KKKK....,.KKKKKKKKKK.,.KssssssssK.,.KKKKKKKKKK.,..KsKsKsKK..,..KsKsKsKK..,..KsKsKsKK..,..KsKsKsKK..,..KsKsKsKK..,..KsKsKsKK..,..KKKKKKKK..,............", "link": "............,............,.KKK...KKK..,KsssK.KsssK.,KsKsKKKsKsK.,KsKKssssKsK.,KsKsKKKsKsK.,KsssK.KsssK.,.KKK...KKK..,............,............,............", "dot": "............,............,....KKKK....,...KYYYYK...,..KYYYYYYK..,..KYYYYYYK..,..KYYYYYYK..,..KYYYYYYK..,...KYYYYK...,....KKKK....,............,............", "white": "............,...KKKKKK...,..KWWWWWWK..,.KWWWWWWsWK.,KWWWWWWWWsWK,KWWWWWWWWsWK,KWWWWWWWWsWK,KWWWWWWWsWWK,.KWWWWsssWK.,..KWWWWWWK..,...KKKKKK...,............", "muscle": "............,....KKK.....,...KFFFK....,...KFKFK....,...KFKKKKK..,...KFFFFFFK.,..KFFFFFFFK.,.KFFFFFFFFK.,KFFFFFFFFK..,KFFFFFFKK...,.KKKKKK.....,............", "bandage": "............,.......KKK..,......KWWWK.,.....KWWWWK.,....KWWsWK..,...KWsWsK...,..KWsWsK....,.KWWsWK.....,.KWWWK......,..KKK.......,............,............", "up": "............,.....KK.....,....KbbK....,...KbbbbK...,..KbbbbbbK..,.KbbbbbbbbK.,.KKKKbbKKKK.,....KbbK....,....KbbK....,....KbbK....,....KKKK....,............", "plus": "............,....KKKK....,....KGGK....,....KGGK....,.KKKKGGKKKK.,.KGGGGGGGGK.,.KGGGGGGGGK.,.KKKKGGKKKK.,....KGGK....,....KGGK....,....KKKK....,............", "perm": "..KK.KK.KK..,.KnNKnNKnNK.,KnNKnNKnNKnK,KNNNNNNNNNNK,KnKKKKKKKKnK,KNKFFFFFFKNK,.KKFKFFKFKK.,KnKFFFFFFKnK,KNNKFrrFKNNK,.KnNKKKKNnK.,KnNK.KK.KNnK,.KK......KK."};
+const PXE_MAP = {"💄": "lipstick", "👑": "crown", "🌿": "leaf", "💎": "gem", "✂": "scissors", "📖": "book", "🏦": "bank", "💵": "bill", "💅": "nail", "📅": "calendar", "📆": "calendar", "💖": "heart", "⚡": "bolt", "🏠": "house", "📱": "phone", "✨": "sparkle", "🆕": "new", "💇": "scissors", "💇‍♂": "scissors", "💇‍♀": "scissors", "💊": "pill", "💼": "box", "☕": "coffee", "🫧": "bubbles", "👰": "bride", "📋": "clipboard", "🗂": "clipboard", "🖐": "hand", "🚪": "door", "💳": "card", "🏗": "hammer", "🎓": "grad", "🪑": "chair", "💾": "save", "🏪": "shop", "🎟": "ticket", "🔥": "flame", "🤖": "robot", "👗": "dress", "🚶": "person", "💸": "bill", "🛍": "bag", "💰": "moneybag", "⭐": "star", "⚠": "warn", "⛔": "no", "🎯": "target", "👥": "group", "💬": "speech", "🧴": "bottle", "⏰": "clock", "💨": "wind", "⏳": "hourglass", "⌛": "hourglass", "⚙": "gear", "🎨": "palette", "🔧": "wrench", "🔒": "lock", "🍻": "coffee", "✅": "check", "📊": "chartup", "📈": "chartup", "🎮": "joystick", "🎉": "party", "🎊": "party", "🚫": "no", "🛒": "cart", "💧": "drop", "👆": "hand", "⬇": "down", "⬆": "up", "🏆": "star", "💝": "gift", "🔋": "battery", "🌙": "moon", "🔍": "magnify", "🍪": "cookie", "🧑‍🎓": "grad", "👩‍🎓": "grad", "👋": "hand", "🤒": "sad", "🛠": "hammer", "⏱": "clock", "🏷": "ticket", "🏘": "house", "🤝": "shake", "🏬": "shop", "🎬": "camera", "🌀": "perm", "🔄": "swirl", "🔁": "swirl", "🔢": "clipboard", "🎀": "ribbon", "😵": "dizzy", "💡": "bulb", "🧾": "clipboard", "⏭": "ffwd", "⏩": "ffwd", "🕹": "joystick", "😒": "angry", "😞": "sad", "😊": "happy", "📌": "pin", "📍": "pin", "💪": "muscle", "🎁": "gift", "📦": "box", "🛋": "sofa", "🌸": "flower", "🕊": "bird", "🕙": "clock", "✏": "pencil", "📝": "pencil", "📏": "pencil", "📺": "camera", "📷": "camera", "📸": "camera", "🦶": "foot", "👣": "foot", "📂": "clipboard", "📑": "clipboard", "📜": "clipboard", "🔣": "clipboard", "🗑": "trash", "🟫": "brick", "🧱": "brick", "♨": "flame", "🌐": "globe", "🧭": "globe", "🪴": "plant", "🌳": "plant", "🔓": "unlock", "😠": "angry", "😤": "angry", "💢": "angry", "🙋": "person", "🧍": "person", "🏃": "person", "🧑‍💼": "person", "👤": "person", "🧓": "person", "👵": "person", "👦": "person", "💥": "sparkle", "💫": "sparkle", "🌟": "star", "🏖": "sun", "☀": "sun", "🚀": "rocket", "🧽": "bubbles", "🛁": "bubbles", "📘": "book", "📚": "books", "🏙": "bank", "🏢": "bank", "🤏": "hand", "✋": "hand", "👍": "hand", "💋": "lips", "💗": "heart", "❤": "heart", "😍": "heart", "💕": "heart", "💔": "heartbreak", "🔔": "bell", "🍽": "food", "🥓": "food", "🍢": "food", "🐟": "food", "🥩": "food", "🍣": "food", "🚲": "bike", "🚗": "car", "🙅": "no", "📉": "chartdown", "🍸": "coffee", "🧐": "magnify", "👀": "eye", "😪": "sad", "😶": "sad", "😣": "sad", "🧹": "broom", "😌": "happy", "🙂": "happy", "😅": "happy", "🎭": "happy", "🧺": "bag", "⚪": "white", "⬜": "white", "🔗": "link", "📵": "phone", "🚨": "warn", "🧑‍🤝‍🧑": "group", "💺": "chair", "🟡": "dot", "💭": "speech", "🖌": "brush", "🫙": "bottle", "➕": "plus", "🪵": "box", "☂": "umbrella", "💈": "scissors", "💦": "drop", "🛡": "lock", "📢": "bell", "🩹": "bandage"};
+
+// 🎨 65단계: 🏆 트로피 · 💨 드라이기 전용 도트 자리 (그림은 아래에서 새 도트로 교체)
+Object.assign(PXE_MAP, { "🏆": "trophy", "💨": "dryer" }); PXE_G.trophy = PXE_G.star; PXE_G.dryer = PXE_G.wind;
+const PXE = (() => {
+  if (!PXE_CFG.on) return null;
+  const spr = {}, url = {};
+  for (const k in PXE_G){
+    const rows = PXE_G[k].split(','), cv = document.createElement('canvas'); cv.width = 12; cv.height = 12;
+    const g = cv.getContext('2d');
+    rows.forEach((r, y) => { for (let x = 0; x < 12; x++){ const col = PXE_PAL[r[x]]; if (col){ g.fillStyle = col; g.fillRect(x, y, 1, 1); } } });
+    spr[k] = cv;
+    try { url[k] = cv.toDataURL(); } catch (e) { url[k] = ''; }
+  }
+  const keys = Object.keys(PXE_MAP).sort((a, b) => b.length - a.length);
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const src = '(?:' + keys.map(esc).join('|') + '|\\p{Emoji_Presentation}(?:\\u200D\\p{Extended_Pictographic}\\uFE0F?)*)\\uFE0F?[\\u{1F3FB}-\\u{1F3FF}]?';
+  const RE = new RegExp(src, 'gu');
+  const QUICK = /[⌀-⯿\uD83C-\uD83E]/;
+  const keyOf = e => { const b = e.replace(/[️\u{1F3FB}-\u{1F3FF}]/gu, ''); return PXE_MAP[b] || PXE_MAP[b.split('‍')[0]] || PXE_CFG.fallback; };
+  const split = t => {
+    if (typeof t !== 'string' || !QUICK.test(t)) return null;
+    RE.lastIndex = 0; const out = []; let i = 0, m, hit = false;
+    while ((m = RE.exec(t))){ if (!m[0]) { RE.lastIndex++; continue; } hit = true; if (m.index > i) out.push(t.slice(i, m.index)); out.push({ k: keyOf(m[0]) }); i = m.index + m[0].length; }
+    if (!hit) return null;
+    if (i < t.length) out.push(t.slice(i));
+    return out;
+  };
+  // ── 캔버스 ──
+  const P = CanvasRenderingContext2D.prototype, oFill = P.fillText, oMeas = P.measureText, oStroke = P.strokeText;
+  const fpx = ctx => { const m = /(\d+(?:\.\d+)?)px/.exec(ctx.font); return m ? +m[1] : 10; };
+  const segW = (ctx, segs, fs) => segs.reduce((a, s) => a + (typeof s === 'string' ? oMeas.call(ctx, s).width : fs * PXE_CFG.adv), 0);
+  P.measureText = function(t){
+    const segs = split(String(t)); if (!segs) return oMeas.call(this, t);
+    return { width: segW(this, segs, fpx(this)), actualBoundingBoxAscent: fpx(this) * 0.85, actualBoundingBoxDescent: fpx(this) * 0.15 };
+  };
+  const draw = function(orig, t, x, y, mw){
+    const segs = split(String(t));
+    if (!segs) return mw === undefined ? orig.call(this, t, x, y) : orig.call(this, t, x, y, mw);
+    const fs = fpx(this), sz = fs * PXE_CFG.scale, adv = fs * PXE_CFG.adv, W = segW(this, segs, fs);
+    const al = this.textAlign, bl = this.textBaseline, dir = this.direction;
+    let cx = al === 'center' ? x - W / 2 : (al === 'right' || (al === 'end' && dir !== 'rtl') || (al === 'start' && dir === 'rtl')) ? x - W : x;
+    const top = bl === 'middle' ? y - sz / 2 : (bl === 'top' || bl === 'hanging') ? y : (bl === 'bottom' || bl === 'ideographic') ? y - sz : y - sz * 0.86;
+    this.save(); this.textAlign = 'left'; this.imageSmoothingEnabled = false;
+    for (const s of segs){
+      if (typeof s === 'string'){ orig.call(this, s, cx, y); cx += oMeas.call(this, s).width; }
+      else { if (orig === oFill) this.drawImage(spr[s.k] || spr[PXE_CFG.fallback], Math.round(cx + (adv - sz) / 2), Math.round(top), sz, sz); cx += adv; }
+    }
+    this.restore();
+  };
+  P.fillText = function(t, x, y, mw){ return draw.call(this, oFill, t, x, y, mw); };
+  P.strokeText = function(t, x, y, mw){ return draw.call(this, oStroke, t, x, y, mw); };
+  // ── 화면 글자(DOM) ──
+  const css = ['.pxe{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;background:no-repeat center/100% 100%;image-rendering:pixelated;image-rendering:crisp-edges;font-style:normal;flex:none}'];
+  for (const k in url) if (url[k]) css.push(`.pxe[data-k="${k}"]{background-image:url(${url[k]})}`);
+  // 상단 정보창 라벨 아이콘(📅 🕙 ⭐ 💰 📈)도 도트로
+  [['a-day', 'calendar'], ['a-time', 'clock'], ['a-rep', 'star'], ['a-money', 'moneybag'], ['a-today', 'chartup']].forEach(([c, k]) => {
+    if (url[k]) css.push(`.${c} .v::before{content:'' !important;display:inline-block;width:1.1em;height:1.1em;margin-right:.25em;vertical-align:-0.18em;background:url(${url[k]}) no-repeat center/100% 100%;image-rendering:pixelated}`);
+  });
+  const st = document.createElement('style'); st.id = 'pxeCss'; st.textContent = css.join('\n'); document.head.appendChild(st);
+  const SKIP = new Set(PXE_CFG.skip.split(','));
+  const convText = n => {
+    const p = n.parentNode; if (!p || SKIP.has(p.nodeName) || (p.closest && p.closest('.noPxe,[contenteditable="true"]'))) return;
+    const segs = split(n.nodeValue); if (!segs) return;
+    const f = document.createDocumentFragment();
+    for (const s of segs){
+      if (typeof s === 'string') f.appendChild(document.createTextNode(s));
+      else { const i = document.createElement('i'); i.className = 'pxe'; i.dataset.k = spr[s.k] ? s.k : PXE_CFG.fallback; i.setAttribute('aria-hidden', 'true'); f.appendChild(i); }
+    }
+    p.replaceChild(f, n);
+  };
+  const walk = root => {
+    if (root.nodeType === 3) return convText(root);
+    if (root.nodeType !== 1 || SKIP.has(root.nodeName)) return;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = [];
+    let n; while ((n = tw.nextNode())) if (QUICK.test(n.nodeValue)) L.push(n);
+    L.forEach(convText);
+  };
+  // 속성(버튼 설명·입력 안내)에 든 이모지는 그림을 넣을 수 없어 글자에서만 빼요
+  const stripAttr = el => { if (el.nodeType !== 1) return; for (const a of ['placeholder', 'title', 'aria-label']){ const v = el.getAttribute && el.getAttribute(a); if (v && QUICK.test(v)){ const s = split(v); if (s) el.setAttribute(a, s.filter(x => typeof x === 'string').join('').replace(/\s{2,}/g, ' ').trim()); } } };
+  walk(document.body);
+  document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(stripAttr);
+  new MutationObserver(ms => {
+    for (const m of ms){
+      if (m.type === 'characterData'){ if (m.target.isConnected && QUICK.test(m.target.nodeValue || '')) convText(m.target); continue; }
+      if (m.type === 'attributes'){ stripAttr(m.target); continue; }
+      m.addedNodes.forEach(nd => { if (!nd.isConnected) return; walk(nd); if (nd.nodeType === 1){ stripAttr(nd); if (nd.querySelectorAll) nd.querySelectorAll('[placeholder],[title],[aria-label]').forEach(stripAttr); } });
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title', 'aria-label'] });
+  // 문서 제목(브라우저 탭)
+  try { const t = split(document.title); if (t) document.title = t.filter(x => typeof x === 'string').join('').trim(); } catch (e) {}
+  return { split, spr, url, keyOf };
+})();
+// 🎨 65단계: ⭐ 별 · 🏆 트로피 · ☕ 커피 · ✂️ 가위 · 💨 드라이기 이모지를 새 도트로 (매장 화면·화면 글자 모두)
+const PXE_NEW = {"star": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADzElEQVR42q2VW2xUVRSGv73PbWYYpqUzvdAKnVLEaixEmkiDokRiUo1RlAdfqPrkoz766KtGa2KMSWNCUDExoSGphqhg1CgBlKYxAmlDWylttUPpvYxzOXPOWT70InVaMigr2Q8ne63/33vt868f7nKcONEoR45sl+Vv8w7rBVC3S2is2kQq4v6nw0kyiWzeXCPrJfT2viKFzDGZG3pdurt3C4AuFd1y4Nxnh1iYur7mfldXUpLbmtBGhBBRwuFyOjstKQm8oSEhsYSS9IWD8uKTFbctmhl7Vc6cbFnJKeUGMjc3xdzwp4RqPDoOV+I4yNJ7FMXnXx/lfN+l0vv+UluZDBw7JLLwsXhjT0vmqx1y+o1dEo+vT3Jr6H/9IauWYcDOR55g+3PtYCXQdhk66rD3UeGj9kb27Klas+5WAgVIc3Md3UcPE4lWExiKqZFfcQs+ZuBwbzJJZMtOJPMD+NfQhRxBOseNs3MMTbpMO0LW0wSBgeeZeJ5L5+lBen5xAZSpNRxoLqO8ME5ZRQxl1VIZaoJAgxPFiN0PygdvBCUuaIUKBdTs24jqmaDJ8DBsA60ttBL6+9LU+0LPstCCAGYshz8GxilP1iPRTWi7GqWiaPEQcij3KhIUllQmoBViGyRa6yG7gPINlLK5eHIA1wszn1jpzooqJRqFsx0Pcd/ebajYVuzKp5DZ7yHoBwooWWyvrxTieWhzB3pDLXLtW66eGiKdV0zmTJ59f5hs9h+1r5J9bCMy0tVKpCyMue0B8OZRMotSPoggCKrsAKg47uXjkLlOLl9g5Ocsf+YtnnlvEN9djVk0VzZFkKHj+4htsTDKQ6AFpZZHUEBQUHipFEagUa5i5Nw4aYnw8DtXyS0U4xUJbTaD2t5+hpnhPBIIoBEMBE3m4hj5vmEsD1SwSOkpi8c61gZfV8mzc5DNzoMOQBuAhdzIYiqNVhoRA9Riac6FmzdLE9qK4DZEIFFvog0LhUn+92m81DSGYaOtEH7eX2qwQkSzdesdENgRuPxJK6FYHKw6JnqnmfxtgrH+DH+pKnynloXRLLg2OBEq4hYfvNCA1muPjSICQyBRG8O4Zz/ZlMvUlVEGJwN+HHKJt33DF6cuMZULkxpOExRM6nbXUV8dRtaxoSJH8zywTZj+6Uu8qQXOj9u89uEVsosmpV5+d1Q0o7z5/GbaZnwebIljaEEDfinj0wwj2XP75bu3kvL4riqprkPi8WjR9W0bqbeRtw8mpK+jRZwwpZmLZRkSdwzZqEsax+KYSIWJaGftXLWOsd9u///m3934G0NElnQbYZjYAAAAAElFTkSuQmCC", "trophy": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEt0lEQVR42p2VW2yURRiGn5n/3+12ey4NhR4ohYCWggjVQoqoUVCjxRAJIWhIiIncaKImRiVBIV5JjCRGg8FDYriQC/DEISkYNIBARbDh0FJQaOlpu9t2u+12/939DzNetEQIpSV8N5OZ+ead+d535h3B5KFv6/nGWgV4AIiJFk80qYWA3dsX8+LDkFHgR3vgSoEUBkKYfLQvwPYdDWj77ljjDgYC6MOf1FBVYNPSGsfvOBSVKkwxmm4KyJyeT9bUQtKOw+WQR90rZ8fFu3VASwm+ABz4qpaKkTRnjsfwmYqiPJhepsjJAiFBojCkD+W5JNMOdmaQS4mZrH3v2CjSLdTd3EBbkb3Em77H679K5w2oWbsJ21/ILx9uIdNQ5Ac9Mn0uCBBSg1BMLc+g9LHZWGHNvm//oW5pCZ6RT3DFXOYu2oXrIkwh0KdOvoxK9PDUG/sZ6IOda6dQE7yMFMt4afvnGL4EXqoVHWtG6iSGYQMOXtRi+EaIs79ZmKaPmneaWLHEZEdlDtcO11Hx9CkttYB5mXFmL3qTviGP8JCHL9+EZAikxswuRgiJ4TOJW5AYiGInwtiJCJ4Rx7NcrLiBchWWhPakj+UbDxAQYJogAbRn0R+HSAShNZw+H0MIY4w/BUIhVZqR6DDJ/jTR6w6GkGO3yUCaBm/v7wEFFy4kxYCt8VIaLUEiYKTDJiPnf+FTQiIMgVBp7FgbB7/8mt6OODMWL6RofjVtLVGO7QmRiAhMM4gvKIjfIqydhNTgMJ4LEg/xzJYT/NuwgcrK0UfV0GkQ7x9Eqxip8GVKyzyKyzKR0oP4aZbU5yLz/Zw7PAgIpCEZu8FkZ6M/fb2GZ7c1gxqjqLUVcrOTHP+4ls82P6FbWoZw7DSCNNkls5j5wFR0vBmn8zjCS6NdDzucYsG8IMpxSWuBK2Djxsd14875rF+maesarUgCKIVYvuEHhgZhodnO8wuyWPfaVZT2Y+QVU1hRy8CFS1hdMZxBE2/EJCNpkpFtk0p7/Px7hLeW57Jpbjc+ZbLhmyhearQi4ybxvb1s07MyGYgI6h8qQqoklSWKghnVxJoP4UR6SVs2Pd0eVxot8jIkxdMCXG+z6epK8WBZkPNWLr+2Cfb+eOWOh3absa1ZU86cpKYgO4dNW1aiRA5eqIGiEheV0pzbHyFXKpIqh4MXbbpDCYYr89izp+0OhxCTOeiqVTV8t7WKvIIQ0g5D2iXVBU0nUqzb3U5X6J7Nc/zw+aReurREH/2iWjtNC3X8UJU+8v4sveKRDH2HlY8T5mQJjqNEY2OP3mUNEujJwUu7nPzb4ei59D2d2LyXKgIBeOG5cmpXK5K9DtGoS9GUOH39k6+Vk57ARG+tL6F+9RyM8moChX4qpmk+eHI606ZMTtGEJRoGesfmlaxfXYkdOYuOhzFsH72DfuKdLn90aLb+0Ibr3h1nwi/z3VVVBIPZxJSB69q4yQRD0QSel0a4Gr/pJ2ma7Puz465YE2qgrGFeXVdK0aN1BEqLEF47hK+QaGmmrzODn47YHL1m3b/IllD09yuCI1kEsEmcaSP010USQx7hIZfuYUnCUfetgTYMEAKUCcobzTY0SBOUDUqB1hNj/Qd5MiOG0HKzsgAAAABJRU5ErkJggg==", "coffee": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEuklEQVR42uWVWWyUZRSGn+/7Z/7pMl0pyBLoYIGUTfawCMFUIFARATFEDTdyYWKMgQS8URQSRTCoQYhINNEELiASkF1AkLI1lNBQqcOmshTbUgoz0+nM/DP/cryoAiVovPDGeO6+c76c9yx53wP/GysrK5VQqFT+9cTl5X0EE9EBJdpUogJalFL/GEg97CgpyRelDG5HI+SaJpu+XkduTpDxY0aCKK7daEBcYeLUOcTjib/M86f5HnpLa2sbgwf35vKZ7cRaW0nGWtG+dmi7iicOpcWKZFucSPMlPM9HTlF3HBdBHg30oEMGDXqcDaveob0tgnWlGh1v4MTRehzPY0CJiV88AgEHv+kjNGUmZCLklQ6h2+CpvL5sPd98uxPlgMj9vPpBtMJgFqbYVK1dTd13x/C33OSpfnlMLCvA77ngefTu2ZVeXYoI79zLjaM1xMP1pJqu8tkHS2iq/4EFC2YByCNH5Dc0pqFwrBQxT6gNCwN65XH5tkUgYGI7QmM4jut6pNMeWtI0+n5mdI8fKSZNOuHw3uKFDBk6hjeXLhNAdRrRsKEhDu/eSrCwC+cPH2bj8hXguBhaENtDi+CJR5vlMHrKOKYteBnxGYRrqqm7eJmTp67w3NxnmffSfEJPTAIX1akDJS5Ka6yUzYjpc1k1YizJWAwBtN/AwMSyEpgBP62NP9F2t5lUMkE64wJBrjfc4lZrR9xnKpyUdN6BODY1VfuxE3cBl4KSbmAKvmyF9mvEzKB0AtuJobUQj0ZxMjagOVsbpqJyOvPnTSBce+jeGh7sQKVcW9rbk8Sjtygs6QNK0J4NIog4gJClM9y+1UQkGiOT8UBBMuHSp/9Anp46kforLezaX4N2/YCN8WAHd+6mlre3p3h+5jRyi3rgORnEc1EKlPJQWmFgk2yL0HDtN1y3o0or46NrYQGBLiVEkpqs4mKGDR9Bt5KS5fo+g4tlyuRRDOiaz/bNmxA3jW0lyckv7KheKfBcRDy01gSyTbShiURTCAYtbRa2r4jC3mUMGTuGMePGdSKa1J07QM/CfPwIa1d/SGnfEC++uggr0oTg4joZErFmfrkQJpVKo1SAgzsPEWmO0OgKoxcsYuELs8nLy+VmcwsbP9/AxrWfYABSV3eE/qEyTG3g2BZl5X3ZvWU7p44cZMLkJ3HFIVxbw92WO8TjSay0zRebdhCJuiTzg0x6bRm5+UW4rouI5kRtLSePV3Ht4iUUIAf2fElFxQwAYi3XuNPShKg0e7fu4Vz1WfyGxrUF23WIWYJjZuN16YuvuCfPzKok5TmcrqoiHY0yctQw9u3fw5mqKhBRCpCKilGsX/MuodBAXDsBRhZX609SUJDHhfNhfH4TQxmk8fPptrNMqawkWBAkkcpwcPsW2lMe/R4z6V4Y5Pyv19mz6/t747+3g6KiAG+8MpvFS5aSE+wKXgovk8KxbQCaG6/y1sc7ePv9NWRl+1m38SvOVh+ncnw53XIMWuMWB46d4ejR6k4i2kkq0B388GdBQ/1psoP5+LTG8zzKh09i5eZtHNy5D9Pv49yZGubMGMbKFR9hZf7g1SMk+5GHIisrIJaTBu8edMdPBWCAT6MUSLpDm//u4Pz37XdxoTX5XjEUdQAAAABJRU5ErkJggg==", "scissors": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACsklEQVR42rVVW0hUURRd9869OuOD8EHmAyGDIChDjAE/zAz9iBJtFOzLB46RFuUDg0RSEytSs6Bk0AyptAQxxCCmtPFRZmqFJkKSmoZKSJipkd4ZVx9FIGg5zrTg/K619zpr7w3YD/z9VkG0C7VGw8joGPwXOLu701BfT5UsU6fXEwAEtXrNbqyHCDaZWrlzbyBrTa0srqriLq2WmaWlhPxLwCaLsnLzMPPtO4YHBjHzeQ7tT58g5EAEygsKAAWCTcVHxcbyxbtBSq4ujEk6wW0BO3jRUMktPj52sEaS+GZ0jFHJ6VRpNEw4ncPekTH6+vranqLd4eFs7XyO4Q+j+Do9gWuGSgQHB+J4nA6Tk5OCzcV39r3i+4mPjEtMYdXDRyytvkdPP/91bZGsGaSG5mZMfJnD0PgUerq7sAQRzXU1gKIIdoikyP6RYZr6+6n22Epv/+2U3dz47yRvdA2oJAyOTeJqmQFarRbT0+NQZmcFWwUIUeTBuASIkgRJkuDl542uzjZAWdmQLdIqMlnGUZ0OytIyZucXEbAnCJ4eHuhuMYJLy7BYLJgYHYJ5YcE6z0PDwnjfaOTZ/PNUOTqwqdXE4orbDImIYvgRHfNvVBKCyPK6BkIUNzVIbGwz8VD0YT7r6KDkqKY+t5CyqxsbW1pYXFHNitoHhNp68j9/QMWCnp4+CKIIQsDy4jwsFgVTn8aQl5EK2cUJWFnB5gQkCb1vB5B4KgvhofsREx+Pu4abKCwpQXtHF16+7oUKMmC2ZTc6OPDYmQwmZ2cTosj0nBwGhYYxv6iIopMjkzLP0dnLi/a8Jbx8q4qSg8THRiNVGmemXbhk9SFZt2dBECCAMCtmmBUFK8s/IFKAXTsoMxiYkpZKCAJ1+pObjuhfRa7U3GFeyXU73dg1sC8ykoJKtWnyn7UXPKq604YaAAAAAElFTkSuQmCC", "dryer": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADk0lEQVR42q2VTWjcZRDGf/P+/7vZJJuykG0ChWIaE0VzaWvRlNSDURuSKIJa8OOi4hciBSNSCPRgiOJF0IsgFCnF5qJCoxQPaqmxqW2SbjUmDaWmm4/VNB+mJibrfvzfdzzsUixtEZM8cx2eZ2aYZ0ZYD3xfRRRUUXGQB0D+nSKAlkejrK6ugqr8B6WWx2JgDJ3vdrFtaz3hkIfv+VhnSecCDnTs5/eLF6/xiO972tLaTkNDA6npKXqOHr2OsTwW41BPD6giZeWUV1QQCYepilfiG49CB6DFepeXV/m89zPef+uAAIiI6IMtbTin7G7cydzCnyzML/DlsS/4NpHAiLBpU4yySAkATsGqRQuMTCQvc/JEH9lsjm21NTQ27WZmbo6ujjcYHhgQEUGb97YhgPE8au64k63xGN3vdJNITgBgRACDiGIULMr0zBWmp6Y5/MGHDPzYj7UBfijEvude5KXXX2Hk51Fee/YpfBBQMEYQp0z+egnP3UYuF5BKpRAxOHEIBiOCIKiAIJw6fpwg8zePPf4EJSUREmfPcP70KY5VV1N/910Yz8MAeKYgYp3DBgF/LCyiapHCDiDFUAQtDtyokl5ZJR6PM3w+QXp5iXg8ztTlcWaTkxjxwBh8UDxjyAcWdUouk+XC9Bgg9J0Zwvd9PM/gUFTBOUvjrntwzjE7P89gfx/NzQ+RTq+SSAxRe3s9zgaogHMOA4JzDhcEpKammZ2Zw/d9BLg6cwUbWMg7XD4gl82SzwSc/OE0eRvw6NPPUFdXTyJxjgtjo8TjleRUefLl5/llZASsLcwgGothrcXm8+QymVu7QASvtJT9B7u4t/E+SsMh8tkMn35yBOcCwqWltLe3cmkixeLiPB93v42sycDRqL7a0cn9D+whHCkhcAE4h++HGB4eJZlMcvi97mJJa0UopC+82UlZWYRQJILnGTzj8dfSEh91HQTn5Ia78X+xpaZW97Q8goQ8cEomnab3yKFr5AD+Ovi1aW8rzW0PI8YwMT7JT/3fX0cOFHywJhhDdnmZLVWbqd5cSUiEr7/qvTFtzQLOyfjYKMZ42KKHjO9voACwq6mReHUlV5dWyGbTuJWVjRXYvmMHIoXblA/sTZdmPQLasHM7QTbLb5NTDA+cvbln1tPB4LlhrDqGvvuGwb4TbDTU832NRiu08NaKT20DRyQ2CKiqrqK+ru7W27zOLiSZTOKHw+u+CmvGP/ckkUq4FhHgAAAAAElFTkSuQmCC"};
+if (PXE){ const css = []; for (const k in PXE_NEW){ const u = 'data:image/png;base64,' + PXE_NEW[k], im = new Image(); im.onload = () => { PXE.spr[k] = im; }; im.src = u; PXE.url[k] = u; css.push(`.pxe[data-k="${k}"]{background-image:url(${u})}`); } const st = document.createElement('style'); st.id = 'pxeCss65'; st.textContent = css.join('\n'); document.head.appendChild(st); }
+</script>
+</body>
+</html>
