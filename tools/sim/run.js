@@ -24,5 +24,7 @@ const tag = process.argv[2] || 't', maxDays = +(process.argv[3] || 30), opt = JS
     if (errs.length){ console.log('ERR', errs.slice(0, 5)); errs.length = 0; }
     if (r.phase === 'over' || r.ending || !r.days.length){ console.log('END', r.phase, r.ending, r.day); break; }
   }
+  const fin = await p.evaluate(() => window.__ev(`JSON.stringify({ ST: BOT.ST, day, dia: game.dia, vip: game.vipN || 0, photo: game.photoN || 0, money: game.money, paid: game.paidRep || 0, rep: game.rep, best: game.best, fol: game.followers, abroad: designers.map(s => [s.name, s.abroadDone || []]), show: game.show, ending: game.story && game.story.ending, wk: game.weekLog || null })`));
+  console.log('FIN', fin); out.write(JSON.stringify({ k: 'f', ...JSON.parse(fin) }) + '\n');
   out.end(); await b.close();
 })();

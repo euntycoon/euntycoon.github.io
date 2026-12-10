@@ -5,6 +5,8 @@ window.BOT = (() => {
     notice: [0.35, 1.6], tap: 0.5, drag: 1.15, dragAdd: 0.35,
     mgPerDay: 4, mgCut: [95, 4], mgDye: [86, 7], mgSec: 20,
     hsPick: 0.8, hsSd: 0.23, maintSec: 60, stockDays: 3.5, maxDay: 900,
+    // 97단계 추가: adDay 매출 1.5배 광고 볼 확률 · adDia 💎 광고 하루 횟수 · autoP 자동 영업 쓸 확률(💎 있을 때) · diaKeep 💎 남겨 둘 양 · diaDrink 💎 음료·간식 재고 목표 · abroad 해외 연수 · snsAd 유료 광고 · hsAgain 헤어쇼 광고 한 번 더
+    adDay: 0, adDia: 0, autoP: 0, diaKeep: 5, diaDrink: [6, 3, 2], abroad: true, snsAd: true, hsAgain: false,
   }, O.P || {});
   const R = { days: [], events: [], hs: [] };
   let VT = Date.now(); const realNow = Date.now.bind(Date);
@@ -15,6 +17,7 @@ window.BOT = (() => {
   let T = 0; const seen = new Map();
   let mgN = 0, dayMvN = 0, dayTap = 0, dayDrag = 0, dayMg = 0, otT = 0;
   const lastInv = {}; const useHist = {};
+  const ST = { adDay: 0, adDia: 0, adDayWon: 0, autoDays: 0, autoBuy: 0, diaDrinkBuy: 0, snsAd: 0, abroad: [], hsAgain: 0 };
 
   // ---------- 팝업 처리 ----------
   const vis = el => el && el.style.display === 'flex';
@@ -98,7 +101,7 @@ window.BOT = (() => {
   }
   function step(dt){
     if (hand.act && T >= hand.until){ doAct(hand.act); hand.act = null; }
-    if (!hand.act){
+    if (!hand.act && !fullAuto()){
       const L = cands();
       if (L.length){
         L.sort((a, b) => a.c.patience - b.c.patience);
@@ -115,10 +118,11 @@ window.BOT = (() => {
     T += dt; VT += dt * 1000;
   }
   function runOpen(){
+    const fast = adAutoOn() ? Math.max(1, AUTO_DAY.speed || 1) : 1;
     T = 0; seen.clear(); hand.act = null; hand.busyT = 0; dayTap = dayDrag = dayMg = 0;
     let it = 0; const t0 = T;
     while ((phase === 'open' || phase === 'closing') && it < 60000){ step(0.05); it++; if (seen.size > 5000) seen.clear(); }
-    return { secs: T - t0, busy: hand.busyT };
+    return { secs: (T - t0) / fast, busy: hand.busyT, auto: fast > 1 };
   }
 
   // ---------- 정비 ----------
@@ -219,7 +223,11 @@ window.BOT = (() => {
   // ---------- 헤어쇼 (사람 손 가정) ----------
   function hairShow(){
     if (!hsUnlocked() || hsWait() || game.money < hsFee() + buf()) return;
-    hsStart(); const H = hs; if (!H) return;
+    hsStart(); playShow();
+    if (P.hsAgain){ adCount(); hsStart(true); if (hs){ ST.hsAgain++; playShow(); } }
+  }
+  function playShow(){
+    const H = hs; if (!H) return;
     const th = H.th, usedHair = new Set();
     for (const m of H.models){
       const choose = (opts, want, kind) => {
@@ -242,11 +250,46 @@ window.BOT = (() => {
     const S = game.show; R.hs.push({ day, score: S.lastScore, win: S.lastScore >= HS_CFG.win, pose: H.models.map(m => m.pose), match: H.models.reduce((a, m) => a + (th.hair.includes(m.hair) ? 1 : 0) + (th.col.includes(m.col) ? 1 : 0) + (th.fit.includes(m.fit) ? 1 : 0), 0) });
     hsBg.style.display = 'none'; hs = null; VT += 90000;
   }
+  // ---------- 97단계: 광고 · 💎 · 자동 영업 · 해외 연수 · 유료 광고 ----------
+  function ads(){
+    if (P.adDay && Math.random() < P.adDay && adDayAmt() > 0){ const a = adDayAmt(); adDayGo(); ST.adDay++; ST.adDayWon += a; }
+    for (let k = 0; k < P.adDia; k++){ adDiaGo(); ST.adDia++; }
+  }
+  function diaUse(){
+    const want = P.diaDrink;
+    DRINKS.forEach((d, i) => { while (drinkStock[d.id] < (want[i] || 0) && game.dia - d.dia >= P.diaKeep){ svcBuy({ drink: d.id, n: 1 }); ST.diaDrinkBuy += d.dia; } });
+    while (game.tonic < (want[2] || 0) && game.dia - TONIC.dia >= P.diaKeep){ svcBuy({ tonic: 1 }); ST.diaDrinkBuy += TONIC.dia; }
+    // 자동 영업: 💎가 넉넉할 때 확률로
+    game.autoNext = false;
+    if (P.autoP && autoDayOk() && Math.random() < P.autoP){
+      if ((game.autoBank || 0) < 1 && game.dia - AUTO_DAY.packs[0][1] >= P.diaKeep){ autoDayBuy(0); ST.autoBuy++; }
+      if ((game.autoBank || 0) > 0) game.autoNext = true;
+    }
+  }
+  function abroad(){
+    if (!P.abroad || typeof ABROAD_CFG === 'undefined') return;
+    if (designers.some(s => s.abroad && !s.abroad.done && day < s.abroad.to)) return;   // 한 번에 1명
+    for (const s of designers){
+      if (s.fired || !abroadOk(s) || (s.abroad && !s.abroad.done)) continue;
+      for (const C of ABROAD_CFG.list){
+        if ((s.abroadDone || []).includes(C.id)) continue;
+        if (game.money < C.cost + buf() * 2 || !riskOk(C.cost)) break;
+        abroadGo(C.id, s.id); abroadGo(C.id, s.id); try { popClose(); } catch (e) {}
+        if (s.abroad && s.abroad.from === day + 1){ ST.abroad.push([day, s.name, C.id]); ev('abroad ' + s.name + ' ' + C.id); return; }
+        break;
+      }
+    }
+  }
+  function snsAdBot(){
+    if (!P.snsAd || typeof snsAdGo === 'undefined' || snsAdWait()) return;
+    const t = snsAdTier(); if (game.money < t.cost * 3 || !riskOk(t.cost)) return;
+    snsAdGo(); ST.snsAd++;
+  }
   function maintain(){
     clearOverlays(); story(); clearOverlays();
     if (phase !== 'maintenance') return;
     if (game.build) checkBuild();
-    money(); staffMgmt(); hire(); facilities(); expand(); buyStock(); buyDrinks(); sns(); price(); hairShow();
+    ads(); money(); staffMgmt(); hire(); facilities(); expand(); buyStock(); buyDrinks(); sns(); snsAdBot(); abroad(); price(); hairShow(); diaUse();
     money(); clearOverlays(); story(); clearOverlays();
     VT += P.maintSec * 1000; tickBuild(1); checkBuild();
   }
@@ -256,7 +299,8 @@ window.BOT = (() => {
       sv: D.served || 0, ang: D.angry || 0, uns: D.unsat || 0, rej: D.rejected || 0, rv: D.review || 0, mv: D.mvN ? Math.round(D.mvPat / D.mvN) : null,
       rN: D.resvN || 0, rC: D.resvCome || 0, tap: dayTap, drag: dayDrag, mg: dayMg, busy: o ? Math.round(o.busy / Math.max(1, o.secs) * 100) : 0, secs: o ? Math.round(o.secs) : 0,
       early: D.early ? 1 : 0, ch: game.story ? game.story.done.length + (game.story.active && CH[game.story.ch] ? '>' + CH[game.story.ch].id : '') : '', loan: Math.round(loanBal() / 10000), debt: Math.round(debtP() / 10000), served: game.served,
-      fol: game.followers, pl: priceLv(), build: game.build ? 1 : 0 });
+      fol: game.followers, pl: priceLv(), build: game.build ? 1 : 0,
+      auto: o && o.auto ? 1 : 0, drk: D.drinks || 0, drkC: D.drinksC || 0, vip: game.vipN || 0, photo: game.photoN || 0, out: D.outing ? 1 : 0, paid: game.paidRep || 0, wk: game.week ? (game.week.end || '') : '' });
   }
   function runDays(n){
     const out0 = R.days.length;
@@ -285,5 +329,5 @@ window.BOT = (() => {
     try { COACH.st = ''; } catch (e) {}
     return { phase, day, fv: game.fvRate, name: game.story && game.story.name };
   }
-  return { boot, runDays, R, P, vt: () => VT };
+  return { boot, runDays, R, P, ST, vt: () => VT };
 })();
