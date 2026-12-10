@@ -2083,7 +2083,7 @@ const I18N = {
   "diaTiles.4": "체력 +{$0}<br>하루 소모 -{$1}%",
   "renderShop.1": "<div class=\"sec\">🤖 자동 배급 <span>(보유 재고 안에서만 · 재고 소진 시 자동 OFF · ☕ 인내심 {$0}% 이하 · 🍪 {$1}% 이하 · 💊 체력 {$2} 이하)</span></div><div class=\"autoWrap\">{$3}</div>",
   "renderShop.2": "<div class=\"svHead\">💎 다이아 구매 <span>(보유 <b>💎 {$0}</b> · 효과 높음)</span></div><div class=\"svGrid\">{$1}</div>",
-  "renderShop.3": "<div class=\"svHead\">💵 현금 구매 <span>(게임 내 돈 · 다이아보다 비싸고 효과는 낮아요 · 재고 따로 보관)</span></div><div class=\"svGrid\">{$0}</div>",
+  "renderShop.3": "<div class=\"svHead\">💵 현금 구매 <small style=\"font-size:11.5px;color:#b5651d\">· 음료·간식 하루 {$1}개까지</small> <span>(게임 내 돈 · 다이아보다 비싸고 효과는 낮아요 · 음료·간식은 합쳐서 <b>하루 {$1}개</b>까지 손님에게 줄 수 있어요 · 피로회복제는 제한 없음 · 재고 따로 보관)</span></div><div class=\"svGrid\">{$0}</div>",
   "renderShop.4": "<div class=\"use\" style=\"margin:2px 2px 8px\">☕🍪 음료·간식은 영업 중 인내심 {$0}% 이하 손님에게 대접 (팁은 시술 가격 상한 유지){$1} · 💊 피로회복제는 영업 중 💊 선택 후 직원 탭 / '직원관리' 탭에서 사용</div>",
   "renderShop.5": " · 유료 판매 적용",
   "renderShop.6": "<div class=\"si drink\"><div class=\"ic\">💎</div><div class=\"info\"><b>다이아 충전 (테스트)</b><br><span class=\"use\">과금 연동 전 테스트용 · +{$0}개</span></div><button class=\"btn\" data-dia=\"1\">+💎{$1}</button></div>",
@@ -2832,6 +2832,9 @@ Object.assign(I18N.dict.ko, {
   "m86.start": "🤖 오늘은 자동 영업이에요 — 직원들이 알아서 해요 (남은 자동 {$0}일)",
   "m86.chip": "🤖 자동 영업",
   "m86.lbl": " · 🤖자동",
+  "m90.bar": "<br><small>💵 남음 {$0}/{$1}</small>",
+  "m90.used": "💵 오늘 현금 음료·간식 {$0}개를 다 썼어요 — 이제 💎 음료·간식만 줄 수 있어요 (내일 다시)",
+  "m90.none": "{$0} 💵 현금 {$1}은 오늘 {$2}개를 다 써서 내일 줄 수 있어요 · 💎 {$1} 재고가 없어요",
   "m89.cnt": "<div class=\"adCnt\">📺 오늘 광고 <b>{$0} / {$1}</b> · {$1}번 보면 💎{$2} 보너스</div>",
   "m89.cntGot": "<div class=\"adCnt got\">📺 오늘 광고 보너스 💎{$0} 받았어요 (내일 다시)</div>",
   "m89.toastN": "📺 오늘 광고 {$0} / {$1} — {$2}번 더 보면 💎{$3}",
@@ -2959,7 +2962,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "89단계 · 테스트 버전",
+  "m41.cvVer": "90단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4190,6 +4193,9 @@ const CASH_TREAT = {
   drink: { cost: 8000,  boost: 15, tip: 0.05, drain: 0.92 },                // 💎 음료: 인내심 +40 · 팁 +14% · 88단계: 현금 +22 → +15 · 팁 7% → 5%
   snack: { cost: 15000, boost: 30, tip: 0.15, drain: 0.82, bigTip: 0.05 },  // 💎 간식: 인내심 +70 · 팁 +30% · 88단계: 현금 +38 → +30 · 큰 팁 7% → 5%
 };
+// 💵 90단계: 현금 음료·간식은 영업 하루에 합쳐서 5개까지 손님에게 줄 수 있음 (12/10 사용자 결정 · 💵 피로회복제는 제한 없음) · 다 쓰면 💎분을 씀
+const CASH_DAY = { on: true, max: 5 };
+const cashLeft = () => CASH_DAY.on ? Math.max(0, CASH_DAY.max - ((dayStats && dayStats.drinksC) || 0)) : 99;
 const TONIC_CASH = { cost: 35000, recover: 20 };   // 88단계: +22 → +20  // 💎 피로회복제: 체력 +45 · 33단계: 현금분 4만→3.5만 원 · +18→+22
 // 33단계: 💊 피로회복제를 먹은 직원은 그날 하루 체력 소모 감소 (정비 시간에 먹이면 다음 날 영업에 적용)
 const TONIC_BUFF = { dia: 0.7, cash: 0.85 };
@@ -4199,7 +4205,7 @@ const treatDrain = c => Object.values(c.treats || {}).reduce((a, d) => a * (d.dr
 const drinkStockC = Object.fromEntries(DRINKS.map(d => [d.id, 0]));   // 현금 구매분 재고 (다이아 구매분과 따로 보관)
 const drinkVar = (id, cash) => cash ? { ...DRINK[id], ...CASH_TREAT[id], cash: true, tag: '💵' } : { ...DRINK[id], cash: false, tag: '💎' };
 const selParse = s => ({ base: String(s).replace(/_c$/, ''), cash: /_c$/.test(String(s)) });   // 'drink' = 💎 · 'drink_c' = 💵
-const hasDrink = id => drinkStock[id] + drinkStockC[id] > 0;
+const hasDrink = id => drinkStock[id] + (cashLeft() > 0 ? drinkStockC[id] : 0) > 0;   // 💵 90단계: 오늘 현금 한도를 다 쓰면 💎분만
 const tonicVar = cash => cash ? { ...TONIC, recover: TONIC_CASH.recover, tag: '💵' } : { ...TONIC, tag: '💎' };
 const drinkPrice = d => DRINK_CFG.paid ? d.price : 0;
 const drinkStock = Object.fromEntries(DRINKS.map(d => [d.id, 0]));
@@ -4207,7 +4213,7 @@ const drinkTotal = () => DRINKS.reduce((a, d) => a + drinkStock[d.id] + drinkSto
 const stockTxt = () => DRINKS.map(d => `${d.icon}${drinkStock[d.id]}${drinkStockC[d.id] ? `+💵${drinkStockC[d.id]}` : ''}`).join(' · ') + ` · ${TONIC.icon}${game.tonic}${game.tonicC ? `+💵${game.tonicC}` : ''}`;
 let selDrink = DRINKS[0].id;
 // ===== 💵 38단계: 음료·간식·피로회복제는 '현금 구매분'을 먼저 쓰고, 다 떨어지면 '다이아 구매분'을 써요 (수동·자동·직원 카드 공통) =====
-const cashFirst = id => id === 'tonic' ? game.tonicC > 0 : drinkStockC[id] > 0;   // true = 이번에 💵 현금분 사용
+const cashFirst = id => id === 'tonic' ? game.tonicC > 0 : drinkStockC[id] > 0 && cashLeft() > 0;   // 💵 90단계: 음료·간식은 오늘 한도 안에서만   // true = 이번에 💵 현금분 사용
 // ===== 🤖 34단계: 음료·간식·피로회복제 자동 배급 (보유 재고 안에서만 · 재고가 떨어지면 자동 중단 · 38단계: 💵분 먼저, 그다음 💎분) =====
 //  drink/snack: 손님 인내심이 이 값(%) 이하가 되면 자동 대접 (간식은 더 낮을 때 → 둘 다 켜면 음료 먼저, 더 지치면 간식)
 //  tonicSta: 직원·사장 체력이 이 값 이하가 되면 자동으로 피로회복제 · tick: 판정 간격(초)
@@ -4238,6 +4244,7 @@ function autoTick(dt){
       const w = workers().filter(x => x.present && !x.fired && sta(x.fatigue) <= AUTO_CFG.tonicSta).sort((a, b) => b.fatigue - a.fatigue)[0];
       if (w) useTonicOn(w, cashFirst('tonic'), true);
     } else {
+      if (!hasDrink(k)) continue;   // 💵 90단계: 현금 한도를 다 쓰고 💎분이 없으면 오늘은 쉬고 자동은 켜 둔 채로 (내일 다시)
       const c = customers.filter(x => canDrink(x) && !x.treats[k] && x.patience <= AUTO_CFG[k]).sort((a, b) => a.patience - b.patience)[0];
       if (c) serveDrink(c, k, cashFirst(k), true);
     }
@@ -5836,7 +5843,9 @@ const canDrink = c => DRINK_CFG.enabled && DRINKS.some(d => !c.treats[d.id]) && 
   ['checkRequested', 'checking', 'queue', 'toSpot', 'moving', 'arrived', 'working'].includes(c.state);
 function serveDrink(c, id, cash = false, auto = false){
   if (!DRINK[id]) return false;
+  if (cash && cashLeft() <= 0) cash = false;   // 💵 90단계: 오늘 현금 한도를 다 썼으면 💎분으로
   const d = drinkVar(id, cash), pool = cash ? drinkStockC : drinkStock;
+  if (!cash && pool[id] <= 0 && drinkStockC[id] > 0 && cashLeft() <= 0){ if (!auto) setMsg(T$("m90.none", [d.icon, d.name, CASH_DAY.max])); return false; }
   if (c.treats[id]){ setMsg(T$("serveDrink.1", [d.icon, c.id, d.name])); return false; }
   if (pool[id] <= 0){ setMsg(T$("serveDrink.2", [d.icon, d.tag, d.name, cash ? T$("serveDrink.3") : T$("serveDrink.4")])); return false; }
   pool[id]--;
@@ -5844,7 +5853,7 @@ function serveDrink(c, id, cash = false, auto = false){
   c.patience = Math.min(100, c.patience + d.boost);
   if (dayStats){ dayStats.drinks++; dayStats.byDrink[d.id] = (dayStats.byDrink[d.id] || 0) + 1; }
   const h = c.head || iso(c.x, c.y, 50);
-  if (dayStats && cash) dayStats.drinksC = (dayStats.drinksC || 0) + 1;
+  if (dayStats && cash){ dayStats.drinksC = (dayStats.drinksC || 0) + 1; if (CASH_DAY.on && !cashLeft()) setTimeout(() => toast(T$("m90.used", [CASH_DAY.max])), 600); }
   addFloat(h.x - 10, h.y - 30, `${auto ? '🤖' : ''}${d.cv || d.icon} +${d.boost}`, cash ? '#c8e6a0' : '#9fe0ff');
   if (!auto) setMsg(T$("serveDrink.5", [d.icon, c.id, d.tag, d.name, d.boost, Math.round((1 - (d.drain || 1)) * 100), Math.round(d.tip * 100), d.bigTip ? T$("serveDrink.6") : '', d.tag, d.name, pool[id], d.unit]));
   renderDrinkBar(); updateHud();
@@ -10649,7 +10658,7 @@ function renderShop(){
     .concat(svT({ cash: true, icon: TONIC.icon, name: TONIC.name, cost: TONIC_CASH.cost, own: T$("diaTiles.3", [game.tonicC, TONIC.unit]), eff: T$("diaTiles.4", [TONIC_CASH.recover, Math.round((1 - TONIC_BUFF.cash) * 100)]), q: 'ctonic' }));
   $('drinkShop').innerHTML = autoDayHtml() + T$("renderShop.1", [AUTO_CFG.drink, AUTO_CFG.snack, AUTO_CFG.tonicSta, autoRowHtml()]) +
     T$("renderShop.2", [game.dia, diaTiles.join('')]) +
-    T$("renderShop.3", [cashTiles.join('')]) +
+    T$("renderShop.3", [cashTiles.join(''), CASH_DAY.max]) +
     T$("renderShop.4", [DRINK_CFG.threshold, DRINK_CFG.paid ? T$("renderShop.5") : '']) +
     T$("renderShop.6", [DRINK_CFG.testDia, DRINK_CFG.testDia]);
   const bundleHtml = BUNDLES.filter(bd => !bd.vis || bd.vis()).map(bd => {
@@ -11099,7 +11108,7 @@ function renderDrinkBar(){
   // 📱 69단계: 메뉴 카드 위에 🤖 자동 ON/OFF 알약을 붙여 한 화면에 (가로 스크롤·'재고' 잘림 없앰)
   const auto = k => !!(game.auto && game.auto[k]);
   const card = (k, btn) => T$("renderDrinkBar.7", [btn, auto(k) ? 'on' : '', k, auto(k) ? 'ON' : 'OFF']);
-  $('drinkBar').innerHTML = T$("renderDrinkBar.1", [game.dia, n ? T$("renderDrinkBar.2", [n]) : '']) +
+  $('drinkBar').innerHTML = T$("renderDrinkBar.1", [game.dia, (n ? T$("renderDrinkBar.2", [n]) : '') + (CASH_DAY.on ? T$("m90.bar", [cashLeft(), CASH_DAY.max]) : '')]) +
     DRINKS.map(d => card(d.id, T$("renderDrinkBar.3", [selParse(selDrink).base === d.id ? 'on' : '', d.id, d.icon, d.name, sub(drinkStockC[d.id], drinkStock[d.id]), nextUp(d.id, CASH_TREAT[d.id].boost, d.boost)]))).join('') +
     card('tonic', T$("renderDrinkBar.4", [selParse(selDrink).base === 'tonic' ? 'on' : '', TONIC.icon, sub(game.tonicC, game.tonic), nextUp('tonic', TONIC_CASH.recover, TONIC.recover)]));   // 🤖 34단계 자동 배급 · 🗑️ 56단계 분위기 표시 삭제
 }
