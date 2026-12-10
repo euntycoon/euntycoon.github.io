@@ -539,9 +539,18 @@
   .rvTr.cx{opacity:.45}
   .rvTr.vip{background:#fff1c4;box-shadow:inset 3px 0 0 #e0a800} .rvTr.vip .c-s b{color:#9a6400} .vipT{color:#b07800;font-weight:bold}   /* 👑 92단계: VIP 예약 */
   .phT{color:#2f8f7a;font-weight:bold}
-  .abHead{margin:6px 0 4px;font-weight:bold;font-size:12.5px;color:#3d5a8a}.abHead small{font-weight:normal;color:#8c7766}
-  .abRow{display:grid;grid-template-columns:1fr;gap:4px;margin-bottom:4px}.abRow .abBtn{background:#e8f0fb;border:1px solid #8fb0dc;color:#2f4f80;font-size:12.5px;padding:5px 8px;line-height:1.3;text-align:left;width:100%}.abRow .abBtn small{font-size:10.5px;color:#5a6f90}.abRow .abBtn.cf{background:#ffe8c4;border-color:#e0a000;color:#8a5a00}
-  .abAway{margin:6px 0;padding:6px 8px;border-radius:8px;background:#e8f0fb;color:#2f4f80;font-size:12.5px}
+  .si.st .btns .btn.abGo{background:#4f7fc0;box-shadow:0 3px 0 #2f5a92;color:#fff}.si.st .btns .btn.abGo small{color:#dfeaff;font-weight:normal;font-size:10.5px}.si.st .btns .btn.abGo.away{background:#7f9cc4}   /* ✈️ 96단계 */
+  .abAway{margin:6px 0 2px;padding:5px 8px;border-radius:8px;background:#e8f0fb;color:#2f4f80;font-size:12px}
+  .abPop{padding-bottom:8px}
+  .abWho{background:#f8eee1;border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:14px;color:#5a4636}.abNow{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:12px;color:#8c7766}
+  .abInfo{background:#e8f0fb;border-radius:10px;padding:7px 10px;margin-bottom:8px;font-size:12.5px;color:#2f4f80}.abInfo.lock{background:#f3ece4;color:#8c7766}
+  .abCard{background:#fff;border:2px solid #d9e4f3;border-radius:14px;padding:10px;margin-bottom:8px}.abCard.done{opacity:.6}
+  .abTop{display:flex;align-items:center;gap:10px;margin-bottom:6px}.abNm{display:flex;flex-direction:column}.abNm b{font-size:15px;color:#2f4f80}.abNm small{font-size:12px;color:#8c7766}
+  .abFlag{width:38px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:12px;letter-spacing:.5px;flex:none}
+  .abFlag.jp{background:#fff;color:#d6394b;border:2px solid #d6394b}.abFlag.us{background:#3a5fa8;color:#fff;border:2px solid #c8394b}.abFlag.uk{background:#1f3a6e;color:#fff;border:2px solid #d6394b}
+  .abFx{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.abFx span{background:#eef4fc;border-radius:999px;padding:3px 8px;font-size:12px;color:#4a5f80}.abFx b{color:#2f8f5a}
+  .abSend{width:100%;background:#4f7fc0;color:#fff;box-shadow:0 3px 0 #2f5a92;padding:9px;font-size:14px}.abSend.cf{background:#e0a000;box-shadow:0 3px 0 #a87400}.abSend:disabled{background:#c9cfd8;box-shadow:none;color:#fff}
+  .abNote{font-size:11.5px;color:#8c7766;line-height:1.4;padding:2px 2px 4px}
   .chipgo.vipc{background:#fff1c4;border-color:#e0a800;color:#8a5a00}
   .rvTr .c-t{font-weight:bold;color:#b07415;font-size:11.5px;white-space:nowrap}
   .rvTr .c-c{text-align:center}
@@ -2844,15 +2853,26 @@ Object.assign(I18N.dict.ko, {
   "m96.jp": "일본",
   "m96.us": "미국",
   "m96.uk": "영국",
-  "m96.head": "<div class=\"abHead\">✈️ 우수 직원 해외 연수 <small>(가 있는 동안 출근 안 함 · 그 디자이너 단골은 날짜를 미뤄요 · 나라마다 1번)</small></div>",
-  "m96.lock": "<div class=\"abHead\">✈️ 해외 연수 <small>— 교육 {$0}단계를 모두 마친 디자이너만 갈 수 있어요</small></div>",
-  "m96.btn": "<button class=\"btn abBtn {$0}\" data-abroad=\"{$1}\" data-id=\"{$2}\" {$3}><b>{$4}</b> {$5}일 · {$6}<br><small>{$7}</small></button>",
-  "m96.ask": "{$0} — 한 번 더 누르면 출발",
-  "m96.man": "만 원",
-  "m96.eff": "시술 +{$0} · 이동 +{$1}{$2}",
-  "m96.effCharm": " · 매력 +{$0}",
-  "m96.done": "✅ 다녀옴",
-  "m96.away": "<div class=\"abAway\">✈️ <b>{$0} 연수 중</b> — {$1}일차까지 (돌아오면 {$2})</div>",
+  "m96.done": "✅ 다녀왔어요",
+  "m96.bT": "✈️ 해외 연수",
+  "m96.bAway": "{$0} · {$1}일차까지",
+  "m96.bLock": "교육 Lv.{$0} 후",
+  "m96.bOk": "다녀온 나라 {$0}/{$1}",
+  "m96.awayLine": "<div class=\"abAway\">✈️ <b>{$0} 연수 중</b> · {$1}일차까지</div>",
+  "m96.pT": "✈️ 우수 직원 해외 연수",
+  "m96.who": "<div class=\"abWho\"><b>{$0}</b> {$1}<div class=\"abNow\"><span>✂️ 시술 {$2}</span><span>💬 매력 {$3}</span><span>🏃 이동 {$4}</span></div></div>",
+  "m96.pAway": "<div class=\"abInfo\">✈️ <b>{$0} 연수 중</b>이에요 ({$1}~{$2}일차) · 돌아오면 능력치가 올라요</div>",
+  "m96.pLock": "<div class=\"abInfo lock\">🔒 교육 <b>{$0}단계</b>를 모두 마친 디자이너만 갈 수 있어요 (지금 {$1}단계)</div>",
+  "m96.pMaint": "<div class=\"abInfo\">정비 시간에 보낼 수 있어요</div>",
+  "m96.cT": "{$0} 연수",
+  "m96.cSub": "{$0}일 · {$1}만 원",
+  "m96.fxS": "시술",
+  "m96.fxM": "이동",
+  "m96.fxC": "매력",
+  "m96.send": "보내기",
+  "m96.ask2": "한 번 더 누르면 출발",
+  "m96.poor": "💸 돈이 모자라요",
+  "m96.note": "연수 가 있는 동안 출근하지 않고 지명·단골 예약도 받지 않아요 · 그 디자이너 단골은 돌아온 뒤로 미뤄져요 · 나라마다 한 번씩",
   "m96.go": "✈️ {$0} 디자이너 {$1} 연수 출발! (-{$2}) · {$3}~{$4}일차 출근 안 함 · 단골 예약은 미뤄요",
   "m96.back": "✈️ {$0} 디자이너가 {$1} 연수에서 돌아왔어요! {$2}",
   "m96.noMoney": "✈️ 연수 비용 {$0}이 모자라요",
@@ -5047,24 +5067,41 @@ const ABROAD_CFG = { on: true, list: [
   { id: 'uk', days: 21, cost: 40000000, skill: 0.30, speed: 0.20, charm: 0.15 } ] };
 const abroadOn = (s, d) => !!(s && s.abroad && !s.abroad.done && d >= s.abroad.from && d <= s.abroad.to);
 const abroadOk = s => ABROAD_CFG.on && designers.includes(s) && !s.fired && (s.trainLv || 0) >= TRAIN.designer.max;
-const abEff = C => T$("m96.eff", [Math.round(C.skill * 100) + '%p', Math.round(C.speed / 2.6 * 100) + '%p', C.charm ? T$("m96.effCharm", [Math.round(C.charm * 100) + '%p']) : '']);
 let pendingAb = '';
-function abroadPanel(s){
+// ✈️ 96단계(수정): 디자이너 카드엔 '✈️ 해외 연수' 버튼만 → 누르면 팝업(abroadOpen)에서 나라를 골라 보냄
+function abroadBtn(s){
   if (!ABROAD_CFG.on || !designers.includes(s)) return '';
-  if (s.abroad && !s.abroad.done){ const C = ABROAD_CFG.list.find(x => x.id === s.abroad.c); return T$("m96.away", [T$("m96." + s.abroad.c), s.abroad.to, abEff(C)]); }
-  if (!abroadOk(s)) return T$("m96.lock", [TRAIN.designer.max]);
-  const gone = s.abroadDone || [];
-  return T$("m96.head") + `<div class="abRow">` + ABROAD_CFG.list.map(C => {
-    const done = gone.includes(C.id), key = s.id + '-' + C.id, ask = pendingAb === key;
-    return T$("m96.btn", [ask ? 'cf' : '', C.id, s.id, done || phase !== 'maintenance' || game.money < C.cost ? 'disabled' : '', ask ? T$("m96.ask", [T$("m96." + C.id)]) : T$("m96." + C.id), C.days, Math.round(C.cost / 10000).toLocaleString() + T$("m96.man"), done ? T$("m96.done") : abEff(C)]);
-  }).join('') + `</div>`;
+  const away = s.abroad && !s.abroad.done, n = (s.abroadDone || []).length;
+  const sub = away ? T$("m96.bAway", [T$("m96." + s.abroad.c), s.abroad.to]) : !abroadOk(s) ? T$("m96.bLock", [TRAIN.designer.max]) : T$("m96.bOk", [n, ABROAD_CFG.list.length]);
+  return `<button class="btn abGo ${away ? 'away' : ''}" data-abopen="${s.id}">${T$("m96.bT")}<br><small>${sub}</small></button>`;
+}
+const abroadAway = s => s.abroad && !s.abroad.done ? T$("m96.awayLine", [T$("m96." + s.abroad.c), s.abroad.to]) : '';
+let abOpenId = null;
+function abroadOpen(id){
+  const s = designers.find(x => x.id === id); if (!s) return;
+  abOpenId = id;
+  const away = s.abroad && !s.abroad.done, ok = abroadOk(s), gone = s.abroadDone || [];
+  const now = T$("m96.who", [s.name, s.pname || '', pct(s.skill), pct(s.charm || 1), pct(s.speed / 2.6)]);
+  const top = away ? T$("m96.pAway", [T$("m96." + s.abroad.c), s.abroad.from, s.abroad.to])
+    : !ok ? T$("m96.pLock", [TRAIN.designer.max, s.trainLv || 0]) : phase !== 'maintenance' ? T$("m96.pMaint") : '';
+  const cards = ABROAD_CFG.list.map(C => {
+    const done = gone.includes(C.id), ask = pendingAb === s.id + '-' + C.id, poor = game.money < C.cost;
+    const can = ok && !away && !done && !poor && phase === 'maintenance';
+    const fx = `<span>✂️ ${T$("m96.fxS")} ${pct(s.skill)} → <b>${pct(s.skill + C.skill)}</b></span><span>🏃 ${T$("m96.fxM")} ${pct(s.speed / 2.6)} → <b>${pct((s.speed + C.speed) / 2.6)}</b></span>` +
+      (C.charm ? `<span>💬 ${T$("m96.fxC")} ${pct(s.charm || 1)} → <b>${pct((s.charm || 1) + C.charm)}</b></span>` : '');
+    const bt = done ? T$("m96.done") : poor && !away ? T$("m96.poor") : ask ? T$("m96.ask2") : T$("m96.send");
+    return `<div class="abCard ${C.id} ${done ? 'done' : ''}"><div class="abTop"><span class="abFlag ${C.id}">${C.id.toUpperCase()}</span>` +
+      `<div class="abNm"><b>${T$("m96.cT", [T$("m96." + C.id)])}</b><small>${T$("m96.cSub", [C.days, Math.round(C.cost / 10000).toLocaleString()])}</small></div></div>` +
+      `<div class="abFx">${fx}</div><button class="btn abSend ${ask ? 'cf' : ''}" data-abgo="${C.id}" data-id="${s.id}" ${can ? '' : 'disabled'}>${bt}</button></div>`;
+  }).join('');
+  popOpen(`<h2>${T$("m96.pT")}</h2><div class="abPop">${now}${top}${cards}<div class="abNote">${T$("m96.note")}</div></div>`);
 }
 function abroadGo(c, id){
   if (phase !== 'maintenance') return;
   const s = designers.find(x => x.id === id), C = ABROAD_CFG.list.find(x => x.id === c);
   if (!s || !C || !abroadOk(s) || (s.abroad && !s.abroad.done) || (s.abroadDone || []).includes(c)) return;
   const key = s.id + '-' + c;
-  if (pendingAb !== key){ pendingAb = key; renderShop(); return; }
+  if (pendingAb !== key){ pendingAb = key; abroadOpen(id); return; }
   pendingAb = '';
   if (game.money < C.cost){ setMsg(T$("m96.noMoney", [won(C.cost)])); return; }
   game.money -= C.cost;
@@ -5075,6 +5112,7 @@ function abroadGo(c, id){
   for (const g of game.regulars) if (g.owner === s && !g.booked && g.next <= s.abroad.to){ const t = s.abroad.to + 1 + Math.round(rand(0, 5)); Object.keys(g.due || {}).forEach(k => { if (g.due[k] < t) g.due[k] = t; }); g.next = t; }
   setMsg(T$("m96.go", [s.name, T$("m96." + c), won(C.cost), s.abroad.from, s.abroad.to]));
   banner = { text: `✈️ ${s.name} · ${T$("m96." + c)}`, t: 0 };
+  popClose(); abOpenId = null;
   updateHud(); renderShop(); try { renderSales(); } catch (e) {}
 }
 // 영업 시작 때: 돌아온 디자이너 능력치 반영
@@ -10784,10 +10822,10 @@ function renderStaff(){
     const sickTxt = isD ? (phase === 'maintenance' && sickRisk(s) ? T$("sickTxt.1") : s.sick && phase !== 'maintenance' ? T$("sickTxt.2") : '') + (s.pay.sickDays ? T$("sickTxt.3", [s.pay.sickDays]) : '') : '';
     const sub = isD ? T$("sub.5", [s.fromIntern ? T$("sub.6", [s.promoDay]) : '', payMode(s), tenure, offTxt, sickTxt]) : T$("sub.7", [tenure, s.pay.days, offTxt]);
     const ready = promoReady(s), dFull = teamDCap(s)[0] >= teamDCap(s)[1];
-    const promoTxt = isD ? abroadPanel(s) : promoPanel(s, tenure, ready, dFull, tenure >= SEV_CFG.minDays ? T$("promoTxt.4", [won(sevEst(s))]) : T$("promoTxt.5", [won(sevEst(s)), SEV_CFG.minDays, SEV_CFG.minDays - tenure]));   // 🎓 39단계: 승급 조건 패널
+    const promoTxt = isD ? abroadAway(s) : promoPanel(s, tenure, ready, dFull, tenure >= SEV_CFG.minDays ? T$("promoTxt.4", [won(sevEst(s))]) : T$("promoTxt.5", [won(sevEst(s)), SEV_CFG.minDays, SEV_CFG.minDays - tenure]));   // 🎓 39단계: 승급 조건 패널
     const tc = trainCost(s), tMax = (s.trainLv || 0) >= TRAIN[s.role].max;
     const incTxt = isD && tenure <= BASE_DAYS && !s.incMode ? T$("incTxt.1", [incPct(incOf(s)), won(s.pay.rev * incOf(s)), won(DESIGNER_BASE)]) : '';
-    return T$("rows.4", [s.mk ? (isD ? '💄' : '🧽') : isD ? '💇' : '🧑‍🎓', dk(s.tagColor), s.name, s.pname || '', gradeCol(s.grade), s.grade || 'B', s.trainLv || 0, TRAIN[s.role].max, s.hireDay, isD && s.fromIntern ? T$("rows.5") : T$("rows.6"), sub, incTxt, promoTxt, abilChips(s), '<br>', fatLine(s), isD ? T$("rows.7", [won(s.pay.rev), incPct(incOf(s)), s.mk ? T$("rows.8") : T$("rows.9", [regCount(s), REG_CFG.maxPer, s.pay.nom || 0, s.pay.regNew || 0])]) : '', won(payOf(s)), lastD ? T$("rows.10") : '', tonicBtn(s), !isD && ready ? T$("rows.11", [s.id, dFull ? 'disabled' : '']) : '', s.id, tMax || game.money < tc ? 'disabled' : '', tMax ? T$("rows.12") : T$("rows.13", [won(tc)]), cf ? 'cf' : '', s.id, lastD ? 'disabled' : '', cf ? T$("mgrRows.8") : T$("sevRows.5")]);
+    return T$("rows.4", [s.mk ? (isD ? '💄' : '🧽') : isD ? '💇' : '🧑‍🎓', dk(s.tagColor), s.name, s.pname || '', gradeCol(s.grade), s.grade || 'B', s.trainLv || 0, TRAIN[s.role].max, s.hireDay, isD && s.fromIntern ? T$("rows.5") : T$("rows.6"), sub, incTxt, promoTxt, abilChips(s), '<br>', fatLine(s), isD ? T$("rows.7", [won(s.pay.rev), incPct(incOf(s)), s.mk ? T$("rows.8") : T$("rows.9", [regCount(s), REG_CFG.maxPer, s.pay.nom || 0, s.pay.regNew || 0])]) : '', won(payOf(s)), lastD ? T$("rows.10") : '', tonicBtn(s), !isD && ready ? T$("rows.11", [s.id, dFull ? 'disabled' : '']) : isD ? abroadBtn(s) : '', s.id, tMax || game.money < tc ? 'disabled' : '', tMax ? T$("rows.12") : T$("rows.13", [won(tc)]), cf ? 'cf' : '', s.id, lastD ? 'disabled' : '', cf ? T$("mgrRows.8") : T$("sevRows.5")]);
   }).join('');
   const bossRow = T$("bossRow.1", [regCount(boss), fatLine(boss), tonicBtn(boss)]);
   // 🔥 56단계: 친밀도(상성) 카드 삭제 → 갈등이 있는 직원 쌍만 따로 표시
@@ -11092,7 +11130,7 @@ $('staffList').addEventListener('click', e => {
     if (s) promoAsk(s);   // 🎓 40단계: 승급 확인 화면(정산 내역·급여 구간)을 거쳐 확정
     return;
   }
-  if (b.dataset.abroad){ abroadGo(b.dataset.abroad, parseInt(b.dataset.id, 10)); return; }   // ✈️ 96단계
+  if (b.dataset.abopen){ pendingAb = ''; abroadOpen(parseInt(b.dataset.abopen, 10)); return; }   // ✈️ 96단계: 해외 연수 팝업
   if (b.dataset.train){
     if (phase !== 'maintenance') return;
     const s = designers.concat(interns, mkDesigners, mkInterns).find(x => x.id === parseInt(b.dataset.train, 10));
@@ -11620,7 +11658,8 @@ popBg.addEventListener('click', e => {
   const b = btnOf(e); if (!b || b.disabled) return;
   if (b.dataset.popx){ popClose(); return; }
   if (b.dataset.rvpick){ rvPickSet(b.dataset.rvpick, b.dataset.v); return; }
-  if (b.dataset.pact){ popAct(b); return; }   // 🆕 40단계: 승급 확정 · SNS 업로드 방식
+  if (b.dataset.pact){ popAct(b); return; }
+  if (b.dataset.abgo){ abroadGo(b.dataset.abgo, parseInt(b.dataset.id, 10)); return; }   // ✈️ 96단계   // 🆕 40단계: 승급 확정 · SNS 업로드 방식
   if (!qtyCfg) return;
   if (b.dataset.qty){ qtyN += +b.dataset.qty; qtyRender(); return; }
   if (b.dataset.qset){ qtyN = +b.dataset.qset; qtyRender(); return; }
