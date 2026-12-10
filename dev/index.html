@@ -550,6 +550,12 @@
   .abFlag.jp{background:#fff;color:#d6394b;border:2px solid #d6394b}.abFlag.us{background:#3a5fa8;color:#fff;border:2px solid #c8394b}.abFlag.uk{background:#1f3a6e;color:#fff;border:2px solid #d6394b}
   .abFx{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.abFx span{background:#eef4fc;border-radius:999px;padding:3px 8px;font-size:12px;color:#4a5f80}.abFx b{color:#2f8f5a}
   .abSend{width:100%;background:#4f7fc0;color:#fff;box-shadow:0 3px 0 #2f5a92;padding:9px;font-size:14px}.abSend.cf{background:#e0a000;box-shadow:0 3px 0 #a87400}.abSend:disabled{background:#c9cfd8;box-shadow:none;color:#fff}
+  .snsAd{margin:8px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#fff3f8,#f3ecff);border:2px solid #efc4dc}
+  .snsAd .sat{font-size:14px;color:#7a3a5e}.snsAd .sat small{font-size:11px;color:#a77a95;margin-left:4px}
+  .snsAd .sad{font-size:12.5px;color:#6b5546;margin:4px 0 8px}.snsAd .pos{color:#2e9e5b}
+  .snsAd .btn{width:100%;padding:10px;font-size:14px;background:#d9577f;color:#fff;box-shadow:0 3px 0 #92304f;border-radius:12px}
+  .snsAd .btn:disabled{background:#cdbfb3;color:#7d6a5c;box-shadow:none}
+  .snsAd .sno{font-size:11px;color:#9a8574;margin-top:6px;line-height:1.4}
   .abNote{font-size:11.5px;color:#8c7766;line-height:1.4;padding:2px 2px 4px}
   .chipgo.vipc{background:#fff1c4;border-color:#e0a800;color:#8a5a00}
   .rvTr .c-t{font-weight:bold;color:#b07415;font-size:11.5px;white-space:nowrap}
@@ -2872,6 +2878,17 @@ Object.assign(I18N.dict.ko, {
   "m96.send": "보내기",
   "m96.ask2": "한 번 더 누르면 출발",
   "m96.poor": "💸 돈이 모자라요",
+  "m97.hd": "📣 <b>SNS 유료 광고</b> <small>일주일에 1번</small>",
+  "m97.sub": "광고비 <b>{$0}</b> → 평판 <b class=\"pos\">+{$1}</b> · 팔로워 <b class=\"pos\">+{$2}명</b>",
+  "m97.go": "📣 광고 올리기 · {$0}",
+  "m97.wait": "⏳ 다음 광고까지 {$0}일",
+  "m97.poor": "💸 광고비가 모자라요 ({$0})",
+  "m97.tier": "광고 규모는 매장 레벨에 따라 커져요 (Lv.4 · Lv.7)",
+  "m97.price": "광고로 오른 평판은 💰 가격 등급 계산에는 들어가지 않아요",
+  "m97.feed": "📣 <b>{$0}</b> · 유료 광고 집행 · 평판 +{$1} <span class=\"pos\">+{$2}명</span>",
+  "m97.msg": "📣 SNS 유료 광고를 올렸어요 · 광고비 {$0} · 평판 +{$1} · 팔로워 +{$2}명 · 다음 광고는 {$3}일차부터",
+  "m97.banner": "📣 유료 광고 효과! 평판 +{$0} · 팔로워 +{$1}명",
+  "m97.chip": "📣 유료 광고 가능",
   "m96.note": "연수 가 있는 동안 출근하지 않고 지명·단골 예약도 받지 않아요 · 그 디자이너 단골은 돌아온 뒤로 미뤄져요 · 나라마다 한 번씩",
   "m96.go": "✈️ {$0} 디자이너 {$1} 연수 출발! (-{$2}) · {$3}~{$4}일차 출근 안 함 · 단골 예약은 미뤄요",
   "m96.back": "✈️ {$0} 디자이너가 {$1} 연수에서 돌아왔어요! {$2}",
@@ -3042,7 +3059,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "96단계 · 테스트 버전",
+  "m41.cvVer": "97단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4592,13 +4609,13 @@ function hsClick(e){
 // 73단계: 가격을 올리면 예약도 줄고(resvCut) 손님 인내심도 빨리 줄어요(patUp) — 12/6 사용자 결정 '1·2번 둘 다'
 const PRICE_CFG = { step: 150, pct: 0.05, max: 10, flowCut: 0.03, regCut: 0.05, resvCut: 0.02, patUp: 0.04 };
 const priceResvMul = () => 1 - PRICE_CFG.resvCut * priceLv();
-const priceOpenLv = () => game.priceBase == null ? 0 : Math.max(0, Math.min(PRICE_CFG.max, Math.floor(((game.best || 0) - game.priceBase) / PRICE_CFG.step)));
+const priceOpenLv = () => game.priceBase == null ? 0 : Math.max(0, Math.min(PRICE_CFG.max, Math.floor(((game.best || 0) - (game.paidRep || 0) - game.priceBase) / PRICE_CFG.step)));
 const priceLv = () => Math.min(game.priceLv || 0, priceOpenLv());
 const priceMul = () => 1 + PRICE_CFG.pct * priceLv();
 const priceOf = p => priceLv() ? Math.round(p * priceMul() / 1000) * 1000 : p;
 function priceCard(){
   if (game.priceBase == null) return T$("m72.pLock", [PRICE_CFG.step]);
-  const lv = priceLv(), op = priceOpenLv(), nx = op < PRICE_CFG.max ? game.priceBase + (op + 1) * PRICE_CFG.step : 0;
+  const lv = priceLv(), op = priceOpenLv(), nx = op < PRICE_CFG.max ? game.priceBase + (game.paidRep || 0) + (op + 1) * PRICE_CFG.step : 0;
   return T$("m72.pTitle", [lv, op, Math.round(PRICE_CFG.pct * lv * 100)]) +
     (nx ? T$("m72.pNext", [nx, game.best || 0]) : T$("m72.pMax")) +
     T$("m72.pRule", [Math.round(PRICE_CFG.pct * 100), Math.round(PRICE_CFG.flowCut * 100), Math.round(PRICE_CFG.regCut * 100), Math.round(PRICE_CFG.resvCut * 100), Math.round(PRICE_CFG.patUp * 100)]) +
@@ -5143,6 +5160,36 @@ function outingChip(){
   const D = outingNext(), left = D - day; if (!D || left > OUTING_CFG.notice) return '';
   return goChip('hire', left <= 1 ? T$("m95.chipTmr", [won(outingCost())]) : T$("m95.chip", [left, D, D + 1, won(outingCost())]), 'vipc', 'mgmt');
 }
+// 📣 97단계: SNS 유료 광고 (12/10 사용자 결정 '일주일에 한 번' · 평판 올리기) — 광고로 오른 평판은 가격 등급 계산에서 뺌 (game.paidRep)
+const SNSAD_CFG = { on: true, every: 7, tiers: [ { lv: 1, cost: 300000, rep: 10, fol: 100 }, { lv: 4, cost: 1500000, rep: 20, fol: 300 }, { lv: 7, cost: 5000000, rep: 30, fol: 600 } ] };
+const snsAdTier = () => SNSAD_CFG.tiers.filter(t => game.level >= t.lv).pop() || SNSAD_CFG.tiers[0];
+const snsAdNext = () => game.snsAd ? game.snsAd.d + SNSAD_CFG.every : 0;   // 이 날부터 다시 가능
+const snsAdWait = () => Math.max(0, snsAdNext() - Math.max(1, day));
+function snsAdHtml(){
+  if (!SNSAD_CFG.on) return '';
+  const t = snsAdTier(), w = snsAdWait(), poor = game.money < t.cost;
+  const btn = w ? T$("m97.wait", [w]) : poor ? T$("m97.poor", [won(t.cost)]) : T$("m97.go", [won(t.cost)]);
+  return `<div class="snsAd"><div class="sat">${T$("m97.hd")}</div><div class="sad">${T$("m97.sub", [won(t.cost), t.rep, t.fol])}</div>` +
+    `<button class="btn" data-snsad="1" ${w || poor || phase === 'over' ? 'disabled' : ''}>${btn}</button>` +
+    `<div class="sno">${T$("m97.tier")}${game.priceBase != null ? '<br>' + T$("m97.price") : ''}</div></div>`;
+}
+function snsAdGo(){
+  if (!SNSAD_CFG.on || phase === 'over' || snsAdWait()) return;
+  const t = snsAdTier(); if (game.money < t.cost){ setMsg(T$("m97.poor", [won(t.cost)])); return; }
+  const d = Math.max(1, day), before = snsBonus();
+  game.money -= t.cost; game.snsAd = { d, n: ((game.snsAd && game.snsAd.n) || 0) + 1 };
+  game.rep += t.rep; if (game.priceBase != null) game.paidRep = (game.paidRep || 0) + t.rep;
+  checkUnlock();
+  game.followers += t.fol; if (dayStats) dayStats.newFollowers += t.fol;
+  game.feed.unshift(T$("m97.feed", [day === 0 ? T$("tag.4") : T$("tag.5", [day]), t.rep, t.fol])); if (game.feed.length > 6) game.feed.length = 6;
+  const after = snsBonus();
+  banner = { text: after > before ? T$("banner.15", [game.followers.toLocaleString('ko-KR'), Math.round(after * 100)]) : T$("m97.banner", [t.rep, t.fol]), t: 0 };
+  setMsg(T$("m97.msg", [won(t.cost), t.rep, t.fol, d + SNSAD_CFG.every]));
+  updateHud(); renderSNS(); updateTabBadges();
+  if (modalBg.style.display === 'flex'){ document.querySelectorAll('.mMoney').forEach(el => { el.textContent = won(game.money); }); renderSales(); }
+  try { saveGame(true); } catch (er) {}
+}
+const snsAdChip = () => SNSAD_CFG.on && phase === 'maintenance' && !snsAdWait() && game.money >= snsAdTier().cost * 3 ? goChip('sns', T$("m97.chip")) : '';
 // 영업 시작 때 (startDay 끝): 야유회 날이면 첫날 비용·효과 후 바로 마감
 function outingStartDay(){
   const D = outingStart(day); if (!D || !outingOn(day)) return false;
@@ -10482,7 +10529,7 @@ function renderSales(){
     (risk.length ? goChip('hire', T$("alerts.2", [risk.map(x => x.name).join(', ')]), 'warnc', 'mgmt') : '') +
     (game.ap > 0 && momN() ? goChip('sns', T$("m40.snsAlert", [momN()])) : '') +   // 📱 40단계: 올릴 소재가 있을 때만 (숙제 알림 X)
     (() => { const r = monthRisk(); return r && r.lv ? goChip('sales', T$(r.lv === 'bust' ? 'm76.chipBust' : 'm76.chipWarn'), 'warnc', 'money') : ''; })() +   // 🚨 76단계: 월말 정산 위험
-    hsChip() + priceChip() + vipChip() + outingChip() +   // 🎤💰 72단계 · 👑 92단계
+    hsChip() + priceChip() + vipChip() + outingChip() + snsAdChip() +   // 🎤💰 72단계 · 👑 92단계
     (expReady() ? goChip('buy', T$("m63.expReady", [STAGES[stage + 1].name]), 'okc', 'exp') : '') +   // 🏗️ 63단계: 확장 조건(레벨·돈)을 채우면 표시
     (depList().length ? goChip('hire', T$("m40.depAlert", [depList().length]), 'warnc', 'mgmt') : '') +
     (raiseList().length ? goChip('hire', T$("raise.alert", [raiseList().length]), 'warnc', 'mgmt') : '') +
@@ -11599,6 +11646,7 @@ function renderSNS(){
     T$("html.2", [Math.round(snsBonus() * 100), maxed ? T$("html.3") : T$("html.4", [nextStep.toLocaleString('ko-KR'), Math.round(Math.min(SNS_CFG.flowMax, (nextStep / SNS_CFG.perFlow) * SNS_CFG.flowStep) * 100)])]) +
     T$("html.5", [dots, game.ap, SNS_CFG.apMax]) +
     T$("html.6", [repMul.toFixed(2), SNS_CFG.perFlow.toLocaleString('ko-KR'), Math.round(SNS_CFG.flowStep * 100), Math.round(SNS_CFG.flowMax * 100)]) +
+    snsAdHtml() +   // 📣 97단계
     momHtml() +   // ✨ 40단계: 매장에서 생긴 일 → 추천 소재
     `<details class="snsMore"><summary>${T$("m40.moreHd")}</summary><div class="snsList">` + SNS_POSTS.map(x => {
       const ok = phase !== 'over' && game.ap >= x.ap && game.money >= x.cost;
@@ -11634,6 +11682,7 @@ function snsPost(id){
 document.querySelectorAll('.snsWrap').forEach(el => el.addEventListener('click', e => {
   const b = btnOf(e); if (!b || b.disabled) return;
   if (b.dataset.post) snsPost(b.dataset.post);
+  if (b.dataset.snsad) snsAdGo();   // 📣 97단계
   if (b.dataset.mom) snsMomOpen(parseInt(b.dataset.mom, 10));   // ✨ 40단계
 }));
 const snsBg = $('snsBg');
