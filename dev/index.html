@@ -2926,9 +2926,9 @@ Object.assign(I18N.dict.ko, {
   "m94.rvTag": " · <b class=\"phT\">📸 사진관 30%</b>",
   "m93.diaBtn": "<div class=\"adDay\"><button class=\"btn adBtn\" data-ad=\"dia\" {$1}>📺 광고 보고 💎 <b>+{$0}</b></button></div>",
   "m93.diaGot": "📺 광고 보상 💎 +{$0} (보유 💎 {$1})",
-  "m93.cnt": "<div class=\"adCnt\">📺 오늘 광고 <b>{$0} / {$2}번</b> · {$1}</div>",
-  "m102.cntMax": "<div class=\"adCnt got\">📺 오늘 광고 <b>{$0}번</b> 다 봤어요 (다음 날 다시) · {$1}</div>",
-  "m102.adMax": "📺 광고는 하루에 {$0}번까지 볼 수 있어요 (다음 날 다시)",
+  "m93.cnt": "<div class=\"adCnt\">📺 오늘 광고 <b>{$0}번</b> · {$1}</div>",
+  "m102.adMax": "📺 광고는 하루에 {$0}번까지 볼 수 있어요 (내일 다시)",
+  "m103.diaMax": "📺 💎 광고는 하루에 {$0}번까지 볼 수 있어요 (내일 다시)",
   "m93.step": "{$0}번 💎{$1}",
   "m93.stepGot": "<span class=\"adOk\">✅ {$0}번 💎{$1}</span>",
   "m93.toastN": "📺 오늘 광고 {$0}번 — {$1}번 더 보면 보너스 💎{$2}",
@@ -3070,7 +3070,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "102단계 · 테스트 버전",
+  "m41.cvVer": "103단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -10782,9 +10782,9 @@ function onAdRewardBuild(){
   refreshBuildUI();
 }
 // 📺 75단계: 광고 시청 보상 💎 — 광고 SDK의 '시청 완료' 콜백에서 onAdRewardDia()만 부르면 됨 (AD_DIA.on = false면 아직 꺼짐)
-const AD_DIA = { on: true, dia: 5 };   // 📺 93단계: 켬 — '광고 보고 💎+5' 버튼 (102단계부터 광고 전체 하루 5번 · AD_CFG.dayMax)
+const AD_DIA = { on: true, dia: 5 };   // 📺 93단계: 켬 — '광고 보고 💎+5' 버튼 (103단계: 현실 하루 5번 · AD_CFG.diaMax)
 function onAdRewardDia(){ if (!AD_DIA.on) return 0; game.dia += AD_DIA.dia; updateHud(); try { renderShop(); renderSales(); } catch (e) {} setMsg(T$("m75.adDia", [AD_DIA.dia, game.dia])); toast(T$("m93.diaGot", [AD_DIA.dia, game.dia])); setTimeout(() => saveGame(true), 0); return AD_DIA.dia; }
-const adDiaHtml = () => AD_DIA.on ? T$("m93.diaBtn", [AD_DIA.dia, adFull() ? 'disabled' : '']) : '';   // 📺 93단계: 정비 매출 탭(매출 1.5배 아래) · 구매 › 서비스 맨 위
+const adDiaHtml = () => AD_DIA.on ? T$("m93.diaBtn", [AD_DIA.dia, adDiaFull() ? 'disabled' : '']) : '';   // 📺 93단계: 정비 매출 탭(매출 1.5배 아래) · 구매 › 서비스 맨 위
 function adDiaGo(){ if (!AD_DIA.on) return; showRewardAd('dia', onAdRewardDia); }
 function requestAdCutBuild(){
   if (!BUILD_CFG.adReady){ setMsg(T$("requestAdCutBuild.1", [BUILD_CFG.adCutMin])); return; }
@@ -10792,19 +10792,21 @@ function requestAdCutBuild(){
 }
 // ===================================================================================
 // ===== 📺 88단계: 보상형 광고 (AdMob) 공통 · 하루 매출 1.5배 · 헤어쇼 한 번 더 · 파산 긴급 자금 =====
-//  showRewardAd(종류, 보상함수): 광고를 끝까지 보면 보상함수 실행 · 102단계: 하루 5번까지 (AD_CFG.dayMax · 긴급 자금 제외)
+//  showRewardAd(종류, 보상함수): 광고를 끝까지 보면 보상함수 실행 · 103단계: 현실 하루 합계 20번 · 💎 광고 5번 (AD_CFG.dayMax·diaMax · 긴급 자금 제외)
 //  앱 포장(AdMob 연결) 전에는 sim = true → 누르면 바로 '시청 완료'로 처리 (테스트용 · 출시 전 false)
 //  AdMob 연결: 앱 쪽에서 window.AdBridge.showRewarded(종류, 끝까지 봤으면 true 콜백)를 만들어 주면 자동으로 그쪽을 씀
 const AD_CFG = { sim: true, dayMul: 0.5, hsAgain: true, rescue: true, rescueRound: 100000,
   bonusN: 3, bonusDia: 5,
-  bonus: [[3, 5], [5, 5]],
-  dayMax: 5 };   // 📺 102단계: 광고는 하루(게임 날짜)에 5번까지 (12/10 사용자 결정) · 파산 긴급 자금 광고는 제한 없이 볼 수 있음 · 0 = 제한 없음
+  bonus: [[5, 5], [10, 5]],   // 🎁 103단계: 현실 하루에 광고 5번 → 💎5 · 10번 → 💎5 더 (12/10 사용자 결정)
+  dayMax: 20, diaMax: 5 };   // 📺 103단계: 현실 하루(폰 날짜)에 광고 합계 20번 · 그중 💎 광고는 5번까지 (12/10 사용자 결정) · 매출 1.5배·헤어쇼는 원래 규칙 그대로 · 파산 긴급 자금은 제한 없음 · 0 = 제한 없음 (102단계: 게임 날짜 5번)
 //   // 🎁 93단계: 하루에 광고 3번 → 💎5 · 5번 → 💎5 더 (12/10 사용자 결정 · 89단계 bonusN·bonusDia는 안 씀)   // 🎁 89단계: 하루(게임 날짜)에 광고를 3번 보면 💎5 · 하루 1번 (12/9 사용자 결정) · 기록 game.adToday = { d 날짜, n 본 횟수, got 받음 }
 // 🎁 89단계: 광고를 끝까지 볼 때마다 오늘 횟수 +1 → 3번째에 💎5 (하루 1번)
 //  · 93단계: game.adToday = { d 날짜, n 본 횟수, k 받은 보너스 수 } (89단계 저장의 got: true는 k 1로 봄)
-const adToday = () => { const A = game.adToday; if (A && A.d === day){ if (A.k == null) A.k = A.got ? 1 : 0; return A; } return { d: day, n: 0, k: 0 }; };
-function adCount(){
-  const A = game.adToday = adToday(); A.n++;
+//  · 103단계: 현실 날짜 기준 — game.adToday = { d 'YYYY-M-D', n 본 횟수, dn 💎 광고 횟수, k 받은 보너스 수 } (예전 저장은 d가 게임 날짜 숫자라 저절로 새로 시작)
+const adRealDay = () => { const t = new Date(); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); };
+const adToday = () => { const A = game.adToday, d = adRealDay(); if (A && A.d === d){ if (A.k == null) A.k = 0; if (A.dn == null) A.dn = 0; return A; } return { d, n: 0, dn: 0, k: 0 }; };
+function adCount(kind){
+  const A = game.adToday = adToday(); A.n++; if (kind === 'dia') A.dn++;
   const B = AD_CFG.bonus || [], nx = B[A.k];
   if (nx && A.n >= nx[0]){ A.k++; game.dia += nx[1]; updateHud(); try { renderShop(); } catch (e) {} setTimeout(() => toast(T$("m93.toastGot", [A.n, nx[1], game.dia])), 900); }
   else if (nx) setTimeout(() => toast(T$("m93.toastN", [A.n, nx[0] - A.n, nx[1]])), 900);
@@ -10812,22 +10814,23 @@ function adCount(){
 function adCntHtml(){
   const B = AD_CFG.bonus || []; if (!B.length) return '';
   const A = adToday();
-  const st = B.map(([n, d], i) => T$(i < A.k ? "m93.stepGot" : "m93.step", [n, d])).join(' · ');
-  return adFull() ? T$("m102.cntMax", [A.n, st]) : T$("m93.cnt", [A.n, st, AD_CFG.dayMax || '∞']);
+  return T$("m93.cnt", [A.n, B.map(([n, d], i) => T$(i < A.k ? "m93.stepGot" : "m93.step", [n, d])).join(' · ')]);
 }
-const adFull = () => !!AD_CFG.dayMax && adToday().n >= AD_CFG.dayMax;   // 📺 102단계: 오늘 광고 다 봄
+const adFull = () => !!AD_CFG.dayMax && adToday().n >= AD_CFG.dayMax;   // 📺 103단계: 오늘(현실) 광고 합계 다 봄
+const adDiaFull = () => adFull() || (!!AD_CFG.diaMax && adToday().dn >= AD_CFG.diaMax);   // 📺 103단계: 오늘 💎 광고 다 봄
 let adBusy = false;
 function showRewardAd(kind, onDone){
   if (adBusy) return;
-  if (kind !== 'rescue' && adFull()){ toast(T$("m102.adMax", [AD_CFG.dayMax])); return; }   // 📺 102단계: 하루 5번 (긴급 자금은 예외)
+  if (kind !== 'rescue' && adFull()){ toast(T$("m102.adMax", [AD_CFG.dayMax])); return; }   // 📺 103단계: 현실 하루 20번 (긴급 자금은 예외)
+  if (kind === 'dia' && adDiaFull()){ toast(T$("m103.diaMax", [AD_CFG.diaMax])); return; }   // 📺 103단계: 💎 광고 현실 하루 5번
   const B = window.AdBridge;
   if (B && typeof B.showRewarded === 'function'){
     adBusy = true;
-    try { B.showRewarded(kind, ok => { adBusy = false; if (ok){ adCount(); onDone(); } else toast(T$("m88.adFail")); }); }
+    try { B.showRewarded(kind, ok => { adBusy = false; if (ok){ adCount(kind); onDone(); } else toast(T$("m88.adFail")); }); }
     catch (e) { adBusy = false; toast(T$("m88.adFail")); }
     return;
   }
-  if (AD_CFG.sim){ toast(T$("m88.simAd")); adCount(); onDone(); return; }
+  if (AD_CFG.sim){ toast(T$("m88.simAd")); adCount(kind); onDone(); return; }
   toast(T$("m88.adFail"));
 }
 // ① 하루 마감 뒤 정비 화면: 오늘 총 매출의 50%를 보너스로 (= 1.5배) · 하루 1번 · 자동 영업인 날도 가능
