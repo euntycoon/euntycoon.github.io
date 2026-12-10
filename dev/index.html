@@ -539,6 +539,9 @@
   .rvTr.cx{opacity:.45}
   .rvTr.vip{background:#fff1c4;box-shadow:inset 3px 0 0 #e0a800} .rvTr.vip .c-s b{color:#9a6400} .vipT{color:#b07800;font-weight:bold}   /* 👑 92단계: VIP 예약 */
   .phT{color:#2f8f7a;font-weight:bold}
+  .abHead{margin:6px 0 4px;font-weight:bold;font-size:12.5px;color:#3d5a8a}.abHead small{font-weight:normal;color:#8c7766}
+  .abRow{display:grid;grid-template-columns:1fr;gap:4px;margin-bottom:4px}.abRow .abBtn{background:#e8f0fb;border:1px solid #8fb0dc;color:#2f4f80;font-size:12.5px;padding:5px 8px;line-height:1.3;text-align:left;width:100%}.abRow .abBtn small{font-size:10.5px;color:#5a6f90}.abRow .abBtn.cf{background:#ffe8c4;border-color:#e0a000;color:#8a5a00}
+  .abAway{margin:6px 0;padding:6px 8px;border-radius:8px;background:#e8f0fb;color:#2f4f80;font-size:12.5px}
   .chipgo.vipc{background:#fff1c4;border-color:#e0a800;color:#8a5a00}
   .rvTr .c-t{font-weight:bold;color:#b07415;font-size:11.5px;white-space:nowrap}
   .rvTr .c-c{text-align:center}
@@ -2838,6 +2841,22 @@ Object.assign(I18N.dict.ko, {
   "m90.bar": "<br><small>💵 남음 {$0}/{$1}</small>",
   "m90.used": "💵 오늘 현금 음료·간식 {$0}개를 다 썼어요 — 이제 💎 음료·간식만 줄 수 있어요 (내일 다시)",
   "m90.none": "{$0} 💵 현금 {$1}은 오늘 {$2}개를 다 써서 내일 줄 수 있어요 · 💎 {$1} 재고가 없어요",
+  "m96.jp": "일본",
+  "m96.us": "미국",
+  "m96.uk": "영국",
+  "m96.head": "<div class=\"abHead\">✈️ 우수 직원 해외 연수 <small>(가 있는 동안 출근 안 함 · 그 디자이너 단골은 날짜를 미뤄요 · 나라마다 1번)</small></div>",
+  "m96.lock": "<div class=\"abHead\">✈️ 해외 연수 <small>— 교육 {$0}단계를 모두 마친 디자이너만 갈 수 있어요</small></div>",
+  "m96.btn": "<button class=\"btn abBtn {$0}\" data-abroad=\"{$1}\" data-id=\"{$2}\" {$3}><b>{$4}</b> {$5}일 · {$6}<br><small>{$7}</small></button>",
+  "m96.ask": "{$0} — 한 번 더 누르면 출발",
+  "m96.man": "만 원",
+  "m96.eff": "시술 +{$0} · 이동 +{$1}{$2}",
+  "m96.effCharm": " · 매력 +{$0}",
+  "m96.done": "✅ 다녀옴",
+  "m96.away": "<div class=\"abAway\">✈️ <b>{$0} 연수 중</b> — {$1}일차까지 (돌아오면 {$2})</div>",
+  "m96.go": "✈️ {$0} 디자이너 {$1} 연수 출발! (-{$2}) · {$3}~{$4}일차 출근 안 함 · 단골 예약은 미뤄요",
+  "m96.back": "✈️ {$0} 디자이너가 {$1} 연수에서 돌아왔어요! {$2}",
+  "m96.noMoney": "✈️ 연수 비용 {$0}이 모자라요",
+  "m96.offTxt": " · ✈️ 연수 중: {$0}",
   "m95.chip": "🏕️ 야유회 D-{$0} · {$1}~{$2}일차 월·화 휴업 · 비용 {$3}",
   "m95.chipTmr": "🏕️ 내일부터 야유회 · 월·화 이틀 휴업 · 비용 {$0}",
   "m95.banner": "🏕️ 야유회 {$0}일째 — 봄결은 오늘 쉬어요",
@@ -3003,7 +3022,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "95단계 · 테스트 버전",
+  "m41.cvVer": "96단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -4092,7 +4111,7 @@ const ckey = (a, b) => a < b ? a + '-' + b : b + '-' + a;
 // 🤝 31단계: 짧은 이름(역할 아이콘 + 알파벳)
 const shortNm = s => !s ? '' : s === boss ? '👑' : (s.mk ? '💄' : s.role === 'designer' ? '💇' : s.role === 'intern' ? '🎓' : '🗂️') + (s.letter || '');
 const rosterNow = () => staff.filter(s => s.present && !s.fired && !s.leaving && !s.dayOff && !s.sick);
-const rosterTomorrow = () => { const w = wdIdx(day + 1); return crewAll().filter(s => !s.fired && !(w !== SAT && (s.offDays || []).includes(w)) && !sickRisk(s) && !(s.role === 'intern' && internsOff)); };
+const rosterTomorrow = () => { const w = wdIdx(day + 1); return crewAll().filter(s => !s.fired && !abroadOn(s, day + 1) && !(w !== SAT && (s.offDays || []).includes(w)) && !sickRisk(s) && !(s.role === 'intern' && internsOff)); };
 const tr = (s, k) => s && s.trait && TRAITS[s.trait] && TRAITS[s.trait][k] != null ? TRAITS[s.trait][k] : 1;
 const traitChip = s => s && s.trait && TRAITS[s.trait] ? `<span class="abil ${TRAITS[s.trait].neg ? 'negc' : 'posc'}" title="${TRAITS[s.trait].desc}">${TRAITS[s.trait].icon} ${TRAITS[s.trait].name}</span>` : '';
 // ===== 17단계: 단골 고객 =====
@@ -4336,7 +4355,7 @@ const HS_THEMES = [   // 💇 84단계: 새 헤어·컬러를 주제마다 나�
 const HS_RECENT = 4;   // 🎤 82단계: 최근 출전한 주제 n개는 다시 안 나와요
 const hsUnlocked = () => { const S = game.story; return !!(S && (S.seen || []).includes('ch7')) || !!(game.show && game.show.n); };
 const hsWait = () => { const L = game.show && game.show.last; return L == null ? 0 : Math.max(0, L + HS_CFG.every - day); };
-const hsDesigner = () => designers.filter(d => !d.fired).sort((a, b) => (b.skill || 1) - (a.skill || 1))[0] || null;
+const hsDesigner = () => designers.filter(d => !d.fired && !abroadOn(d, day) && !abroadOn(d, day + 1)).sort((a, b) => (b.skill || 1) - (a.skill || 1))[0] || null;
 // 🧪 81단계: 테스트 버전 전용 헤어쇼 바로가기 — 7장 전이거나 다음 출전까지 기다리는 중이어도 바로 출전 (출전비가 모자라면 테스트로 채워 줌 · TEST_MODE = false면 안 보임)
 Object.assign(I18N.dict.ko, { "m81.hsTest": "🧪 헤어쇼 테스트" });   // 첫 정비 화면이 아래쪽 문구 등록보다 먼저 그려져서 여기서 등록
 const hsTestOn = () => TEST_MODE;   // TEST_MODE는 아래쪽에서 선언 → 호출할 때 읽음
@@ -5019,6 +5038,57 @@ const RESV_CFG = {
 //  · 스토리 1장(인턴 채용) 이후 (스토리를 안 하면 noStoryDay일차부터) · 자동 영업인 날엔 오지 않고 다음 직접 영업일로 미룸
 //  · game.vip = { m: 마지막으로 처리한 달 · d: 오기로 한 날 · st: 'wait'(기다리는 중) / '' }
 const VIP_CFG = { on: true, need: 'ch1', noStoryDay: 3, svcs: ['dye', 'perm', 'heatperm', 'bleach'], times: [630, 660, 690, 720], tip: 1, rep: 10, dia: [[90, 6], [70, 4], [0, 2]], badge: '#ffd86b' };
+// ✈️ 96단계: 우수 직원 해외 연수 (12/10 사용자 결정 '디자이너만 · 일본 7일 800만 · 미국 14일 2,500만 · 영국 21일 4,000만 · 연수 후 능력치 상승')
+//  · 헤어 디자이너만 · 교육(TRAIN) 5단계를 모두 마친 디자이너 · 나라마다 1번 · 정비 시간에 보내면 다음 날부터 days일 동안 출근 안 함(휴무처럼)
+//  · 그동안 지명·단골 예약을 받지 않음(worksOn) · 헤어쇼에 나가지 않음 · 돌아오는 날 능력치 상승 · 급여는 평소대로
+const ABROAD_CFG = { on: true, list: [
+  { id: 'jp', days: 7,  cost: 8000000,  skill: 0.10, speed: 0.10, charm: 0 },
+  { id: 'us', days: 14, cost: 25000000, skill: 0.20, speed: 0.15, charm: 0.10 },
+  { id: 'uk', days: 21, cost: 40000000, skill: 0.30, speed: 0.20, charm: 0.15 } ] };
+const abroadOn = (s, d) => !!(s && s.abroad && !s.abroad.done && d >= s.abroad.from && d <= s.abroad.to);
+const abroadOk = s => ABROAD_CFG.on && designers.includes(s) && !s.fired && (s.trainLv || 0) >= TRAIN.designer.max;
+const abEff = C => T$("m96.eff", [Math.round(C.skill * 100) + '%p', Math.round(C.speed / 2.6 * 100) + '%p', C.charm ? T$("m96.effCharm", [Math.round(C.charm * 100) + '%p']) : '']);
+let pendingAb = '';
+function abroadPanel(s){
+  if (!ABROAD_CFG.on || !designers.includes(s)) return '';
+  if (s.abroad && !s.abroad.done){ const C = ABROAD_CFG.list.find(x => x.id === s.abroad.c); return T$("m96.away", [T$("m96." + s.abroad.c), s.abroad.to, abEff(C)]); }
+  if (!abroadOk(s)) return T$("m96.lock", [TRAIN.designer.max]);
+  const gone = s.abroadDone || [];
+  return T$("m96.head") + `<div class="abRow">` + ABROAD_CFG.list.map(C => {
+    const done = gone.includes(C.id), key = s.id + '-' + C.id, ask = pendingAb === key;
+    return T$("m96.btn", [ask ? 'cf' : '', C.id, s.id, done || phase !== 'maintenance' || game.money < C.cost ? 'disabled' : '', ask ? T$("m96.ask", [T$("m96." + C.id)]) : T$("m96." + C.id), C.days, Math.round(C.cost / 10000).toLocaleString() + T$("m96.man"), done ? T$("m96.done") : abEff(C)]);
+  }).join('') + `</div>`;
+}
+function abroadGo(c, id){
+  if (phase !== 'maintenance') return;
+  const s = designers.find(x => x.id === id), C = ABROAD_CFG.list.find(x => x.id === c);
+  if (!s || !C || !abroadOk(s) || (s.abroad && !s.abroad.done) || (s.abroadDone || []).includes(c)) return;
+  const key = s.id + '-' + c;
+  if (pendingAb !== key){ pendingAb = key; renderShop(); return; }
+  pendingAb = '';
+  if (game.money < C.cost){ setMsg(T$("m96.noMoney", [won(C.cost)])); return; }
+  game.money -= C.cost;
+  s.abroad = { c, from: day + 1, to: day + C.days, cost: C.cost };
+  // 💖 그 디자이너에게 잡힌 내일 예약은 미지정으로 · 단골 예약은 미룸
+  const R = resvNext();
+  if (R) for (const r of R.list) if (r.st === 'wait' && r.des === s){ if (r.reg){ r.st = 'cancel'; r.reg.booked = null; r.reg.next = s.abroad.to + 1 + Math.round(rand(0, 3)); } else r.des = null; }
+  for (const g of game.regulars) if (g.owner === s && !g.booked && g.next <= s.abroad.to){ const t = s.abroad.to + 1 + Math.round(rand(0, 5)); Object.keys(g.due || {}).forEach(k => { if (g.due[k] < t) g.due[k] = t; }); g.next = t; }
+  setMsg(T$("m96.go", [s.name, T$("m96." + c), won(C.cost), s.abroad.from, s.abroad.to]));
+  banner = { text: `✈️ ${s.name} · ${T$("m96." + c)}`, t: 0 };
+  updateHud(); renderShop(); try { renderSales(); } catch (e) {}
+}
+// 영업 시작 때: 돌아온 디자이너 능력치 반영
+function abroadBack(){
+  const out = [];
+  for (const s of designers) if (s.abroad && !s.abroad.done && day > s.abroad.to){
+    const C = ABROAD_CFG.list.find(x => x.id === s.abroad.c); s.abroad.done = true; if (!C) continue;
+    s.skill = +(s.skill + C.skill).toFixed(2); s.speed = +(s.speed + C.speed).toFixed(2); if (C.charm) s.charm = +((s.charm || 1) + C.charm).toFixed(2);
+    s.abroadDone = (s.abroadDone || []).concat([C.id]); game.abroadN = (game.abroadN || 0) + 1;
+    out.push(T$("m96.back", [s.name, T$("m96." + C.id), abilTxt(s)]));
+    banner = { text: `✈️ ${s.name} · ${T$("m96." + C.id)} ✅`, t: 0 };
+  }
+  if (out.length) setTimeout(() => setMsg(out.join(' ')), 2600);
+}
 // 🏕️ 95단계: 야유회 (12/10 사용자 결정 '상·하반기 1박 2일 · 월~화 휴업 · 1인당 15만 원 원장 부담')
 //  · 반년(half 180일)마다 그 반년의 at일째 이후 첫 월요일 + 화요일 이틀 휴업 · 직원이 1명이라도 있을 때만
 //  · 첫날 비용 = (직원 + 원장) × cost · 전 직원 체력 가득 · 디자이너 퇴사 고민 calmDays일 동안 줄어듦(DEP_CFG.calmMul)
@@ -5138,7 +5208,7 @@ const resvGrowth = () => Math.max(0, Math.min(1, (game.best || 0) / RESV_CFG.rep
 const resvRegP = () => RESV_CFG.regBase + (RESV_CFG.regMax - RESV_CFG.regBase) * resvGrowth();
 const resvNewShare = () => RESV_CFG.newBase + (RESV_CFG.newMax - RESV_CFG.newBase) * resvGrowth();
 const resvSlots = () => { const a = []; for (let t = RESV_CFG.first; t <= RESV_CFG.last; t += RESV_CFG.slot) a.push(t); return a; };
-const worksOn = (o, d) => { const w = wdIdx(d); return o === boss || (designers.includes(o) && !o.fired && !sickRisk(o) && !(w !== SAT && (o.offDays || []).includes(w))); };
+const worksOn = (o, d) => { const w = wdIdx(d); return o === boss || (designers.includes(o) && !o.fired && !sickRisk(o) && !abroadOn(o, d) && !(w !== SAT && (o.offDays || []).includes(w))); };   // ✈️ 96단계: 연수 중엔 예약 안 받음
 const rvPrice = r => { const p = priceOf(SVC[r.svc].price + (r.clinic ? CLINIC_ADD.price : 0) + (r.down ? DOWN_ADD.price : 0) + (r.mk && r.mkHair ? SVC[r.mkHair].price : 0)); return r.photo ? photoPrice(p) : p; };   // 📸 94단계: 사진관 할인   // 💰 72단계
 const rvName = r => SVC[r.svc].icon + (r.clinic ? '🌿' : '') + (r.down ? DOWN_ADD.icon : '') + (r.mk && r.mkHair ? SVC[r.mkHair].icon : '') + ' ' + SVC[r.svc].name + (r.clinic ? T$("svcName.1") : '') + (r.down ? T$("svcName.2") : '') + (r.mk && r.mkHair ? '+' + SVC[r.mkHair].name : '');
 const rvOk = r => needSteps(r.mk ? mkStepsOf(r.svc, r.mkHair) : addDownStep(buildSteps(SVC[r.svc], r.clinic), r.down, r.svc)).every(has);
@@ -10172,7 +10242,8 @@ function startDay(){
   for (const w of crewAll().filter(x => !x.fired).concat([boss])){ w.fatigue = Math.max(0, w.fatigue - FATIGUE.night); w.fatWarn = false; w.maxed = false; w.vigor = w.vigorNext || 1; w.vigorNext = 0; }   // 33단계: 💪 활력 버프는 하루 단위   // 밤사이 피로 회복
   dayStats = { regNew: 0, regVisit: 0, regLost: 0, upsell: 0, retailN: 0, retailRev: 0, retailProfit: 0, retailInc: 0, retailTry: 0, byRetail: {}, clinicTipN: 0, clinicTip: 0, bossRev: 0, bossCnt: 0, posts: 0, newFollowers: 0, clinicAdd: 0, clinicRev: 0, drinks: 0, drinkRev: 0, drinkCost: 0, byDrink: {}, income: 0, tips: 0, tipN: 0, served: 0, rejected: 0, angry: 0, unsat: 0, elec: 0, water: 0, repStart: game.rep, moneyStart: game.money, bySvc: {}, bySvcRev: {}, downAdd: 0, downRev: 0, internCnt: 0, internRev: 0, walkin: 0, resvN: 0, resvCome: 0, resvNo: 0, resvChg: 0, resvMiss: 0, mkCnt: 0, mkRev: 0, mkWalk: 0, mkHairN: { dry: 0, up: 0 }, mkHairRev: { dry: 0, up: 0 } };
   // 직원 휴무 (토요일은 전 직원 휴무 불가): 디자이너 주 1회(급여 차감 없음) · 인턴 주 2회(무급) · 매니저 월·화
-  const offNames = [], offInterns = [], sickNames = [], lateList = [], noBookNames = [], selfInList = [];
+  const offNames = [], offInterns = [], sickNames = [], lateList = [], noBookNames = [], selfInList = [], abroadNames = [];
+  abroadBack();   // ✈️ 96단계
   const RT0 = resvToday();
   const mkBooked = s => RT0 ? RT0.list.filter(r => r.mk && r.mkDes === s && r.st === 'wait') : [];   // 💄 30단계: 오늘 이 메이크업 디자이너에게 잡힌 예약
   const goHome = s => { s.present = false; s.leaving = false; s.leavePending = false; s.task = null; s.path = []; s.clients = []; };
@@ -10180,13 +10251,14 @@ function startDay(){
   for (const s of crewAll()){
     if (s.fired) continue;
     s.dayOff = wdIdx(day) !== SAT && !!(s.offDays && s.offDays.includes(wdIdx(day)));
+    if (abroadOn(s, day)){ s.dayOff = true; abroadNames.push(s.name); }   // ✈️ 96단계: 연수 중엔 휴무처럼
     if (s.showDay === day){ s.dayOff = true; s.showDay = null; }   // 🎤 72단계: 헤어쇼에 나간 디자이너는 다음 영업일 하루 쉼
     s.noBook = false; s.selfIn = null; s.selfOut = false;
     let absorbed = false;
     if (s.role === 'designer' && s.sick && s.dayOff){ s.sick = false; absorbed = true; }   // 휴무일과 겹친 병가는 휴무로 쉬며 회복 (차감 없음)
     s.late = null;
     if (s.dayOff || s.sick){
-      if (s.sick) sickNames.push(s.name); else { offNames.push(s.name); if (s.role === 'intern') offInterns.push(s.name); }
+      if (s.sick) sickNames.push(s.name); else if (abroadOn(s, day)) {} else { offNames.push(s.name); if (s.role === 'intern') offInterns.push(s.name); }
       goHome(s);
       s.fatigue = Math.max(0, s.fatigue - (s.sick ? SICK.recover : FATIGUE.night));
       if (absorbed) s.fatigue = Math.max(0, s.fatigue - SICK.recover);
@@ -10222,7 +10294,7 @@ function startDay(){
   dayStats.offInterns = offInterns; dayStats.offAll = offNames; dayStats.sick = sickNames; dayStats.noBook = noBookNames;
   for (const it of interns.concat(mkInterns)) it.worked = (it.present || !!it.late) && !it.leavePending && !it.leaving;
   modalBg.style.display = 'none';
-  const offTxt = (offNames.length ? T$("offTxt.1", [offNames.join(', ')]) : '') +
+  const offTxt = (offNames.length ? T$("offTxt.1", [offNames.join(', ')]) : '') + (abroadNames.length ? T$("m96.offTxt", [abroadNames.join(', ')]) : '') +
     (noBookNames.length ? T$("offTxt.2", [noBookNames.join(', ')]) : '') +
     (selfInList.length ? T$("offTxt.3", [selfInList.map(x => `${x.name} ${clockStr(x.selfIn.at)}`).join(', ')]) : '') + (sickNames.length ? T$("offTxt.4", [sickNames.join(', ')]) : '') +
     (dayFlow(day) > 1 ? T$("offTxt.5", [wdOf(day), dayFlow(day)]) : '') +
@@ -10712,7 +10784,7 @@ function renderStaff(){
     const sickTxt = isD ? (phase === 'maintenance' && sickRisk(s) ? T$("sickTxt.1") : s.sick && phase !== 'maintenance' ? T$("sickTxt.2") : '') + (s.pay.sickDays ? T$("sickTxt.3", [s.pay.sickDays]) : '') : '';
     const sub = isD ? T$("sub.5", [s.fromIntern ? T$("sub.6", [s.promoDay]) : '', payMode(s), tenure, offTxt, sickTxt]) : T$("sub.7", [tenure, s.pay.days, offTxt]);
     const ready = promoReady(s), dFull = teamDCap(s)[0] >= teamDCap(s)[1];
-    const promoTxt = isD ? '' : promoPanel(s, tenure, ready, dFull, tenure >= SEV_CFG.minDays ? T$("promoTxt.4", [won(sevEst(s))]) : T$("promoTxt.5", [won(sevEst(s)), SEV_CFG.minDays, SEV_CFG.minDays - tenure]));   // 🎓 39단계: 승급 조건 패널
+    const promoTxt = isD ? abroadPanel(s) : promoPanel(s, tenure, ready, dFull, tenure >= SEV_CFG.minDays ? T$("promoTxt.4", [won(sevEst(s))]) : T$("promoTxt.5", [won(sevEst(s)), SEV_CFG.minDays, SEV_CFG.minDays - tenure]));   // 🎓 39단계: 승급 조건 패널
     const tc = trainCost(s), tMax = (s.trainLv || 0) >= TRAIN[s.role].max;
     const incTxt = isD && tenure <= BASE_DAYS && !s.incMode ? T$("incTxt.1", [incPct(incOf(s)), won(s.pay.rev * incOf(s)), won(DESIGNER_BASE)]) : '';
     return T$("rows.4", [s.mk ? (isD ? '💄' : '🧽') : isD ? '💇' : '🧑‍🎓', dk(s.tagColor), s.name, s.pname || '', gradeCol(s.grade), s.grade || 'B', s.trainLv || 0, TRAIN[s.role].max, s.hireDay, isD && s.fromIntern ? T$("rows.5") : T$("rows.6"), sub, incTxt, promoTxt, abilChips(s), '<br>', fatLine(s), isD ? T$("rows.7", [won(s.pay.rev), incPct(incOf(s)), s.mk ? T$("rows.8") : T$("rows.9", [regCount(s), REG_CFG.maxPer, s.pay.nom || 0, s.pay.regNew || 0])]) : '', won(payOf(s)), lastD ? T$("rows.10") : '', tonicBtn(s), !isD && ready ? T$("rows.11", [s.id, dFull ? 'disabled' : '']) : '', s.id, tMax || game.money < tc ? 'disabled' : '', tMax ? T$("rows.12") : T$("rows.13", [won(tc)]), cf ? 'cf' : '', s.id, lastD ? 'disabled' : '', cf ? T$("mgrRows.8") : T$("sevRows.5")]);
@@ -11020,6 +11092,7 @@ $('staffList').addEventListener('click', e => {
     if (s) promoAsk(s);   // 🎓 40단계: 승급 확인 화면(정산 내역·급여 구간)을 거쳐 확정
     return;
   }
+  if (b.dataset.abroad){ abroadGo(b.dataset.abroad, parseInt(b.dataset.id, 10)); return; }   // ✈️ 96단계
   if (b.dataset.train){
     if (phase !== 'maintenance') return;
     const s = designers.concat(interns, mkDesigners, mkInterns).find(x => x.id === parseInt(b.dataset.train, 10));
