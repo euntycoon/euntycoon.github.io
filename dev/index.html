@@ -3068,7 +3068,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "100단계 · 테스트 버전",
+  "m41.cvVer": "101단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -12861,7 +12861,7 @@ infoBody.addEventListener('click', e => {
 // 📖 50단계: 장별 최소 시작 일차 (14일차에 4장까지 끝나 버리던 흐름 보완) · 4.1~4.3장 목표치
 const STORY_PACE = { ch2: 3, ch3: 14, ch4: 21, ch4d: 30, ch4e: 40, ch4f: 52, fol: 150, served: 120, reg: 10 };
 const STORY_CFG = { rivalFlow: 0.85, showDelay: 1.2, awardDay: 900, yerinFollowers: 100, ch3Followers: 300,
-  ch4aRev: 60000000, ch4bTen: 180, annivDay: 365, annivDays: 7, annivFlow: 1.2, ch4cLeft: 75000000, ver: 4 };   // 📖 72단계: ver 4 = 7장(헤어쇼)이 피날레 앞에 끼어듦   // 📖 46단계: 4.5~4.7장
+  ch4aRev: 60000000, ch4bTen: 150, annivDay: 365, annivDays: 7, annivFlow: 1.2, ch4cLeft: 75000000, ver: 4 };   // 📖 72단계: ver 4 = 7장(헤어쇼)이 피날레 앞에 끼어듦   // 📖 46단계: 4.5~4.7장
 const ST_CAST = {
   sunja: { n: T$("ST_CAST.1"), e: '🧓', c: '#c8a46a' },
   misuk: { n: T$("ST_CAST.2"), e: '👵', c: '#b98fd9' },
@@ -12881,7 +12881,7 @@ const stEver = (role) => role === 'intern' ? interns.length > 0 || designers.som
 Object.assign(I18N.dict.ko, {
   "CH.7t": "7장 · 봄결, 런웨이에 서다",
   "CH.7g": "헤어쇼 우승 1회 (심사 90점 이상)",
-  "CH.7a": "페디 스파까지 문을 연 날 밤, 봄결 앞으로 두툼한 봉투 하나가 도착했다.",
+  "CH.7a": "네일실까지 문을 연 날 밤, 봄결 앞으로 두툼한 봉투 하나가 도착했다.",
   "CH.7b": "<b>'K-뷰티 헤어쇼 · 살롱 부문 참가 안내'</b>",
   "CH.7c": "원장님, 이거 무대에 서는 거죠? 봄결 이름 걸고요!",
   "CH.7d": "청담에 있을 땐 늘 남의 무대 뒤에서 머리만 만졌는데… 이번엔 우리 이름으로 서 보자.",
@@ -13189,7 +13189,7 @@ const CH = [
     ] },
   // 🎤 72단계: 7장 헤어쇼 — 6장을 마치고 마지막 확장(페디 스파)까지 끝나면 시작 · 피날레는 7장을 끝내야 열려요
   { id: 'ch7', title: T$("CH.7t"), goal: T$("CH.7g"), reward: { dia: 4 },
-    trig: () => game.story.done.includes('ch6') && !STAGES[stage + 1] && !game.build,
+    trig: () => game.story.done.includes('ch6') && stage >= CH7_STAGE && !(game.build && game.build.to === CH7_STAGE),   // 📖 101단계: 마지막 매장(페디 스파) → 네일실 오픈 뒤로 앞당김 (12/10 사용자 결정 '기존 스토리 간격 조정')
     prog: () => [Math.min(1, Math.max(0, ((game.show && game.show.wins) || 0) - (game.story.base.wins || 0))), 1],
     onStart: () => { game.story.base.wins = (game.show && game.show.wins) || 0; },
     intro: [
@@ -13390,6 +13390,7 @@ function storyCanShow(){
 let stPrevPhase = null;
 // 📖 71단계: 다음 장 고르기 — 4.5·4.6·4.7·5·6장은 조건이 먼저 채워진 장부터 (메이크업실·본식을 일찍 열면 1주년을 기다리지 않음)
 //  · 그 밖의 장은 순서대로 · 피날레는 다른 장을 모두 마친 뒤
+const CH7_STAGE = 8;   // 📖 101단계: 7장(헤어쇼)이 열리는 매장 단계 (8 = 💅 네일실 오픈)
 const ST_FLEX = ['ch4a', 'ch4b', 'ch4c', 'ch5', 'ch6', 'ch7'];   // 📸 94단계: ch7도 (뒤에 붙은 5.5장을 볼 수 있게 · 7장 뒤엔 피날레뿐이라 기존 순서는 그대로)
 function stNextIdx(){
   const S = game.story;
