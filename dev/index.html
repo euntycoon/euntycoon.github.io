@@ -2768,6 +2768,11 @@ Object.assign(I18N.dict.ko, {
   "m40.depCardHd": "🚪 디자이너 퇴사 관리",
   "m40.depRow": "<div class=\"depRow keep\"><div class=\"dTop\"><b style=\"color:{$0}\">{$1}</b> <span class=\"dTag {$2}\">{$3}</span> <b class=\"dd\">D-{$4}</b></div><div class=\"dDet\">💖 단골 {$5}명 중 약 {$6}명이 따라갈 수 있어요 · 남은 예약은 다른 디자이너에게 넘기거나 취소 · 미정산 급여 {$7} 즉시 지급 (프리랜서 · 퇴직금 없음)</div><div class=\"btns\">{$8}</div></div>",
   "m40.depRetain": "<button class=\"btn\" data-dep=\"retain\" data-id=\"{$0}\" {$1}>💰 만류하기<br><small>보너스 {$2} · 성공 약 {$3}%</small></button>",
+  "m100.come": "😤 손님 #{$0} 도착 · 인내심이 절반부터 시작해요 · 먼저 챙겨 주세요",
+  "m100.first": "😤 인내심이 절반인 손님이 왔어요! 먼저 챙겨 주세요",
+  "m100.scene": "😤💢 손님 #{$0}이(가) 화를 내며 {$1}을(를) 붙잡았어요 (1시간) · 평판 −{$2}",
+  "m100.end": "😤 손님 #{$0}이(가) 겨우 돌아갔어요 · {$1} 다시 일해요",
+  "m100.ok": "😤→😊 손님 #{$0} 만족! 팁 2배 · 평판 +{$1}",
   "m99.retDia": "<button class=\"btn dia\" data-dep=\"dia\" data-id=\"{$0}\" {$1}>💎 확실히 붙잡기 <small>💎{$2} · 100% · 보유 💎{$3}</small></button>",
   "m99.retOk": "💎 {$0}을(를) 붙잡았어요! (💎{$1} 사용) · 한동안 퇴사 고민 없이 일해요",
   "m99.retNo": "💎 다이아가 모자라요 (💎{$0} 필요 · 보유 💎{$1})",
@@ -3063,7 +3068,7 @@ Object.assign(I18N.dict.ko, {
   "m42.careerNote": "<div class=\"keep paCond\">💼 경력직이라 근속 조건이 {$0}일 → <b>{$1}일</b>로 단축돼요 (교육 이수 조건은 동일)</div>",
   "m41.cvSub": "작은 동네 미용실, 오늘부터 원장님!",
   "m41.cvTap": "✂️ 화면을 터치해서 시작",
-  "m41.cvVer": "99단계 · 테스트 버전",
+  "m41.cvVer": "100단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -6038,6 +6043,68 @@ function bump(b){
 const prewashCount = () => customers.filter(x => !x.designer && x.state !== 'leaving' && (x.loc === 'bed' || x.loc === 'spot' || x.loc === 'clinic')).length;
 const prewashLimit = () => Math.max(1, Math.min(3, 6 - activeDesigners().length));
 
+// 😤 100단계: 어려운 손님 (12/10 사용자 결정 '후반 · 인내심 절반에서 시작 · 불만족이면 매니저+디자이너 1명 붙잡고 진상 · 용어 없이 이모지로만')
+//  · Lv.8부터 하루 1명 · Lv.9부터 1~2명 · 영업 중 정해 둔 시각 뒤 처음 들어오는 헤어 손님(예약·워크인 · VIP·사진관·단골·스토리 손님 제외)
+//  · 인내심 pat(50)에서 시작 · 만족하면 팁 2배(최소 1만 원) + 평판 +repOk · 화나서 나가거나 불만족이면 평판 −repBad 후
+//    매니저(없으면 원장) + 맡았던 디자이너(없으면 가까운 디자이너)를 붙잡고 게임 시계 min분 동안 버팀 (직원은 하던 일을 마친 뒤 붙잡힘)
+const HARD_CFG = { on: true, lv: 8, lv2: 9, pat: 50, min: 60, repOk: 3, repBad: 5, from: 660, to: 1020 };
+function hardRoll(c){
+  if (!HARD_CFG.on || phase !== 'open' || game.level < HARD_CFG.lv) return;
+  let H = game.hardD;
+  if (!H || H.d !== day){
+    const n = game.level >= HARD_CFG.lv2 && Math.random() < 0.5 ? 2 : 1;
+    H = game.hardD = { d: day, k: 0, at: Array.from({ length: n }, () => Math.round(rand(HARD_CFG.from, HARD_CFG.to))).sort((a, b) => a - b) };
+  }
+  if (H.k >= H.at.length || nowMin() < H.at[H.k]) return;
+  if (c.mk || c.vip || c.photo || c.regular || c.story) return;
+  H.k++; c.hard = true; c.patience = HARD_CFG.pat;
+  if (dayStats) dayStats.hardN = (dayStats.hardN || 0) + 1;
+  if (!game.hardSeen){ game.hardSeen = true; banner = { text: T$("m100.first"), t: 0 }; }
+  setMsg(T$("m100.come", [c.id]));
+}
+// 불만족 순간: 직원 붙잡기 시작 (true면 평소 퇴장 대신 진행)
+function hardScene(c){
+  if (!c.hard || c.sceneDone || c.state === 'scene') return false;
+  game.rep -= HARD_CFG.repBad; if (dayStats){ dayStats.hardBad = (dayStats.hardBad || 0) + 1; dayStats.unsat++; }
+  const mg = mgrOn() || boss;
+  let d = [c.payDesigner, c.designer, c.hairD].find(x => x && x !== boss && designers.includes(x) && !x.fired && x.present);
+  if (!d) d = nearestStaff(designers.filter(x => !x.fired && x.present), cTile(c));
+  if (c.mkHold){ c.mkHold.hold = null; c.mkHold = null; }
+  payQ = payQ.filter(x => x !== c); shiftPayQ();
+  freeLinks(c);
+  c.state = 'scene'; c.pose = 'stand'; c.label = null; c.path = []; c.sceneT = 0; c.sceneDur = HARD_CFG.min * DAY_LEN / (CLOSE_MIN - OPEN_MIN);
+  c.want = [mg, d].filter((x, i, a) => x && a.indexOf(x) === i); c.hold = [];
+  const h = c.head || iso(c.x, c.y, 50);
+  addFloat(h.x, h.y - 20, `😤💢 ⭐-${HARD_CFG.repBad}`, '#ff6b6b');
+  setMsg(T$("m100.scene", [c.id, c.want.map(x => x.name).join(' · '), HARD_CFG.repBad]));
+  updateHud();
+  return true;
+}
+const sceneTile = c => {
+  const [tx, ty] = cTile(c);
+  for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1]]){ const x = tx + dx, y = ty + dy; if (blocked[x] && blocked[x][y] === false) return [x, y]; }
+  return [tx, ty];
+};
+// update()에서 schedule() 앞에 — 손이 빈 순간 붙잡고, 붙잡힌 뒤 min분이 지나면 풀어 줌
+function sceneTick(dt){
+  for (const c of customers){
+    if (c.state !== 'scene') continue;
+    c.sceneT += dt;
+    for (const w of c.want){
+      if (c.hold.includes(w) || w.fired || (w !== boss && !w.present) || w.task) continue;
+      w.task = { type: 'scene', cust: c }; w.holdT = 0; c.hold.push(w);
+      goTo(w, sceneTile(c));
+    }
+    for (const w of c.hold) w.holdT += dt;
+    const allIn = c.want.every(w => c.hold.includes(w) || w.fired), D = c.sceneDur;
+    if (c.sceneT >= D && c.hold.every(w => w.holdT >= D || w.fired) && (allIn || c.sceneT >= D * 2)){
+      for (const w of c.hold) if (w.task && w.task.cust === c) w.task = null;
+      c.sceneDone = true;
+      setMsg(T$("m100.end", [c.id, c.hold.map(x => x.name).join(' · ')]));
+      leave(c, 'angry');
+    }
+  }
+}
 function spawnCustomer(si, lag = 0, reg = null, rv = null, mkSvc = null){
   const seat = SEATS[si];
   const long = Math.random() < 0.55, hs0 = hsPick(long);
@@ -6087,6 +6154,7 @@ function spawnCustomer(si, lag = 0, reg = null, rv = null, mkSvc = null){
   customers.push(c);
   if (phase === 'open' && !c.mk) bossGreet();   // 👋 원장이 손 인사
   storyTagCust(c);   // 📖 스토리 손님
+  hardRoll(c);   // 😤 100단계
   return c;
 }
 function freeLinks(c, keepDesigner){
@@ -6106,6 +6174,7 @@ function leave(c, mood){
   goTo(c, DOOR, { from: a, pre: [center(a)], after: [OUT] });
 }
 function angryLeave(c){
+  if (hardScene(c)) return;   // 😤 100단계
   game.rep -= 1; if (dayStats) dayStats.angry++; updateHud();
   const h = c.head || iso(c.x, c.y, 50);
   addFloat(h.x, h.y - 20, '😠 ⭐-1', '#ff6b6b');
@@ -6178,6 +6247,7 @@ function checkout(c){
     const p = Math.min(VIBE_CFG.maxP, 1 - Math.pow(1 - VIBE_CFG.perHit, c.vibeBad || 0)) * (c.focusSat ? FOCUS_SAT.unsat : 1) * (Object.keys(c.treats || {}).length ? 0.75 : 1) * (c.mgSat || 1);   // 🎮 40단계: 미니게임 성공 시 불만족↓   // 33단계: 대접받은 손님은 분위기 불만족↓
     if (p > 0 && Math.random() < p){ c.unsat = true; vibe = true; if (dayStats) dayStats.vibeUnsat = (dayStats.vibeUnsat || 0) + 1; }
   }
+  if (c.unsat && hardScene(c)){ updateHud(); return; }   // 😤 100단계
   if (c.unsat){
     game.rep -= 1; if (dayStats) dayStats.unsat++;
     addFloat(h.x, h.y - 20, vibe ? '😒💢 ⭐-1' : '😞 ⭐-1', '#ff6b6b');
@@ -6224,7 +6294,12 @@ function checkout(c){
       game.money += c.drinkCharge; game.totalRev += c.drinkCharge; game.monthRev += c.drinkCharge;
       if (dayStats){ dayStats.drinkRev += c.drinkCharge; dayStats.income += c.drinkCharge; }
     }
-    const tip = rollTip(c, c.price);
+    let tip = rollTip(c, c.price);
+    if (c.hard){   // 😤 100단계: 만족시키면 팁 2배(최소 1만 원) + 평판
+      tip = Math.min(Math.max(tip, TIP_UNIT) * 2, Math.max(TIP_UNIT, Math.floor(c.price / TIP_UNIT) * TIP_UNIT * 2));
+      game.rep += HARD_CFG.repOk; if (dayStats) dayStats.hardOk = (dayStats.hardOk || 0) + 1;
+      addFloat(h.x - 30, h.y + 14, `😤→😊 ⭐+${HARD_CFG.repOk}`, '#8ff0c6'); setTimeout(() => setMsg(T$("m100.ok", [c.id, HARD_CFG.repOk])), 1200);
+    }
     let tipTxt = '';
     if (tip){
       game.money += tip; game.monthTips += tip; game.totalTips += tip;
@@ -7494,6 +7569,7 @@ function update(dt){
     if (it.leaving && !it.path.length){ it.leaving = false; it.present = false; }
   }
 
+  sceneTick(dt);   // 😤 100단계
   schedule();
   if (phase === 'open' || phase === 'closing'){ tickFatigue(dt); moodEvent(dt); tickLate(); tickSelf(); }
   if (bossHome()) boss.face = payQ.length ? -1 : 1;
@@ -7520,7 +7596,7 @@ function otWrap(){
   otDone = true;
   let n = 0;
   for (const c of customers.slice()){
-    if (c.remove || c.state === 'leaving') continue;
+    if (c.remove || c.state === 'leaving' || c.state === 'scene') continue;   // 😤 100단계: 버티는 손님은 sceneTick이 내보냄
     if (c.state === 'toPay' || c.state === 'paying'){ checkout(c); n++; continue; }
     if (c.started){   // 시술 중 → 남은 공정을 마무리하고 바로 계산
       const steps = stepsOf(c);
@@ -8849,7 +8925,7 @@ function patienceBar(x, y, v){
 }
 
 const BADGE_BG = { resv: '#a9dcf7', reg: '#ffbfdc', vip: VIP_CFG.badge, cur: null };   // 🎈 61단계: 시술 풍선 배경색 (예약 하늘색 · 단골 핑크)
-const badgeBgOf = c => c.vip ? [BADGE_BG.vip] : c.resv && c.regular ? [BADGE_BG.resv, BADGE_BG.reg] : c.resv ? [BADGE_BG.resv] : c.regular ? [BADGE_BG.reg] : null;
+const badgeBgOf = c => c.hard ? ['#ff5a5a'] : c.vip ? [BADGE_BG.vip] : c.resv && c.regular ? [BADGE_BG.resv, BADGE_BG.reg] : c.resv ? [BADGE_BG.resv] : c.regular ? [BADGE_BG.reg] : null;
 // 🔣 38단계: 손님 머리 위 아이콘 배지 — 흰 원 + 상태 아이콘 + 색 테두리 · pr(0~1)이면 진행 링 · o.sub: 오른쪽 아래 작은 보조 아이콘 · o.tag: 담당자 글자 원
 function iconBadge(x, y, icon, col, pr, o){
   const S = US * Math.max(0.8, PILL_S), R = 12 * S, cy = y - R;
@@ -8960,6 +9036,13 @@ function drawOverlays(){
         }
         break;
       }
+      case 'scene': {   // 😤 100단계: 붙잡고 버티는 중 — 흔들리는 😤 + 남은 시간 링 · 붙잡힌 직원 머리 위 💢
+        iconBadge(x + Math.sin(now * 18) * 2 * US, y - 4, '😤', '#c8384d', Math.min(1, c.sceneT / c.sceneDur));
+        ctx.font = `${13 * US}px sans-serif`; ctx.textAlign = 'center';
+        ctx.fillText('💢', x + 22 * US, y - 22 * US + Math.sin(now * 9) * 2 * US);
+        for (const w of c.hold || []) if (w.head && w.task && w.task.cust === c) ctx.fillText('💢', w.head.x, w.head.y - 26 * US + Math.sin(now * 7 + w.id) * 2 * US);
+        break;
+      }
       case 'leaving':
         ctx.font = `${16 * US}px sans-serif`; ctx.textAlign = 'center';
         ctx.globalAlpha = c.alpha; ctx.fillText(c.mood === 'angry' ? '😠' : '😊', x, y - 4); ctx.globalAlpha = 1;
@@ -9010,6 +9093,7 @@ function drawOverlays(){
       c.bossAt = { x: bx, y: byy };
     } else c.bossAt = null;
     // 🎈 61단계: 단골 💖 · 예약 📅 머리 위 아이콘 삭제 → 시술 풍선 색으로 구분 (BADGE_BG)
+    if (c.hard && c.state !== 'leaving' && c.state !== 'scene'){ ctx.font = `${14 * US}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('😤', x - 40 * US, y - 8); }   // 😤 100단계
     if (c.started && c.state !== 'leaving' && c.unsat){ ctx.font = `${14 * US}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText('😞', x + 44 * US, y - 8); }
   }
   for (const f of floats){
@@ -14372,6 +14456,7 @@ cv.addEventListener('touchmove', e => { if (DRAG) e.preventDefault(); }, { passi
 cv.addEventListener('pointercancel', dragEnd, { capture: true });
 // 시술을 시작한 손님이 인내심 0인 채로 오래 방치되면 불만족 퇴장 (영업 마감이 끝나지 않는 상황 방지)
 function stallLeave(c){
+  if (hardScene(c)) return;   // 😤 100단계
   game.rep -= 1; if (dayStats) dayStats.angry++; updateHud();
   const h = c.head || iso(c.x, c.y, 50);
   addFloat(h.x, h.y - 20, '😞 ⭐-1', '#ff6b6b');
