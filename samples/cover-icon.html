@@ -282,7 +282,7 @@ img,canvas{image-rendering:pixelated;image-rendering:crisp-edges}
  <button data-v="a" class="on">표지 A<small>코르크 게시판</small></button>
  <button data-v="b">표지 B<small>예약 카드</small></button>
  <button data-v="c">표지 C<small>거울 앞</small></button>
- <button data-v="i">아이콘<small>1 · 2 · 3번</small></button>
+ <button data-v="i">아이콘<small>B 기반 ⭐</small></button>
 </div>
 
 <!-- 표지 A -->
@@ -336,6 +336,11 @@ img,canvas{image-rendering:pixelated;image-rendering:crisp-edges}
  <div class="ic"><h3>1번 · 메모 스티커 + 가위</h3><div class="row"><canvas class="big" id="I1"></canvas><div class="masks" data-src="I1"></div></div></div>
  <div class="ic"><h3>2번 · 거울 속 원장 (윙크)</h3><div class="row"><canvas class="big" id="I2"></canvas><div class="masks" data-src="I2"></div></div></div>
  <div class="ic"><h3>3번 · 가격표 + 드라이기</h3><div class="row"><canvas class="big" id="I3"></canvas><div class="masks" data-src="I3"></div></div></div>
+ <div class="ic" style="border:2px solid #ffe08a"><h3>⭐ B-1 · 도구 가득 메모 (빗·드라이기·가위·하트)</h3><div class="row"><canvas class="big" id="K1"></canvas><div class="masks" data-src="K1"></div></div></div>
+ <div class="ic" style="border:2px solid #ffe08a"><h3>⭐ B-2 · 원장 + 디자이너·손님 (분홍 체크)</h3><div class="row"><canvas class="big" id="K2"></canvas><div class="masks" data-src="K2"></div></div></div>
+ <div class="ic" style="border:2px solid #ffe08a"><h3>⭐ B-3 · 코르크 게시판 폴라로이드 (새 표지와 짝)</h3><div class="row"><canvas class="big" id="K3"></canvas><div class="masks" data-src="K3"></div></div></div>
+ <div class="ic" style="border:2px solid #ffe08a"><h3>⭐ B-4 · 가게 앞 (차양 · 사인볼 · 화분)</h3><div class="row"><canvas class="big" id="K4"></canvas><div class="masks" data-src="K4"></div></div></div>
+ <div class="ic" style="border:2px solid #ffe08a"><h3>⭐ B-5 · 말풍선 (가위·하트) + 도구</h3><div class="row"><canvas class="big" id="K5"></canvas><div class="masks" data-src="K5"></div></div></div>
  <div class="ic" style="border:2px solid #ffd0de"><h3>🆕 1번 보완 A · 가위 + 빗 + 하트 스티커</h3><div class="row"><canvas class="big" id="J1"></canvas><div class="masks" data-src="J1"></div></div></div>
  <div class="ic" style="border:2px solid #ffd0de"><h3>🆕 1번 보완 B · 원장 얼굴 + 가위</h3><div class="row"><canvas class="big" id="J2"></canvas><div class="masks" data-src="J2"></div></div></div>
  <div class="ic" style="border:2px solid #ffd0de"><h3>🆕 1번 보완 C · 분홍 체크 + 가위·드라이기·하트</h3><div class="row"><canvas class="big" id="J3"></canvas><div class="masks" data-src="J3"></div></div></div>
@@ -422,7 +427,7 @@ const mirror = (W, H, glassFn) => { const [c, g] = mk(W, H); const r = W / 2, cx
   return c; };
 
 (async () => {
-  const [icon80, scS, dr, cof, bossP] = await Promise.all(['assets/icon80.png', 'assets/new_scissors.png', 'assets/new_dryer.png', 'assets/new_coffee.png', 'assets/boss.png'].map(load));
+  const [icon80, scS, dr, cof, bossP, yerP, soraP, sunP, starP] = await Promise.all(['assets/icon80.png', 'assets/new_scissors.png', 'assets/new_dryer.png', 'assets/new_coffee.png', 'assets/boss.png', 'assets/yerin.png', 'assets/sora.png', 'assets/sunja.png', 'assets/new_star.png'].map(load));
   // 코르크 무늬 (표지 A)
   { const [c, g] = mk(32, 32); R(g, 0, 0, 32, 32, '#c99a66'); let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
     for (let i = 0; i < 120; i++){ const x = rnd() * 32 | 0, y = rnd() * 32 | 0; R(g, x, y, 1, 1, ['#b5854f', '#d9ad78', '#a87645', '#e2bb8a'][rnd() * 4 | 0]); }
@@ -506,12 +511,58 @@ const mirror = (W, H, glassFn) => { const [c, g] = mk(W, H); const r = W / 2, cx
       const d = dryer(); g.drawImage(d, 0, 0, 40, 40, 62, 30, 40, 40);
       const sc = scissorsF(1.2); g.drawImage(sc, 22, 46);
       g.drawImage(heart(2), 76, 76); tapeAt(g, 64, 25, 44, -.08, 'rgba(150,210,190,1)', 'rgba(195,236,222,1)'); sparkle(g, 108, 108, '#fff'); sparkle(g, 20, 20, '#fff'); } }
+
+  // ── 🆕 B 기반 더 가득한 구성 (128×128) ──
+  const face = (g, img, x, y, h = 64) => g.drawImage(img, 0, 0, 72, h, x, y, 72, h);
+  const cork = g => { R(g, 0, 0, 128, 128, '#c99a66'); let sd = 11; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 520; i++){ R(g, rnd() * 128 | 0, rnd() * 128 | 0, 1, 1, ['#b5854f', '#d9ad78', '#a87645', '#e2bb8a'][rnd() * 4 | 0]); } };
+  const pin = (g, x, y, col) => { disc(g, x, y, 4.4, INK); disc(g, x, y, 3.4, col); R(g, Math.round(x - 2), Math.round(y - 2), 1, 1, '#fff'); };
+  const star = (g, x, y) => g.drawImage(starP, x, y);
+  // K1: 도구 가득 메모
+  { const [c, g] = mk(128, 128); memoBg(g, '#a8e0cf', '#97d3c1', '#fff6b8', '#f3e48f', '#79b9a5', -.05);
+    const cb = comb(46, -2.3, '#8a7bd9', '#b9adf5'); g.drawImage(cb, 4, 64);
+    face(g, bossP, 28, 32); const d = dryer(); g.drawImage(d, 0, 0, 40, 40, 84, 12, 40, 40);
+    const sc = scissorsF(1.05); g.drawImage(sc, 80, 70); g.drawImage(heart(2), 12, 18); tapeAt(g, 60, 24, 40, .08, '#ff9ab8', '#ffc6d6');
+    star(g, 6, 98); sparkle(g, 118, 64, '#fff'); sparkle(g, 64, 120, '#fff'); I.K1 = c; }
+  // K2: 원장 + 디자이너·손님 (분홍 체크)
+  { const [c, g] = mk(128, 128); R(g, 0, 0, 128, 128, '#ffd6e2'); for (let i = 0; i < 128; i += 16){ R(g, i, 0, 8, 128, 'rgba(255,143,177,.35)'); R(g, 0, i, 128, 8, 'rgba(255,143,177,.35)'); }
+    R(g, 0, 104, 128, 24, '#a8e0cf'); R(g, 0, 103, 128, 1, INK);
+    face(g, yerP, -16, 44, 60); face(g, soraP, 72, 44, 60); face(g, bossP, 28, 40, 64);
+    const sc = scissorsF(1.0); g.drawImage(sc, 86, 4); g.drawImage(heart(2), 10, 10); g.drawImage(heart(1), 60, 20); star(g, 40, 4);
+    sparkle(g, 76, 30, '#fff'); sparkle(g, 118, 56, '#fff'); I.K2 = c; }
+  // K3: 코르크 게시판 폴라로이드 (새 표지와 짝)
+  { const [c, g] = mk(128, 128); cork(g); R(g, 0, 0, 128, 3, '#8a5a3a'); R(g, 0, 125, 128, 3, '#8a5a3a'); R(g, 0, 0, 3, 128, '#8a5a3a'); R(g, 125, 0, 3, 128, '#8a5a3a');
+    R(g, 26, 16, 80, 96, 'rgba(60,30,10,.35)'); R(g, 22, 12, 80, 96, '#fff'); R(g, 28, 18, 68, 70, '#cfeaf5'); R(g, 28, 70, 68, 18, '#f7d6e0');
+    face(g, bossP, 26, 24, 64); R(g, 22, 12, 80, 1, INK); R(g, 22, 107, 80, 1, INK); R(g, 22, 12, 1, 96, INK); R(g, 101, 12, 1, 96, INK);
+    for (let x = 36; x < 90; x += 6) R(g, x, 96, 4, 1, '#b8aea3');
+    tapeAt(g, 24, 16, 26, -.7, 'rgba(150,210,190,1)', 'rgba(195,236,222,1)'); tapeAt(g, 100, 16, 26, .7, 'rgba(150,210,190,1)', 'rgba(195,236,222,1)');
+    const sc = scissorsF(1.05); g.drawImage(sc, 82, 76); g.drawImage(heart(2), 4, 82); pin(g, 112, 10, '#e0405e'); star(g, 2, 50);
+    sparkle(g, 114, 48, '#fff'); I.K3 = c; }
+  // K4: 가게 앞 (차양 + 사인볼)
+  { const [c, g] = mk(128, 128); R(g, 0, 0, 128, 128, '#bfe6f7'); for (let y = 30; y < 128; y += 2) if (y % 8 === 0) R(g, 0, y, 128, 1, '#d6eef7');
+    R(g, 0, 100, 128, 28, '#f7c6d3'); R(g, 0, 100, 128, 2, INK);
+    for (let x = 0; x < 128; x += 16){ R(g, x, 0, 8, 22, '#ff8fb1'); R(g, x + 8, 0, 8, 22, '#fff'); disc(g, x + 4, 22, 4.2, '#ff8fb1'); disc(g, x + 12, 22, 4.2, '#fff'); }
+    R(g, 0, 26, 128, 1, 'rgba(0,0,0,.15)');
+    // 사인볼
+    R(g, 108, 30, 12, 62, INK); R(g, 110, 34, 8, 54, '#fff'); for (let y = 34; y < 88; y++){ const o = (y * 1) % 12; R(g, 110 + (o >> 1) % 8, y, 2, 1, o < 6 ? '#e8485a' : '#3f8fd9'); } R(g, 106, 28, 16, 6, '#cfd3dc'); R(g, 106, 88, 16, 6, '#cfd3dc'); R(g, 106, 28, 16, 1, INK); R(g, 106, 93, 16, 1, INK);
+    face(g, bossP, 26, 36, 64);
+    const sc = scissorsF(1.05); g.drawImage(sc, 72, 62); g.drawImage(heart(2), 8, 40);
+    // 화분
+    R(g, 6, 84, 16, 16, '#c98a5a'); R(g, 6, 84, 16, 2, INK); R(g, 5, 84, 1, 16, INK); R(g, 22, 84, 1, 16, INK); disc(g, 14, 78, 7, '#43b06a'); disc(g, 11, 75, 3, '#a6e3a1');
+    sparkle(g, 98, 40, '#fff'); star(g, 2, 102); I.K4 = c; }
+  // K5: 말풍선
+  { const [c, g] = mk(128, 128); R(g, 0, 0, 128, 128, '#a8e0cf'); for (let i = 4; i < 128; i += 10){ R(g, i, 0, 1, 128, '#97d3c1'); R(g, 0, i, 128, 1, '#97d3c1'); }
+    const [b, bg] = mk(128, 128); bg.fillStyle = '#fff'; bg.beginPath(); bg.ellipse(84, 36, 38, 28, 0, 0, 7); bg.fill(); bg.beginPath(); bg.moveTo(58, 52); bg.lineTo(66, 58); bg.lineTo(48, 70); bg.fill(); hard(b);
+    const [sh, sg] = mk(128, 128); sg.drawImage(b, 3, 3); sg.globalCompositeOperation = 'source-in'; R(sg, 0, 0, 128, 128, '#79b9a5'); g.drawImage(sh, 0, 0); outline(b, INK); g.drawImage(b, 0, 0);
+    const sc = scissorsF(.95); g.drawImage(sc, 52, 16); g.drawImage(heart(2), 92, 26);
+    R(g, 0, 104, 128, 24, '#fff6b8'); R(g, 0, 103, 128, 1, INK);
+    face(g, bossP, 4, 52, 64); const cb = comb(40, -2.4, '#8a7bd9', '#b9adf5'); g.drawImage(cb, 72, 76); const d = dryer(); g.drawImage(d, 0, 0, 40, 40, 86, 70, 40, 40);
+    sparkle(g, 18, 20, '#fff'); sparkle(g, 40, 40, '#fff'); star(g, 6, 8); I.K5 = c; }
   for (const k in I){ up(I[k], 512 / I[k].width, document.getElementById(k)); }
   document.querySelectorAll('.masks').forEach(m => { const src = I[m.dataset.src];
     [['circ', 64, '동그라미'], ['sq', 64, '둥근 네모'], ['circ', 36, '작게']].forEach(([cl, s, lab]) => { const d = document.createElement('div'); const el = document.createElement('canvas'); el.className = cl; el.style.width = el.style.height = s + 'px';
       // 폰이 가장자리를 잘라내는 만큼(안전 영역 80%) 확대해서 보여 줘요
       el.width = el.height = 192; const g = el.getContext('2d'); g.imageSmoothingEnabled = false; { const W = src.width; g.drawImage(src, W * .06, W * .06, W * .88, W * .88, 0, 0, 192, 192); } d.appendChild(el); d.append(lab); m.appendChild(d); }); });
-  const home = document.getElementById('home'); const apps = [['dum', '카메라'], ['I1', '1번'], ['J1', '보완 A'], ['dum', '메시지'], ['J2', '보완 B'], ['dum', '갤러리'], ['J3', '보완 C'], ['dum', '설정']];
+  const home = document.getElementById('home'); const apps = [['K1', 'B-1'], ['dum', '카메라'], ['K2', 'B-2'], ['K3', 'B-3'], ['dum', '메시지'], ['K4', 'B-4'], ['J2', '보완 B'], ['K5', 'B-5']];
   apps.forEach(([k, lab]) => { const d = document.createElement('div'); if (k === 'dum'){ const x = document.createElement('div'); x.className = 'dum'; d.appendChild(x); } else { const el = document.createElement('canvas'); el.width = el.height = 192; const g = el.getContext('2d'); g.imageSmoothingEnabled = false; { const W = I[k].width; g.drawImage(I[k], W * .06, W * .06, W * .88, W * .88, 0, 0, 192, 192); } d.appendChild(el); } d.append(lab); home.appendChild(d); });
   window.__icons = I; window.__ready = true;
 })();
