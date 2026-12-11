@@ -336,6 +336,9 @@ img,canvas{image-rendering:pixelated;image-rendering:crisp-edges}
  <div class="ic"><h3>1번 · 메모 스티커 + 가위</h3><div class="row"><canvas class="big" id="I1"></canvas><div class="masks" data-src="I1"></div></div></div>
  <div class="ic"><h3>2번 · 거울 속 원장 (윙크)</h3><div class="row"><canvas class="big" id="I2"></canvas><div class="masks" data-src="I2"></div></div></div>
  <div class="ic"><h3>3번 · 가격표 + 드라이기</h3><div class="row"><canvas class="big" id="I3"></canvas><div class="masks" data-src="I3"></div></div></div>
+ <div class="ic" style="border:2px solid #ffd0de"><h3>🆕 1번 보완 A · 가위 + 빗 + 하트 스티커</h3><div class="row"><canvas class="big" id="J1"></canvas><div class="masks" data-src="J1"></div></div></div>
+ <div class="ic" style="border:2px solid #ffd0de"><h3>🆕 1번 보완 B · 원장 얼굴 + 가위</h3><div class="row"><canvas class="big" id="J2"></canvas><div class="masks" data-src="J2"></div></div></div>
+ <div class="ic" style="border:2px solid #ffd0de"><h3>🆕 1번 보완 C · 분홍 체크 + 가위·드라이기·하트</h3><div class="row"><canvas class="big" id="J3"></canvas><div class="masks" data-src="J3"></div></div></div>
  <div class="ic"><h3>홈 화면에서 보면 (동그라미로 잘린 모습)</h3><div class="home" id="home"></div></div>
 </div></div>
 
@@ -347,7 +350,7 @@ const NOTES = {
  a: '<b>표지 A · 코르크 게시판</b> — 오픈 준비 게시판에 꽂아 둔 메모·폴라로이드·직원 카드. 게임 화면(종이 메모 테마)과 제일 자연스럽게 이어져요. 사진 속 가게 그림은 지금 표지 그림을 그대로 써요.',
  b: '<b>표지 B · 예약 카드</b> — 모눈종이 위 예약 카드 한 장 + 도트 글꼴 제목. 깔끔하고 글씨가 크게 보여요. 원장(전신)과 손님 도트는 게임 속 그림 그대로예요.',
  c: '<b>표지 C · 거울 앞</b> — 전구 달린 화장대 거울에 립스틱으로 쓴 제목, 거울 속엔 지금 앱 아이콘의 윙크하는 원장. 분위기가 가장 달라요. 거울은 새로 찍은 도트예요.',
- i: '<b>아이콘 3개</b> — 모두 96×96 도트로 찍어 512px로 키웠어요. 폰은 아이콘을 동그라미·둥근 네모로 잘라서, 중요한 그림은 가운데에 모았어요. 1번이 작게 볼 때 가장 또렷하고, 2번은 지금 아이콘의 원장 얼굴을 살렸어요.'
+ i: '<b>아이콘</b> — 🆕 1번 보완 A·B·C는 128×128 도트를 정확히 4배(512px)로 키워 도트가 고르게 보여요. 1~3번은 처음 시안(96×96). 폰은 아이콘을 동그라미·둥근 네모로 잘라서, 중요한 그림은 가운데에 모았어요.'
 };
 const show = v => { document.querySelectorAll('.v').forEach(e => e.classList.toggle('on', e.dataset.v === v)); document.querySelectorAll('#pick button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); document.getElementById('note').innerHTML = NOTES[v]; fit(); };
 document.querySelectorAll('#pick button').forEach(b => b.onclick = () => show(b.dataset.v));
@@ -419,7 +422,7 @@ const mirror = (W, H, glassFn) => { const [c, g] = mk(W, H); const r = W / 2, cx
   return c; };
 
 (async () => {
-  const [icon80, scS, dr, cof] = await Promise.all(['assets/icon80.png', 'assets/new_scissors.png', 'assets/new_dryer.png', 'assets/new_coffee.png'].map(load));
+  const [icon80, scS, dr, cof, bossP] = await Promise.all(['assets/icon80.png', 'assets/new_scissors.png', 'assets/new_dryer.png', 'assets/new_coffee.png', 'assets/boss.png'].map(load));
   // 코르크 무늬 (표지 A)
   { const [c, g] = mk(32, 32); R(g, 0, 0, 32, 32, '#c99a66'); let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
     for (let i = 0; i < 120; i++){ const x = rnd() * 32 | 0, y = rnd() * 32 | 0; R(g, x, y, 1, 1, ['#b5854f', '#d9ad78', '#a87645', '#e2bb8a'][rnd() * 4 | 0]); }
@@ -464,13 +467,52 @@ const mirror = (W, H, glassFn) => { const [c, g] = mk(W, H); const r = W / 2, cx
     const [h, hg] = mk(11, 10); ['.XX...XX..', 'XPPX.XPPX.', 'XPWPXPPPX.', 'XPPPPPPPX.', '.XPPPPPX..', '..XPPPX...', '...XPX....', '....X.....'].forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') R(hg, x, y + 1, 1, 1, ch === 'X' ? INK : ch === 'W' ? '#fff' : '#e8485a'); }));
     g.drawImage(h, 60, 26); sparkle(g, 18, 20, '#fff'); sparkle(g, 80, 80, '#fff');
     I.I3 = c; }
-  for (const k in I){ up(I[k], 512 / 96, document.getElementById(k)); }
+  // ── 1번 보완 (128×128 → 512 = 정확히 4배) ──
+  const scissorsF = f => { const [c, g] = mk(Math.ceil(40 * f), Math.ceil(40 * f)); const k = v => v * f;
+    thick(g, k(20), k(23), k(8), k(3), 2.1 * f, '#cfd3dc'); thick(g, k(20), k(23), k(32), k(3), 2.1 * f, '#cfd3dc');
+    thick(g, k(19), k(21), k(8.5), k(4), .8 * f, '#f6f8fc'); thick(g, k(21), k(21), k(31.5), k(4), .8 * f, '#9aa0ae');
+    thick(g, k(19), k(24), k(13), k(30), 2 * f, '#ff6fae'); thick(g, k(21), k(24), k(27), k(30), 2 * f, '#ff6fae');
+    disc(g, k(12), k(32), 6.2 * f, '#ff6fae'); disc(g, k(28), k(32), 6.2 * f, '#ff6fae'); disc(g, k(11), k(30.5), 2.2 * f, '#ffc2dc'); disc(g, k(27), k(30.5), 2.2 * f, '#ffc2dc');
+    g.save(); g.globalCompositeOperation = 'destination-out'; disc(g, k(12.5), k(32.5), 3 * f, '#000'); disc(g, k(28.5), k(32.5), 3 * f, '#000'); g.restore();
+    disc(g, k(20), k(23), 1.8 * f, '#8a8a96'); R(g, Math.round(k(19)), Math.round(k(22)), 1, 1, '#fff'); outline(c, INK); return c; };
+  const comb = (len, ang, col, hi) => { const W = len + 12, [c, g] = mk(W, W), cx = W / 2, cy = W / 2, ux = Math.cos(ang), uy = Math.sin(ang), nx = -uy, ny = ux;
+    const at = (t, o) => [cx + ux * (t - len / 2) + nx * o, cy + uy * (t - len / 2) + ny * o];
+    for (let t = 0; t <= len; t += .5){ const [x, y] = at(t, 0); disc(g, x, y, 2.6, col); const [hx, hy] = at(t, -1.4); disc(g, hx, hy, .7, hi); }
+    for (let t = 3; t <= len - 2; t += 2.6){ for (let o = 2; o <= 8; o += .5){ const [x, y] = at(t, o); R(g, Math.round(x), Math.round(y), 1, 1, col); } }
+    outline(c, INK); return c; };
+  const heart = (sc) => { const [h, hg] = mk(11 * sc, 10 * sc); ['.XX...XX..', 'XPPX.XPPX.', 'XPWPXPPPX.', 'XPPPPPPPX.', '.XPPPPPX..', '..XPPPX...', '...XPX....', '....X.....'].forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') R(hg, x * sc, (y + 1) * sc, sc, sc, ch === 'X' ? INK : ch === 'W' ? '#fff' : '#e8485a'); })); return h; };
+  const memoBg = (g, bg, line, noteCol, noteShade, shadowCol, ang) => {
+    R(g, 0, 0, 128, 128, bg); if (line) for (let i = 4; i < 128; i += 10){ R(g, i, 0, 1, 128, line); R(g, 0, i, 128, 1, line); }
+    const [n, ng] = mk(128, 128); ng.translate(64, 66); ng.rotate(ang); R(ng, -42, -42, 84, 84, noteCol); R(ng, -42, 35, 84, 7, noteShade); ng.setTransform(1, 0, 0, 1, 0, 0); hard(n);
+    const [sh, sg] = mk(128, 128); sg.drawImage(n, 4, 4); sg.globalCompositeOperation = 'source-in'; R(sg, 0, 0, 128, 128, shadowCol); g.drawImage(sh, 0, 0);
+    outline(n, INK); g.drawImage(n, 0, 0); };
+  const tapeAt = (g, x, y, w, ang, a, b) => { const [t, tg] = mk(128, 128); tg.translate(x, y); tg.rotate(ang); for (let i = -w / 2; i < w / 2; i++) for (let j = -5; j < 5; j++) R(tg, i, j, 1, 1, ((i - j + 64) & 7) < 4 ? a : b); tg.setTransform(1, 0, 0, 1, 0, 0); hard(t); g.globalAlpha = .92; g.drawImage(t, 0, 0); g.globalAlpha = 1; };
+  // A: 가위 + 빗 X자 + 하트 스티커
+  { const [c, g] = mk(128, 128); memoBg(g, '#a8e0cf', '#97d3c1', '#fff6b8', '#f3e48f', '#79b9a5', -.07);
+    const cb = comb(56, -2.25, '#8a7bd9', '#b9adf5'); g.drawImage(cb, 64 - cb.width / 2 - 2, 64 - cb.height / 2 + 4);
+    const sc = scissorsF(1.45); g.drawImage(sc, 64 - sc.width / 2 + 3, 64 - sc.height / 2 + 4);
+    g.drawImage(heart(2), 82, 26); tapeAt(g, 44, 26, 40, -.12, '#ff9ab8', '#ffc6d6');
+    sparkle(g, 104, 100, '#fff'); sparkle(g, 22, 100, '#fff'); sparkle(g, 108, 30, '#fff'); I.J1 = c; }
+  // B: 원장 얼굴 + 가위
+  { const [c, g] = mk(128, 128); memoBg(g, '#a8e0cf', '#97d3c1', '#fff6b8', '#f3e48f', '#79b9a5', .05);
+    const [bs] = mk(72, 78); bs.getContext('2d').drawImage(bossP, 0, 0); g.drawImage(bs, 0, 0, 72, 64, 22, 34, 72, 64);
+    const sc = scissorsF(1.1); g.drawImage(sc, 74, 56);
+    tapeAt(g, 64, 25, 46, .06, '#ff9ab8', '#ffc6d6'); g.drawImage(heart(1), 100, 36); sparkle(g, 18, 40, '#fff'); sparkle(g, 108, 112, '#fff'); I.J2 = c; }
+  // C: 분홍 체크 + 흰 메모 + 가위·드라이기·하트
+  { const [c, g] = mk(128, 128); R(g, 0, 0, 128, 128, '#ffd6e2'); for (let i = 0; i < 128; i += 16){ R(g, i, 0, 8, 128, 'rgba(255,143,177,.35)'); R(g, 0, i, 128, 8, 'rgba(255,143,177,.35)'); }
+    memoBgNoBg(g); I.J3 = c;
+    function memoBgNoBg(g){ const [n, ng] = mk(128, 128); ng.translate(64, 66); ng.rotate(.06); R(ng, -42, -42, 84, 84, '#fffdf7'); R(ng, -42, 35, 84, 7, '#efe6da'); ng.setTransform(1, 0, 0, 1, 0, 0); hard(n);
+      const [sh, sg] = mk(128, 128); sg.drawImage(n, 4, 4); sg.globalCompositeOperation = 'source-in'; R(sg, 0, 0, 128, 128, '#e58aa6'); g.drawImage(sh, 0, 0); outline(n, INK); g.drawImage(n, 0, 0);
+      const d = dryer(); g.drawImage(d, 0, 0, 40, 40, 62, 30, 40, 40);
+      const sc = scissorsF(1.2); g.drawImage(sc, 22, 46);
+      g.drawImage(heart(2), 76, 76); tapeAt(g, 64, 25, 44, -.08, 'rgba(150,210,190,1)', 'rgba(195,236,222,1)'); sparkle(g, 108, 108, '#fff'); sparkle(g, 20, 20, '#fff'); } }
+  for (const k in I){ up(I[k], 512 / I[k].width, document.getElementById(k)); }
   document.querySelectorAll('.masks').forEach(m => { const src = I[m.dataset.src];
     [['circ', 64, '동그라미'], ['sq', 64, '둥근 네모'], ['circ', 36, '작게']].forEach(([cl, s, lab]) => { const d = document.createElement('div'); const el = document.createElement('canvas'); el.className = cl; el.style.width = el.style.height = s + 'px';
       // 폰이 가장자리를 잘라내는 만큼(안전 영역 80%) 확대해서 보여 줘요
-      el.width = el.height = 192; const g = el.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(src, 96 * .06, 96 * .06, 96 * .88, 96 * .88, 0, 0, 192, 192); d.appendChild(el); d.append(lab); m.appendChild(d); }); });
-  const home = document.getElementById('home'); const apps = [['dum', '카메라'], ['I1', '1번'], ['dum', '메시지'], ['I2', '2번'], ['dum', '갤러리'], ['I3', '3번'], ['dum', '설정'], ['dum', '시계']];
-  apps.forEach(([k, lab]) => { const d = document.createElement('div'); if (k === 'dum'){ const x = document.createElement('div'); x.className = 'dum'; d.appendChild(x); } else { const el = document.createElement('canvas'); el.width = el.height = 192; const g = el.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(I[k], 96 * .06, 96 * .06, 96 * .88, 96 * .88, 0, 0, 192, 192); d.appendChild(el); } d.append(lab); home.appendChild(d); });
+      el.width = el.height = 192; const g = el.getContext('2d'); g.imageSmoothingEnabled = false; { const W = src.width; g.drawImage(src, W * .06, W * .06, W * .88, W * .88, 0, 0, 192, 192); } d.appendChild(el); d.append(lab); m.appendChild(d); }); });
+  const home = document.getElementById('home'); const apps = [['dum', '카메라'], ['I1', '1번'], ['J1', '보완 A'], ['dum', '메시지'], ['J2', '보완 B'], ['dum', '갤러리'], ['J3', '보완 C'], ['dum', '설정']];
+  apps.forEach(([k, lab]) => { const d = document.createElement('div'); if (k === 'dum'){ const x = document.createElement('div'); x.className = 'dum'; d.appendChild(x); } else { const el = document.createElement('canvas'); el.width = el.height = 192; const g = el.getContext('2d'); g.imageSmoothingEnabled = false; { const W = I[k].width; g.drawImage(I[k], W * .06, W * .06, W * .88, W * .88, 0, 0, 192, 192); } d.appendChild(el); } d.append(lab); home.appendChild(d); });
   window.__icons = I; window.__ready = true;
 })();
 show(new URLSearchParams(location.search).get('v') || 'a');
