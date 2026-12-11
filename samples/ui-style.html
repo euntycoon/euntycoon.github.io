@@ -6,7 +6,7 @@
 <title>미용실 타이쿤 · UI 스타일 샘플</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Poor+Story&family=Patrick+Hand&family=Yomogi&family=Zen+Maru+Gothic:wght@400;700&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Galmuri11';src:url(fonts/Galmuri11.woff2) format('woff2');font-weight:400}
 @font-face{font-family:'Galmuri11';src:url(fonts/Galmuri11-Bold.woff2) format('woff2');font-weight:700}
@@ -230,67 +230,157 @@ button{font-family:inherit;cursor:pointer}
 .t3 .o1{--c:#2f63a8;--bg:#eaf4ff}.t3 .o2{--c:#7a4fc0;--bg:#f3edff}.t3 .o3{--c:#c42d4c;--bg:#ffeef1}
 .t3 .sheet .foot{color:#6a6070}
 .t3 .sheet .hint{font-family:'Gaegu';font-size:17px;color:#c2456b;text-align:center}
+/* 언어 고르기 (샘플 페이지 전용) */
+#pick{grid-template-columns:repeat(5,1fr)}
+#langs{background:#1d1d24;padding:0 8px 6px;display:flex;gap:5px;overflow-x:auto}
+#langs button{flex:1 0 auto;border:1px solid #555;background:#33333d;color:#ddd;border-radius:999px;padding:5px 8px;font-size:12px}
+#langs button.on{background:#ffd0de;color:#111;border-color:#ffd0de}
+
+/* 3번(원래) 언어별 — 손글씨(개구)는 한글·영어만 있어서, 나머지는 기기 기본 글꼴로 섞여 보여요 */
+
+/* ════════ 3번 보완 · 가독성 ════════
+   · 손글씨는 큰 제목·탭·큰 숫자만 (작은 글씨는 모두 본문 글꼴)
+   · 글자색 진하게 · 본문 글씨 한 단계 크게 · 글이 많은 상자는 기울이지 않기 · 바탕 모눈 연하게
+   · 언어마다 손글씨 글꼴을 바꿔 끼움 */
+.t3b{--hand:'Poor Story','Gowun Dodum',sans-serif;--body:'Gowun Dodum',sans-serif;--ink:#2a2430;--sub:#5a5264;
+  font-family:var(--body);background-image:linear-gradient(#ece4d9 1px,transparent 1px),linear-gradient(90deg,#ece4d9 1px,transparent 1px)}
+html:lang(ja) .t3b{--hand:'Yomogi',sans-serif;--body:'Zen Maru Gothic',sans-serif}
+html:lang(zh) .t3b{--hand:'ZCOOL KuaiLe',sans-serif;--body:'Noto Sans SC',sans-serif}
+html:lang(vi) .t3b{--hand:'Patrick Hand',sans-serif;--body:'Gowun Dodum',sans-serif}
+/* 큰 숫자: 한국어·영어는 손글씨, 일본어·중국어·베트남어는 손글씨 숫자 모양이 어색해서 본문 글꼴 굵게 */
+.t3b{--num:var(--hand);--numW:400}
+html:lang(ja) .t3b,html:lang(zh) .t3b,html:lang(vi) .t3b{--num:var(--body);--numW:700}
+/* 긴 탭 이름(일본어·베트남어)은 글씨를 줄여 한 줄로 */
+html:lang(ja) .t3b .tab{font-size:14px;white-space:nowrap;letter-spacing:-.3px}
+html:lang(vi) .t3b .tab{font-size:15px;line-height:1.05}
+.t3b .card .chip{white-space:nowrap}
+html:lang(en) .t3b{--hand:'Poor Story',sans-serif}
+.t3b .scr{gap:10px}
+.t3b .top small{color:var(--sub);font-size:11px}
+.t3b .top b{font-size:14px;font-weight:bold}
+.t3b .ttl{font-family:var(--hand);font-weight:400;font-size:25px;line-height:1.15}
+.t3b .goal,.t3b .hero,.t3b .fund{transform:none}
+.t3b .goal{font-size:13.5px;line-height:1.55}
+.t3b .goal b{font-family:var(--body);font-size:14px;font-weight:bold;color:#b0305a}
+.t3b .tab{font-family:var(--hand);font-size:17px;color:#5e5566;line-height:1.1;padding:4px 2px}
+.t3b .tab.on{color:var(--ink)}
+.t3b .hero small{color:var(--sub);font-size:12.5px;letter-spacing:0}
+.t3b .hero .rcpt span{font-family:var(--body);font-weight:bold;font-size:13px;letter-spacing:2px}
+.t3b .hero .big{font-family:var(--num);font-weight:var(--numW);font-size:34px;color:#1f6e4e;line-height:1.1}
+.t3b .stat{font-size:13.5px}
+.t3b .stat b{font-family:var(--body);font-weight:bold;font-size:18px}
+.t3b .chip{font-family:var(--body);font-size:13.5px;font-weight:bold;border-style:solid;border-width:1.5px;padding:6px 12px;box-shadow:1.5px 1.5px 0 currentColor}
+.t3b .card{font-size:13.5px}
+.t3b .fund .rw{font-size:13.5px;gap:8px}
+.t3b .fund .rw span:last-child{white-space:nowrap}
+.t3b .sheet h3{font-family:var(--hand);font-weight:400;font-size:24px;line-height:1.2}
+.t3b .sheet .sub{color:var(--sub);font-size:13px}
+.t3b .opt:nth-child(1){transform:rotate(-1deg)}.t3b .opt:nth-child(3){transform:rotate(1deg)}
+.t3b .opt .tg{font-family:var(--body);font-weight:bold;font-size:13.5px}
+.t3b .opt .pc{font-family:var(--body);font-weight:700;letter-spacing:-.5px;font-size:36px}
+.t3b .opt .ef{font-size:12.5px;font-weight:bold}
+.t3b .sheet .foot{color:var(--sub);font-size:12.5px}
+.t3b .sheet .hint{font-family:var(--body);font-weight:bold;font-size:14px}
 </style>
 </head>
 <body>
 <div id="pick">
   <button data-v="0">지금<small>비교용</small></button>
-  <button data-v="1" class="on">1번<small>도트 RPG</small></button>
-  <button data-v="2">2번<small>캐주얼 게임</small></button>
-  <button data-v="3">3번<small>미용실 소품</small></button>
+  <button data-v="1">1번<small>도트 RPG</small></button>
+  <button data-v="2">2번<small>캐주얼</small></button>
+  <button data-v="3">3번<small>소품 (원래)</small></button>
+  <button data-v="4" class="on">3번 보완<small>가독성↑</small></button>
 </div>
+<div id="langs"><button data-l="ko" class="on">한국어</button><button data-l="en">English</button><button data-l="ja">日本語</button><button data-l="zh">中文</button><button data-l="vi">Tiếng Việt</button></div>
 <div id="opts"><span id="vname"></span><label><input type="checkbox" id="shtog" checked> 할인 창 보기</label></div>
 <div id="views"></div>
-<div id="note">샘플 화면이에요 (버튼은 눌림 느낌만 있고 동작하지 않아요). 아이콘은 게임과 똑같이 도트로 바뀌어 보여요.<br>글꼴: 1번 갈무리(무료 도트 글꼴) · 2번 주아 · 3번 개구(손글씨)+고운돋움 — 모두 무료 상업 사용 가능.</div>
+<div id="note">샘플 화면이에요 (버튼은 눌림 느낌만 있고 동작하지 않아요). 아이콘은 게임과 똑같이 도트로 바뀌어 보여요.<br>
+외국어 문구는 샘플용 번역이에요 (게임 사전에 아직 없어요).<br>
+글꼴: 1번 갈무리 · 2번 주아 · 3번 개구+고운돋움 · <b>3번 보완</b> 푸어스토리(제목)+고운돋움(본문) — 일본어는 요모기+젠마루고딕, 중국어는 쿨카이러, 베트남어는 패트릭핸드로 바꿔 끼워요. 모두 무료 상업 사용 가능.</div>
 <template id="tpl">
 <div class="phone">
  <div class="scr">
   <div class="top">
-   <div class="st px box"><small>날짜</small><b>📅 1일</b></div>
-   <div class="st px box"><small>시간</small><b>🕙 9:00</b></div>
-   <div class="st px box"><small>평판</small><b>⭐ 0</b></div>
-   <div class="st px box"><small>자금</small><b>💰 500만</b></div>
+   <div class="st px box"><small data-k="lDate"></small><b data-k="day"></b></div>
+   <div class="st px box"><small data-k="lTime"></small><b>🕙 9:00</b></div>
+   <div class="st px box"><small data-k="lRep"></small><b>⭐ 0</b></div>
+   <div class="st px box"><small data-k="lMoney"></small><b data-k="money"></b></div>
   </div>
-  <h2 class="ttl">🏠 봄결 개점 준비</h2>
-  <div class="goal px box memo tape"><b>📖 프롤로그 · 다시 여는 문</b><div>😊 첫 손님 10명 맞이하기 <b class="n">0/10</b> · 🎁 💎1</div><div class="gb"><i></i></div></div>
-  <div class="tabs"><button class="tab px on">📈 매출</button><button class="tab px">👥 직원</button><button class="tab px">🛒 구매</button><button class="tab px">📱 SNS</button></div>
-  <div class="hero px box memo"><small>🏦 개점 준비 · 시작 운영자금</small><div class="rcpt"><span>TOTAL</span></div><div class="big">5,000,000원</div><small>첫날 월요일 · 사장님 1인 운영으로 시작</small></div>
-  <div class="row2"><div class="stat px box"><small>💎 다이아</small><b>10</b></div><div class="stat px box"><small>⭐ 평판</small><b>0</b></div></div>
-  <div class="chips"><button class="chip">💈 헤어쇼 테스트 ›</button><button class="chip">📺 유료 광고 가능 ›</button></div>
-  <div class="card px box"><span><b>📦 재고 현황</b> 모두 여유 있음</span><button class="chip">🛒 구매하러 가기 ›</button></div>
+  <h2 class="ttl" data-k="title"></h2>
+  <div class="goal px box memo tape"><b data-k="pro"></b><div><span data-k="goal"></span> <b class="n">0/10</b> · 🎁 💎1</div><div class="gb"><i></i></div></div>
+  <div class="tabs"><button class="tab px on" data-k="t1"></button><button class="tab px" data-k="t2"></button><button class="tab px" data-k="t3"></button><button class="tab px">📱 SNS</button></div>
+  <div class="hero px box memo"><small data-k="h1"></small><div class="rcpt"><span>TOTAL</span></div><div class="big" data-k="won5"></div><small data-k="h2"></small></div>
+  <div class="row2"><div class="stat px box"><small data-k="dia"></small><b>10</b></div><div class="stat px box"><small data-k="rep"></small><b>0</b></div></div>
+  <div class="chips"><button class="chip" data-k="c1"></button><button class="chip" data-k="c2"></button></div>
+  <div class="card px box"><span data-k="inv"></span><button class="chip" data-k="buy"></button></div>
   <div class="fund px box memo">
-   <div class="rw"><span>🏦 창업 대출 (초기 부채)</span><span class="red">150,000,000원</span></div>
-   <div class="rw"><span>└ 🏠 보증금 (자산)</span><span>50,000,000원</span></div>
-   <div class="rw"><span>└ 🤝 권리금 (사용 완료)</span><span>50,000,000원</span></div>
+   <div class="rw"><span data-k="f1"></span><span class="red" data-k="won150"></span></div>
+   <div class="rw"><span data-k="f2"></span><span data-k="won50"></span></div>
+   <div class="rw"><span data-k="f3"></span><span data-k="won50"></span></div>
   </div>
  </div>
  <div class="dim"></div>
  <div class="sheet">
-  <h3>🎟 오픈 기념 첫방문 할인</h3>
-  <div class="sub">신규 손님 할인율을 골라주세요 · <b>60일차까지</b> 적용</div>
+  <h3 data-k="sh"></h3>
+  <div class="sub" data-k="sub"></div>
   <div class="opts3">
-   <button class="opt o1"><span class="tg">알뜰형</span><span class="pc">20%</span><span class="ef">초반 유입 +15%</span></button>
-   <button class="opt o2"><span class="tg">균형형</span><span class="pc">30%</span><span class="ef">초반 유입 +35%</span></button>
-   <button class="opt o3"><span class="tg">공격형</span><span class="pc">50%</span><span class="ef">초반 유입 +75%</span></button>
+   <button class="opt o1"><span class="tg" data-k="o1"></span><span class="pc">20%</span><span class="ef"><span data-k="ef"></span> +15%</span></button>
+   <button class="opt o2"><span class="tg" data-k="o2"></span><span class="pc">30%</span><span class="ef"><span data-k="ef"></span> +35%</span></button>
+   <button class="opt o3"><span class="tg" data-k="o3"></span><span class="pc">50%</span><span class="ef"><span data-k="ef"></span> +75%</span></button>
   </div>
-  <div class="foot">📈 할인이 클수록 오픈 초반 손님이 많이 와요<br>📋 기본 시술만 할인 · ✂ 커트·드라이는 제외</div>
-  <div class="hint"><span class="blink">▶</span> 하나를 골라야 시작돼요</div>
+  <div class="foot"><span data-k="ft1"></span><br><span data-k="ft2"></span></div>
+  <div class="hint"><span class="blink">▶</span> <span data-k="hint"></span></div>
  </div>
 </div>
 </template>
 <script>
 (() => {
-  const names = ['지금 화면 (비교용)', '1번 · 도트 RPG 창', '2번 · 캐주얼 모바일 게임', '3번 · 미용실 소품 (메모지·영수증·가격표)'];
+  // 샘플용 번역 (게임 사전 I18N에는 아직 없음)
+  const L = {
+   ko:{lDate:'날짜',lTime:'시간',lRep:'평판',lMoney:'자금',day:'📅 1일',money:'💰 500만',title:'🏠 봄결 개점 준비',pro:'📖 프롤로그 · 다시 여는 문',goal:'😊 첫 손님 10명 맞이하기',
+     t1:'📈 매출',t2:'👥 직원',t3:'🛒 구매',h1:'🏦 개점 준비 · 시작 운영자금',won5:'5,000,000원',h2:'첫날 월요일 · 사장님 1인 운영으로 시작',dia:'💎 다이아',rep:'⭐ 평판',
+     c1:'💈 헤어쇼 테스트 ›',c2:'📺 유료 광고 가능 ›',inv:'<b>📦 재고 현황</b> 모두 여유 있음',buy:'🛒 구매하러 가기 ›',f1:'🏦 창업 대출 (초기 부채)',f2:'└ 🏠 보증금 (자산)',f3:'└ 🤝 권리금 (사용 완료)',
+     won150:'150,000,000원',won50:'50,000,000원',sh:'🎟 오픈 기념 첫방문 할인',sub:'신규 손님 할인율을 골라주세요 · <b>60일차까지</b> 적용',o1:'알뜰형',o2:'균형형',o3:'공격형',ef:'초반 유입',
+     ft1:'📈 할인이 클수록 오픈 초반 손님이 많이 와요',ft2:'📋 기본 시술만 할인 · ✂ 커트·드라이는 제외',hint:'하나를 골라야 시작돼요'},
+   en:{lDate:'Date',lTime:'Time',lRep:'Rep',lMoney:'Funds',day:'📅 Day 1',money:'💰 ₩5M',title:'🏠 Bomgyeol · Getting Ready to Open',pro:'📖 Prologue · The Door Reopens',goal:'😊 Welcome your first 10 customers',
+     t1:'📈 Sales',t2:'👥 Staff',t3:'🛒 Shop',h1:'🏦 Pre-opening · Starting funds',won5:'₩5,000,000',h2:'Day 1 is a Monday · You start running the salon solo',dia:'💎 Gems',rep:'⭐ Reputation',
+     c1:'💈 Hair Show Test ›',c2:'📺 Paid Ads Available ›',inv:'<b>📦 Stock</b> Everything is well stocked',buy:'🛒 Go Shopping ›',f1:'🏦 Startup loan (initial debt)',f2:'└ 🏠 Deposit (asset)',f3:'└ 🤝 Key money (paid)',
+     won150:'₩150,000,000',won50:'₩50,000,000',sh:'🎟 Grand Opening First-Visit Discount',sub:'Choose a discount for new customers · applies <b>until Day 60</b>',o1:'Thrifty',o2:'Balanced',o3:'Aggressive',ef:'Early visitors',
+     ft1:'📈 Bigger discounts bring more customers early on',ft2:'📋 Basic services only · ✂ Cuts & blow-dries excluded',hint:'Pick one to start'},
+   ja:{lDate:'日付',lTime:'時間',lRep:'評判',lMoney:'資金',day:'📅 1日目',money:'💰 500万',title:'🏠 ボムギョル 開店準備',pro:'📖 プロローグ・再び開く扉',goal:'😊 最初のお客様を10人迎える',
+     t1:'📈 売上',t2:'👥 スタッフ',t3:'🛒 購入',h1:'🏦 開店準備・初期運営資金',won5:'5,000,000ウォン',h2:'初日は月曜日・店長ひとりでスタート',dia:'💎 ダイヤ',rep:'⭐ 評判',
+     c1:'💈 ヘアショー テスト ›',c2:'📺 有料広告できます ›',inv:'<b>📦 在庫状況</b> すべて余裕あり',buy:'🛒 購入しに行く ›',f1:'🏦 創業ローン(初期負債)',f2:'└ 🏠 保証金(資産)',f3:'└ 🤝 権利金(支払済)',
+     won150:'150,000,000ウォン',won50:'50,000,000ウォン',sh:'🎟 オープン記念 初回来店割引',sub:'新規のお客様の割引率を選んでください・<b>60日目まで</b>適用',o1:'節約型',o2:'バランス型',o3:'攻め型',ef:'序盤の来客',
+     ft1:'📈 割引が大きいほど、オープン序盤のお客様が増えます',ft2:'📋 基本施術のみ割引・✂ カット・ブローは対象外',hint:'ひとつ選ぶと始まります'},
+   zh:{lDate:'日期',lTime:'时间',lRep:'口碑',lMoney:'资金',day:'📅 第1天',money:'💰 500万',title:'🏠 春纹 开业准备',pro:'📖 序章 · 再次打开的门',goal:'😊 迎接前10位顾客',
+     t1:'📈 营业额',t2:'👥 员工',t3:'🛒 采购',h1:'🏦 开业准备 · 启动资金',won5:'5,000,000韩元',h2:'第一天是周一 · 老板一人开始经营',dia:'💎 钻石',rep:'⭐ 口碑',
+     c1:'💈 发型秀测试 ›',c2:'📺 可投放付费广告 ›',inv:'<b>📦 库存</b> 全部充足',buy:'🛒 去采购 ›',f1:'🏦 创业贷款(初始负债)',f2:'└ 🏠 押金(资产)',f3:'└ 🤝 转让费(已支付)',
+     won150:'150,000,000韩元',won50:'50,000,000韩元',sh:'🎟 开业纪念 首次到店折扣',sub:'请选择新顾客折扣率 · <b>第60天前</b>有效',o1:'节约型',o2:'均衡型',o3:'激进型',ef:'前期客流',
+     ft1:'📈 折扣越大,开业初期顾客越多',ft2:'📋 仅基础项目打折 · ✂ 剪发、吹发除外',hint:'选择一个即可开始'},
+   vi:{lDate:'Ngày',lTime:'Giờ',lRep:'Uy tín',lMoney:'Vốn',day:'📅 Ngày 1',money:'💰 5 triệu',title:'🏠 Bomgyeol · Chuẩn bị khai trương',pro:'📖 Mở đầu · Cánh cửa mở lại',goal:'😊 Đón 10 vị khách đầu tiên',
+     t1:'📈 Doanh thu',t2:'👥 Nhân viên',t3:'🛒 Mua hàng',h1:'🏦 Chuẩn bị khai trương · Vốn ban đầu',won5:'5.000.000 won',h2:'Ngày đầu là thứ Hai · Chủ tiệm tự làm một mình',dia:'💎 Kim cương',rep:'⭐ Uy tín',
+     c1:'💈 Thử Hair Show ›',c2:'📺 Có thể chạy quảng cáo ›',inv:'<b>📦 Kho hàng</b> Tất cả đều đủ',buy:'🛒 Đi mua hàng ›',f1:'🏦 Khoản vay khởi nghiệp (nợ ban đầu)',f2:'└ 🏠 Tiền cọc (tài sản)',f3:'└ 🤝 Phí sang nhượng (đã trả)',
+     won150:'150.000.000 won',won50:'50.000.000 won',sh:'🎟 Giảm giá lần đầu mừng khai trương',sub:'Chọn mức giảm cho khách mới · áp dụng <b>đến ngày 60</b>',o1:'Tiết kiệm',o2:'Cân bằng',o3:'Mạnh tay',ef:'Khách ban đầu',
+     ft1:'📈 Giảm càng nhiều, khách những ngày đầu càng đông',ft2:'📋 Chỉ giảm dịch vụ cơ bản · ✂ Không áp dụng cắt & sấy',hint:'Chọn một mức để bắt đầu'}
+  };
+  const names = ['지금 화면 (비교용)', '1번 · 도트 RPG 창', '2번 · 캐주얼 모바일 게임', '3번 · 미용실 소품 (원래 샘플)', '3번 보완 · 가독성 높인 버전'];
   const box = document.getElementById('views'), tpl = document.getElementById('tpl');
-  for (let i = 0; i < 4; i++){ const d = document.createElement('div'); d.className = 'v t' + i; d.dataset.v = i; d.appendChild(tpl.content.cloneNode(true)); box.appendChild(d); }
+  for (let i = 0; i < 5; i++){ const d = document.createElement('div'); d.className = 'v ' + (i === 4 ? 't3 t3b' : 't' + i); d.dataset.v = i; d.appendChild(tpl.content.cloneNode(true)); box.appendChild(d); }
   // 3번은 영수증 TOTAL 줄을 쓰고, 나머지는 숨겨요
   document.querySelectorAll('.v:not(.t3) .rcpt').forEach(e => e.remove());
   const q = new URLSearchParams(location.search);
+  const setLang = l => {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-k]').forEach(e => { e.innerHTML = L[l][e.dataset.k] ?? L.ko[e.dataset.k]; });
+    document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  };
   const show = v => { document.querySelectorAll('.v').forEach(e => e.classList.toggle('on', e.dataset.v == v)); document.querySelectorAll('#pick button').forEach(b => b.classList.toggle('on', b.dataset.v == v)); document.getElementById('vname').textContent = names[v]; };
   document.querySelectorAll('#pick button').forEach(b => b.onclick = () => show(b.dataset.v));
+  document.querySelectorAll('#langs button').forEach(b => b.onclick = () => setLang(b.dataset.l));
   const tog = document.getElementById('shtog'); tog.onchange = () => box.classList.toggle('noSheet', !tog.checked);
   if (q.has('nosheet')) { tog.checked = false; box.classList.add('noSheet'); }
-  show(q.get('v') || 1);
+  setLang(q.get('lang') || 'ko');
+  show(q.get('v') || 4);
 })();
 </script>
 <script>
