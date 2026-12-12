@@ -3413,7 +3413,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "112단계 · 테스트 버전",
+  "m41.cvVer": "114단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3598,7 +3598,7 @@ function isMobileW(cw){
   const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   return cw <= 760 || (coarse && sw <= 900);
 }
-const FPS_CFG = { on: true, live: 30, idle: 15, drag: 60, wakeSec: 1.5, dprMax: 2 };   // 🔋 112단계: 발열 줄이기 (설명은 메인 루프 위)
+const FPS_CFG = { on: true, live: 60, idle: 15, drag: 60, wakeSec: 1.5, dprMax: 2 };   // 🔋 112단계: 발열 줄이기 (설명은 메인 루프 위) · 113단계: 영업 중 30 → 60 (30은 움직임이 지글거림 · 120Hz 폰도 60까지만)
 const sizeKey = cw => [inPlayNow() ? 1 : 0, Math.round(cw), isMobileW(cw), Math.min(FPS_CFG.dprMax, window.devicePixelRatio || 1), W, H, Math.round(mainH() / 8), Math.round(cv.clientWidth || 0)].join('|');
 function resize(){
   const cw = viewW();
@@ -9486,10 +9486,36 @@ function drawOverlays(){
 
 // 💳 50단계: 카운터 앞(손님 쪽)에 선 사람은 카운터 앞면보다 나중에 그려 가려지지 않게
 const payKey = (p, k) => PX.on && COUNTER.key && p.y >= COUNTER.cy + 0.6 && p.x >= COUNTER.cx - (COUNTER.flip ? 1.7 : 0.7) && p.x <= COUNTER.cx + (COUNTER.flip ? 1.7 : 2.7) ? Math.max(k, COUNTER.key + 0.02) : k;
+// 🔋 114단계: 발열 줄이기 — 바닥·벽·바깥 거리(drawRoom)는 한 번 그린 그림을 저장해 두고 그대로 붙여요 (그리는 일의 약 90%)
+//  · 화면 이동·확대 · 영업/정비 · 매장 단계·레벨 · 가구 · 화면 누름(구매 등)이 바뀌면 새로 그리고, 혹시 모를 변화도 1초마다 새로 그려요
+//  · 크리스털 벽등 반짝임은 1초에 6번 새로 그려요 · BG_CFG.on = false면 예전처럼 매번 그려요
+const BG_CFG = { on: true, refreshSec: 1, twinkle: 6 };
+let bgCv = null, bgKey = '', bgT = 0, bgSt = null;
+const BG_ST = ['font', 'textAlign', 'textBaseline', 'fillStyle', 'strokeStyle', 'lineWidth', 'globalAlpha', 'imageSmoothingEnabled', 'globalCompositeOperation', 'lineCap', 'lineJoin'];
+document.addEventListener('click', () => { bgKey = ''; }, true);
+document.addEventListener('pointerup', () => { bgKey = ''; }, true);
+function drawRoomCached(){
+  if (!BG_CFG.on) return drawRoom();
+  const k = [cv.width, cv.height, DPR, CAM.S, CAM.x0, CAM.y0, phase, stage, game.level, EXT.on ? 1 : 0, W, H, storeOf(), furniture.length,
+    typeof luxOn === 'function' && luxOn('sconce') && luxOn('crystal') ? Math.floor((now || 0) * BG_CFG.twinkle) : 0].join('|');
+  const t = performance.now();
+  if (bgCv && bgSt && k === bgKey && t - bgT < BG_CFG.refreshSec * 1000){
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'copy'; ctx.drawImage(bgCv, 0, 0); ctx.restore();
+    for (const p of BG_ST) ctx[p] = bgSt[p]; ctx.setLineDash(bgSt.dash); camXf();
+    return;
+  }
+  drawRoom();
+  bgSt = {}; for (const p of BG_ST) bgSt[p] = ctx[p]; bgSt.dash = ctx.getLineDash();
+  if (!bgCv) bgCv = document.createElement('canvas');
+  if (bgCv.width !== cv.width || bgCv.height !== cv.height){ bgCv.width = cv.width; bgCv.height = cv.height; }
+  const g = bgCv.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(cv, 0, 0);
+  bgKey = k; bgT = t;
+  camXf();
+}
 function render(){
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#f4f1e6'; ctx.fillRect(0, 0, cv.width, cv.height);   // 🔍 41단계: 축소 시 매장 밖 여백
   camClamp(); camXf();   // 🔍 41단계: 매장 전용 카메라(확대·이동) 적용
-  drawRoom();
+  drawRoomCached();   // 🔋 114단계
   const list = [];
   for (const f of furniture) list.push({ key: f.key, draw: f.draw });
   for (const s of staff) if (s.present) list.push({ key: payKey(s, s.x + s.y), draw: () => drawPerson(s) });
@@ -13012,7 +13038,7 @@ function maint40(){
 
 // ===== 메인 루프 =====
 let last = performance.now();
-// 🔋 112단계: 발열 줄이기 — 1초에 그리는 횟수 제한 (영업 중 30번 · 정비·메뉴·미니게임 뒤 15번 · 손님 끄는 중 60번 · 화면 만진 뒤 1.5초는 영업 속도) · 화면 선명도 최대 2배
+// 🔋 112단계: 발열 줄이기 — 1초에 그리는 횟수 제한 (영업 중 60번(113단계) · 정비·메뉴·미니게임 뒤 15번 · 손님 끄는 중 60번 · 화면 만진 뒤 1.5초는 영업 속도) · 화면 선명도 최대 2배
 let fpsLastDraw = -1e9, fpsWakeUntil = 0, frameDrew = true;
 ['pointerdown', 'pointermove', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, () => { fpsWakeUntil = performance.now() + FPS_CFG.wakeSec * 1000; }, { passive: true, capture: true }));
 function fpsTarget(t){
