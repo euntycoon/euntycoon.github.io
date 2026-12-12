@@ -10,6 +10,9 @@ def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 android {
     namespace = "io.github.euntycoon.salon"
     compileSdk = rootProject.ext.compileSdkVersion
+    buildFeatures {
+        resValues = true
+    }
     defaultConfig {
         applicationId "io.github.euntycoon.salon"
         minSdkVersion rootProject.ext.minSdkVersion

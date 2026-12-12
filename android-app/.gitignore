@@ -1,1 +1,4 @@
 node_modules/
+# 게임 파일은 빌드 때 prepare-web.sh 가 복사해 넣음 (원본은 저장소 루트 index.html · dev/index.html · fonts/)
+www/
+android/app/src/debug/assets/

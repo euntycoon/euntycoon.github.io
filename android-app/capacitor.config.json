@@ -2,10 +2,6 @@
   "appId": "io.github.euntycoon.salon",
   "appName": "미용실 타이쿤",
   "webDir": "www",
-  "server": {
-    "url": "https://euntycoon.github.io/",
-    "androidScheme": "https"
-  },
   "android": {
     "backgroundColor": "#fdf3e6"
   }

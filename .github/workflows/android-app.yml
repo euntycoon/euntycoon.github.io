@@ -1,5 +1,6 @@
 # 미용실 타이쿤 안드로이드 앱 자동 빌드 (Capacitor)
-#  - 시험판 APK (미용실 타이쿤 DEV · /dev/ 를 엶 · 테스트 광고): 매번 만들어 'Artifacts' 에 올림
+#  - 게임은 앱 안에 넣음 (prepare-web.sh · 출시판 = 루트 index.html · 시험판 = dev/index.html)
+#  - 시험판 APK (미용실 타이쿤 DEV · 작업본 · 테스트 광고): 매번 만들어 'Artifacts' 에 올림
 #  - 출시판 AAB (Play Console 업로드용 · 같은 서명 키): GitHub 비밀 설정에 서명 키가 있을 때만
 #    필요한 비밀: SIGN_KEYSTORE_B64 · SIGN_STORE_PASSWORD · SIGN_KEY_ALIAS · SIGN_KEY_PASSWORD
 #  - 손으로 돌릴 때(Actions › Run workflow) 버전 코드·버전 이름을 넣을 수 있음
@@ -9,6 +10,7 @@ on:
   push:
     paths:
       - 'android-app/**'
+      - 'dev/index.html'
       - '.github/workflows/android-app.yml'
   workflow_dispatch:
     inputs:
@@ -40,6 +42,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
+      - run: ./prepare-web.sh
       - run: npx cap sync android
       - name: 시험판 APK
         working-directory: android-app/android

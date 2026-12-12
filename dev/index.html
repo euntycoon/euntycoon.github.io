@@ -11181,8 +11181,8 @@ function showRewardAd(kind, onDone){
 }
 // 📱 107단계: 앱(Capacitor 포장) 안에서 열렸을 때만 진짜 AdMob 보상형 광고를 window.AdBridge로 연결 (웹·PWA에서는 아무 일도 안 함 → 지금처럼 AD_CFG.sim)
 //  · 광고 단위는 AdMob '다이아 보상' 하나를 모든 보상형 광고(매출 1.5배·헤어쇼·긴급 자금·💎)에 같이 씀
-//  · /dev/ 주소(시험판 앱 'DEV')에서는 구글 테스트 광고 (isTesting) — 본인 광고 클릭 금지 규칙 때문
-const ADMOB_CFG = { unit: 'ca-app-pub-6796987367182605/8307652150', testOnDev: true };
+//  · TEST_MODE(테스트 버전)인 동안은 구글 테스트 광고 (isTesting) — 본인 광고 클릭 금지 규칙 때문 · 출시 때 TEST_MODE = false 면 진짜 광고
+const ADMOB_CFG = { unit: 'ca-app-pub-6796987367182605/8307652150' };
 (function admobBridge(){
   const C = window.Capacitor, A = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.AdMob;
   if (!A || window.AdBridge) return;
@@ -11198,7 +11198,7 @@ const ADMOB_CFG = { unit: 'ca-app-pub-6796987367182605/8307652150', testOnDev: t
       on('onRewardedVideoAdDismissed', () => setTimeout(() => fin(got), 400)),
       on('onRewardedVideoAdFailedToShow', () => fin(false)),
     ]).then(init)
-      .then(() => A.prepareRewardVideoAd({ adId: ADMOB_CFG.unit, isTesting: ADMOB_CFG.testOnDev && /\/dev\//.test(location.pathname) }))
+      .then(() => A.prepareRewardVideoAd({ adId: ADMOB_CFG.unit, isTesting: !!TEST_MODE }))
       .then(() => A.showRewardVideoAd())
       .then(() => { got = true; })
       .catch(() => fin(false));
