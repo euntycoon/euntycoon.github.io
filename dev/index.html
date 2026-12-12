@@ -3413,7 +3413,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "111단계 · 테스트 버전",
+  "m41.cvVer": "112단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3598,7 +3598,8 @@ function isMobileW(cw){
   const coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   return cw <= 760 || (coarse && sw <= 900);
 }
-const sizeKey = cw => [inPlayNow() ? 1 : 0, Math.round(cw), isMobileW(cw), Math.min(3, window.devicePixelRatio || 1), W, H, Math.round(mainH() / 8), Math.round(cv.clientWidth || 0)].join('|');
+const FPS_CFG = { on: true, live: 30, idle: 15, drag: 60, wakeSec: 1.5, dprMax: 2 };   // 🔋 112단계: 발열 줄이기 (설명은 메인 루프 위)
+const sizeKey = cw => [inPlayNow() ? 1 : 0, Math.round(cw), isMobileW(cw), Math.min(FPS_CFG.dprMax, window.devicePixelRatio || 1), W, H, Math.round(mainH() / 8), Math.round(cv.clientWidth || 0)].join('|');
 function resize(){
   const cw = viewW();
   MOBILE = isMobileW(cw);
@@ -3620,7 +3621,7 @@ function resize(){
   CAM.z = Math.max(CAM.zMin, Math.min(CAM.zMax, CAM.z));
   US = MOBILE ? Math.max(1, Math.min(2, 11.5 / (12 * CAM.s0))) : 1;
   CAM.USref = MOBILE ? Math.max(1.2, Math.min(2, 11.5 / (12 * CAM.sRef))) : 1;
-  const d = Math.min(3, window.devicePixelRatio || 1); DPR = d;
+  const d = Math.min(FPS_CFG.dprMax, window.devicePixelRatio || 1); DPR = d;
   cv.width = Math.round(cssW * d); cv.height = Math.round(cssH * d);
   camClamp(); camXf();
   rsKey = sizeKey(cw);
@@ -13011,6 +13012,14 @@ function maint40(){
 
 // ===== 메인 루프 =====
 let last = performance.now();
+// 🔋 112단계: 발열 줄이기 — 1초에 그리는 횟수 제한 (영업 중 30번 · 정비·메뉴·미니게임 뒤 15번 · 손님 끄는 중 60번 · 화면 만진 뒤 1.5초는 영업 속도) · 화면 선명도 최대 2배
+let fpsLastDraw = -1e9, fpsWakeUntil = 0, frameDrew = true;
+['pointerdown', 'pointermove', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, () => { fpsWakeUntil = performance.now() + FPS_CFG.wakeSec * 1000; }, { passive: true, capture: true }));
+function fpsTarget(t){
+  if (typeof DRAG !== 'undefined' && DRAG) return FPS_CFG.drag;
+  if (!mgOpen() && (phase === 'open' || phase === 'closing')) return FPS_CFG.live;
+  return t < fpsWakeUntil ? FPS_CFG.live : FPS_CFG.idle;
+}
 
 // 🏠 36단계: 외관 보기 전환 (그리기 전용 · 영업은 그대로 진행)
 function setView(on){ EXT.on = !!on; const b = $('viewBtn'); if (b){ b.textContent = EXT.on ? T$("setView.1") : T$("setView.2"); b.classList.toggle('on', EXT.on); } }
@@ -13034,11 +13043,14 @@ $('earlyBtn').addEventListener('click', () => {
   syncEarly();
 });
 function loop(t){
-  const dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
+  const fpsGap = FPS_CFG.on ? 1000 / fpsTarget(t) : 0;   // 🔋 112단계
+  if (FPS_CFG.on && t - fpsLastDraw < fpsGap - 3){ frameDrew = false; requestAnimationFrame(loop); return; }
+  fpsLastDraw = t; frameDrew = true;
+  const dt = Math.min(Math.max(0.05, fpsGap * 1.5 / 1000), Math.max(0, (t - last) / 1000)); last = t;   // 영업 중은 예전처럼 최대 0.05초 · 느리게 그릴 땐 그만큼 넉넉히
   ensureSize();
   { const pl = phase === 'open' || phase === 'closing'; if (document.body.classList.contains('inPlay') !== pl) document.body.classList.toggle('inPlay', pl); }   // 61단계: 영업 중 하단 상황 중계(#msg) 숨김
   const autoFast = adAutoOn() && (phase === 'open' || phase === 'closing') ? Math.max(1, Math.round(AUTO_DAY.speed || 1)) : 1;   // ⏩ 91단계: 자동 영업 2배속 = 한 프레임에 영업을 2번 진행
-  if (!mgOpen() && !skipBusy && !coachHold()) for (let k = 0; k < autoFast; k++) update(dt);   // 🎮 40단계 · ⏭️ 61단계: 30일 스킵 진행 중엔 실시간 진행 멈춤: 미니게임 중엔 영업 시간 일시정지
+  if (!mgOpen() && !skipBusy && !coachHold()) for (let k = 0; k < autoFast; k++) { let r = dt; do { const st = Math.min(0.05, r); update(st); r -= st; } while (r > 1e-6); }   // 🎮 40단계 · ⏭️ 61단계: 30일 스킵 진행 중엔 실시간 진행 멈춤: 미니게임 중엔 영업 시간 일시정지
   render();
   syncFloatBtns();
   syncEarly();   // 🌙 80단계
@@ -14455,7 +14467,7 @@ mgFinish = function(score){
     const live = phase === 'open' || phase === 'closing';
     const k2 = live && !autoMode && (bossQ.list.length || bossQ.cur) ? (bossQ.list.length ? T$('acc.btn', [bossQ.list.length]) : T$('acc.btnCur')) : '';
     if (k2 !== key){ key = k2; b.textContent = k2; b.style.display = k2 ? 'block' : 'none'; }
-    if (!live || EXT.on) return;
+    if (!live || EXT.on || !frameDrew) return;   // 🔋 112단계: 게임을 새로 그린 프레임에만 덧그림
     const Q = autoMode ? [] : qAll(), R = customers.filter(rushOn);
     if (!Q.length && !R.length) return;
     const rect = cv.getBoundingClientRect(); if (!rect.width || !CAM.w || !CAM.h) return;
@@ -14892,7 +14904,7 @@ if (!CTRL_CFG.autoBtn){ modeBtn.style.display = 'none'; autoMode = false; }
 (() => {
   function overlay(){
     requestAnimationFrame(overlay);
-    if (!DRAG || !DRAG.moved || EXT.on) return;
+    if (!DRAG || !DRAG.moved || EXT.on || !frameDrew) return;   // 🔋 112단계
     const rect = cv.getBoundingClientRect(); if (!rect.width || !CAM.w || !CAM.h) return;
     const ex = DRAG.cx - rect.left, ey = DRAG.cy - rect.top, E = 38;
     const vx = ex < E ? 7 : ex > rect.width - E ? -7 : 0, vy = ey < E ? 7 : ey > rect.height - E ? -7 : 0;
