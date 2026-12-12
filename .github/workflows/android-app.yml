@@ -48,6 +48,13 @@ jobs:
       - name: 시험판 APK
         working-directory: android-app/android
         run: ./gradlew --no-daemon assembleDebug -PversionCode="$VCODE" -PversionName="$VNAME"
+      - name: 시험판에 게임이 들어갔는지 확인
+        working-directory: android-app/android/app/build/outputs/apk/debug
+        run: |
+          A=$(ls *.apk | head -1)
+          unzip -p "$A" assets/public/index.html | grep -o '"m41.cvVer": "[^"]*"' | head -1
+          echo "글꼴 파일 $(unzip -l "$A" | grep -c 'assets/public/fonts/.*woff2')개"
+          unzip -p "$A" assets/public/index.html | grep -q admobBridge && echo "광고 연결 코드 있음"
       - uses: actions/upload-artifact@v4
         with:
           name: salon-DEV-apk
