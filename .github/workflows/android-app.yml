@@ -1,0 +1,68 @@
+# 미용실 타이쿤 안드로이드 앱 자동 빌드 (Capacitor)
+#  - 시험판 APK (미용실 타이쿤 DEV · /dev/ 를 엶 · 테스트 광고): 매번 만들어 'Artifacts' 에 올림
+#  - 출시판 AAB (Play Console 업로드용 · 같은 서명 키): GitHub 비밀 설정에 서명 키가 있을 때만
+#    필요한 비밀: SIGN_KEYSTORE_B64 · SIGN_STORE_PASSWORD · SIGN_KEY_ALIAS · SIGN_KEY_PASSWORD
+#  - 손으로 돌릴 때(Actions › Run workflow) 버전 코드·버전 이름을 넣을 수 있음
+name: android-app
+
+on:
+  push:
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/android-app.yml'
+  workflow_dispatch:
+    inputs:
+      versionCode:
+        description: '버전 코드 (Play Console 에 올린 것보다 +1)'
+        required: false
+        default: '1'
+      versionName:
+        description: '버전 이름 (화면 표시용 · 예: 1.1)'
+        required: false
+        default: '1.0'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VCODE: ${{ inputs.versionCode || '1' }}
+      VNAME: ${{ inputs.versionName || '1.0' }}
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx cap sync android
+      - name: 시험판 APK
+        working-directory: android-app/android
+        run: ./gradlew --no-daemon assembleDebug -PversionCode="$VCODE" -PversionName="$VNAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: salon-DEV-apk
+          path: android-app/android/app/build/outputs/apk/debug/*.apk
+      - name: 출시판 AAB (서명 키가 있을 때만)
+        working-directory: android-app/android
+        env:
+          SIGN_KEYSTORE_B64: ${{ secrets.SIGN_KEYSTORE_B64 }}
+          SIGN_STORE_PASSWORD: ${{ secrets.SIGN_STORE_PASSWORD }}
+          SIGN_KEY_ALIAS: ${{ secrets.SIGN_KEY_ALIAS }}
+          SIGN_KEY_PASSWORD: ${{ secrets.SIGN_KEY_PASSWORD }}
+        run: |
+          if [ -z "$SIGN_KEYSTORE_B64" ]; then echo "서명 키 비밀이 없어 출시판은 건너뜀"; exit 0; fi
+          echo "$SIGN_KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          export SIGN_STORE_FILE="$RUNNER_TEMP/upload.keystore"
+          ./gradlew --no-daemon bundleRelease -PversionCode="$VCODE" -PversionName="$VNAME"
+          rm -f "$SIGN_STORE_FILE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: salon-release-aab
+          path: android-app/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: ignore

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- app_name 은 app/build.gradle 의 resValue 로 (출시판 '미용실 타이쿤' · 시험판 '미용실 타이쿤 DEV') -->
+    <string name="package_name">io.github.euntycoon.salon</string>
+    <string name="custom_url_scheme">io.github.euntycoon.salon</string>
+</resources>
