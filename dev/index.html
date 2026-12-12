@@ -3285,6 +3285,8 @@ Object.assign(I18N.dict.ko, {
   "m89.toastGot": "📺 오늘 광고 {$0}번! 보너스 💎{$1} (보유 💎{$2})",
   "m88.simAd": "📺 (테스트) 광고 시청 완료로 처리했어요",
   "m88.adFail": "📺 광고를 끝까지 보지 않아 보상이 없어요",
+  "m108.adLoading": "📺 광고를 불러오는 중이에요…",
+  "m108.adNoLoad": "📺 광고를 불러오지 못했어요 · 인터넷 연결을 확인하고 잠시 뒤 다시 눌러 주세요{$0}",
   "m88.dayBtn": "<div class=\"adDay\"><button class=\"btn adBtn\" data-ad=\"day\" {$1}>📺 광고 보고 오늘 매출 1.5배 <b>+{$0}</b></button></div>",
   "m88.dayGot": "<div class=\"adDay got\">📺 광고 보너스 <b>+{$0}</b> 받았어요 (오늘 매출 1.5배)</div>",
   "m88.dayMsg": "📺 광고 보너스 +{$0} · 보유 돈 {$1}",
@@ -3411,7 +3413,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "107단계 · 테스트 버전",
+  "m41.cvVer": "108단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3426,6 +3428,8 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m41.cvTitle": APP_TITLE_EN,
   "m42.cvEn": "Hair & Makeup Salon Sim",
   "m41.cvSub": "From a neighborhood shop to the top salon!",
+  "m108.adLoading": "📺 Loading the ad…",
+  "m108.adNoLoad": "📺 Couldn't load the ad · check your connection and try again in a moment{$0}",
   "m41.cvTap": "✂️ Tap to start",
   "m105.cvCap": "Bomgyeol Hair · Open today!",
   "m105.cvC1": "First guest",
@@ -11172,7 +11176,7 @@ function showRewardAd(kind, onDone){
   const B = window.AdBridge;
   if (B && typeof B.showRewarded === 'function'){
     adBusy = true;
-    try { B.showRewarded(kind, ok => { adBusy = false; if (ok){ adCount(kind); onDone(); } else toast(T$("m88.adFail")); }); }
+    try { B.showRewarded(kind, (ok, why) => { adBusy = false; if (ok){ adCount(kind); onDone(); } else toast(why && why.load ? T$("m108.adNoLoad", [TEST_MODE && why.code ? ' (' + why.code + ')' : '']) : T$("m88.adFail")); }); }   // 📱 108단계: 못 불러온 것과 끝까지 안 본 것을 다른 문구로
     catch (e) { adBusy = false; toast(T$("m88.adFail")); }
     return;
   }
@@ -11182,26 +11186,34 @@ function showRewardAd(kind, onDone){
 // 📱 107단계: 앱(Capacitor 포장) 안에서 열렸을 때만 진짜 AdMob 보상형 광고를 window.AdBridge로 연결 (웹·PWA에서는 아무 일도 안 함 → 지금처럼 AD_CFG.sim)
 //  · 광고 단위는 AdMob '다이아 보상' 하나를 모든 보상형 광고(매출 1.5배·헤어쇼·긴급 자금·💎)에 같이 씀
 //  · TEST_MODE(테스트 버전)인 동안은 구글 테스트 광고 (isTesting) — 본인 광고 클릭 금지 규칙 때문 · 출시 때 TEST_MODE = false 면 진짜 광고
-const ADMOB_CFG = { unit: 'ca-app-pub-6796987367182605/8307652150' };
+const ADMOB_CFG = { unit: 'ca-app-pub-6796987367182605/8307652150', loadSec: 15 };   // 108단계: 광고 불러오기 15초 넘으면 실패로
 (function admobBridge(){
   const C = window.Capacitor, A = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.AdMob;
   if (!A || window.AdBridge) return;
   let ready = null;
   const init = () => ready || (ready = Promise.resolve(A.initialize({})).catch(e => { ready = null; throw e; }));
   setTimeout(() => init().catch(() => {}), 1500);
+  // 📱 108단계: 비행기 모드 뒤 광고가 안 나오던 문제 — 불러오기에 시간 제한(ADMOB_CFG.loadSec) · 실패하면 한 번 더 시도 · 무슨 일이 있어도 버튼이 다시 눌리게(cb는 꼭 한 번)
+  const prep = () => A.prepareRewardVideoAd({ adId: ADMOB_CFG.unit, isTesting: !!TEST_MODE });
+  const withTime = p => new Promise((res, rej) => { const t = setTimeout(() => rej({ code: 'time' }), ADMOB_CFG.loadSec * 1000); Promise.resolve(p).then(v => { clearTimeout(t); res(v); }, e => { clearTimeout(t); rej(e); }); });
   window.AdBridge = { showRewarded(kind, cb){
-    let got = false, done = false, hs = [];
-    const fin = ok => { if (done) return; done = true; hs.forEach(h => { try { h.remove(); } catch (e) {} }); cb(ok); };
-    const on = (ev, f) => Promise.resolve(A.addListener(ev, f)).then(h => { hs.push(h); });
+    let got = false, done = false, shown = false, hs = [];
+    const fin = (ok, why) => { if (done) return; done = true; hs.forEach(h => { try { h.remove(); } catch (e) {} }); hs = []; cb(ok, why); };
+    const on = (ev, f) => Promise.resolve(A.addListener(ev, f)).then(h => { if (done) { try { h.remove(); } catch (e) {} } else hs.push(h); });
+    const loadFail = e => fin(false, { load: true, code: (e && e.code) || '' });
+    toast(T$("m108.adLoading"));
     Promise.all([
       on('onRewardedVideoAdReward', () => { got = true; }),
       on('onRewardedVideoAdDismissed', () => setTimeout(() => fin(got), 400)),
-      on('onRewardedVideoAdFailedToShow', () => fin(false)),
-    ]).then(init)
-      .then(() => A.prepareRewardVideoAd({ adId: ADMOB_CFG.unit, isTesting: !!TEST_MODE }))
-      .then(() => A.showRewardVideoAd())
-      .then(() => { got = true; })
-      .catch(() => fin(false));
+      on('onRewardedVideoAdFailedToShow', () => fin(false, { load: true, code: 'show' })),
+    ]).then(() => withTime(init()))
+      .then(() => withTime(prep()).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => withTime(prep()))))
+      .then(() => {
+        if (done) return;
+        shown = true;
+        return A.showRewardVideoAd().then(() => { got = true; }, () => setTimeout(() => fin(got), 400));
+      })
+      .catch(e => { if (!shown) { if (e && e.code === 'time') ready = null; loadFail(e); } else fin(got); });
   } };
 })();
 // ① 하루 마감 뒤 정비 화면: 오늘 총 매출의 50%를 보너스로 (= 1.5배) · 하루 1번 · 자동 영업인 날도 가능
