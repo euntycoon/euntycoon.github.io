@@ -47,7 +47,9 @@ jobs:
       - run: npx cap sync android
       - name: 시험판 APK
         working-directory: android-app/android
-        run: ./gradlew --no-daemon assembleDebug -PversionCode="$VCODE" -PversionName="$VNAME"
+        run: |
+          # 시험판은 빌드할 때마다 버전 코드가 오름(실행 번호) → 폰에서 '업데이트'로 깔림
+          ./gradlew --no-daemon assembleDebug -PversionCode="${{ github.run_number }}" -PversionName="dev-${{ github.run_number }}"
       - name: 시험판에 게임이 들어갔는지 확인
         working-directory: android-app/android/app/build/outputs/apk/debug
         run: |
@@ -55,9 +57,13 @@ jobs:
           unzip -p "$A" assets/public/index.html | grep -o '"m41.cvVer": "[^"]*"' | head -1
           echo "글꼴 파일 $(unzip -l "$A" | grep -c 'assets/public/fonts/.*woff2')개"
           unzip -p "$A" assets/public/index.html | grep -q admobBridge && echo "광고 연결 코드 있음"
+          # 파일 이름에 단계 번호를 붙임 (예: salon-DEV-109단계.apk) → 폰에서 어떤 걸 받았는지 바로 보이게
+          STEP=$(unzip -p "$A" assets/public/index.html | grep -o '"m41.cvVer": "[0-9]*' | head -1 | grep -o '[0-9]*$')
+          mv "$A" "salon-DEV-${STEP}단계.apk"
+          echo "STEP=$STEP" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
-          name: salon-DEV-apk
+          name: salon-DEV-${{ env.STEP }}단계
           path: android-app/android/app/build/outputs/apk/debug/*.apk
       - name: 출시판 AAB (서명 키가 있을 때만)
         working-directory: android-app/android
