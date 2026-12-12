@@ -41,6 +41,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
       - run: npm ci
       - run: ./prepare-web.sh
       - run: npx cap sync android
