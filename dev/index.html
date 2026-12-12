@@ -3413,7 +3413,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "109단계 · 테스트 버전",
+  "m41.cvVer": "110단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -8077,12 +8077,7 @@ function drawRoom(){
     for (let k = 0; k < 3; k++){ const t = iso(bx + 0.22 + k * 0.28, 0, 72); rr(t.x - 3, t.y - 6, 6, 10, 2, ['#f5f4f1', '#b7c7c2', '#c8a46a'][k]); }
   }
   // 💄 메이크업 거울은 70단계부터 메이크업실 방 벽에 (mkMirror · addMk)
-  // 사인
-  const s = iso(FLIP < 0 ? 10.6 : 5.3, 0, 118);   // 32단계: 샴푸실 벽 위
-  ctx.save(); ctx.translate(s.x, s.y); ctx.transform(1, FLIP < 0 ? -0.5 : 0.5, 0, 1, 0, 0);
-  rr(0, 0, 124, 28, 7, '#f8c9d6', '#e48aa5');
-  ctx.fillStyle = '#a8395f'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('✂ HAIR SALON', 10, 19);
-  ctx.restore();
+  // 🪧 110단계: 매장 안 벽 위 'HAIR SALON' 사선 간판 삭제 (매장 내부에 간판은 어색)
   // 창문 (우드 프레임)
   poly([iso(0, 1.6, 44), iso(0, 3.4, 44), iso(0, 3.4, 104), iso(0, 1.6, 104)], '#b88a5e');
   poly([iso(0, 1.68, 48), iso(0, 3.32, 48), iso(0, 3.32, 100), iso(0, 1.68, 100)], '#bcd9e6');
@@ -9940,6 +9935,7 @@ function pxWalls(){
     let k = seq[i % seq.length]; i++;
     const wTiles = (pxOk('w:' + k) ? pxImg['w:' + k].naturalWidth : 16) / 16;
     if (x + wTiles > W) k = '벽';
+    if (k === '장식 벽(시계·액자)' && x + wTiles > RX) k = '벽';   // 🕰️ 110단계: 왼쪽 방 줄(직원실 등) 벽에는 시계·액자를 걸지 않음 (캐비닛·냉장고 뒤에 가려 어색)
     const tiles = k === '벽' ? 1 : wTiles;
     const r = iso(x, 0);   // 오른쪽 끝 (x는 왼쪽으로 증가)
     pxDraw('w:' + k, r.x - tiles * PX.TS / 2, r.y, PX.TS / 16);
