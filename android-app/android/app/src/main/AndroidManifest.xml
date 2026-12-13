@@ -43,4 +43,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 광고 ID (AdMob 보상형 광고 · Play Console 광고 ID 선언 '예'와 맞춤) -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 </manifest>
