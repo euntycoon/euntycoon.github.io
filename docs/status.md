@@ -1,20 +1,20 @@
 # 미용실 타이쿤 · 현재 상태
 
-> 마지막 갱신: 2026-12-13 (**119단계 — 💵 영어 화면 금액을 달러로 (1달러 = 1,000원 · 금액 ÷1000)**)
+> 마지막 갱신: 2026-12-13 (**📦 119단계 배포 — 루트 `index.html`·`sw.js`(salon-v119) 업데이트 · 테스터 앱에 반영**)
 > 지난 기록(오래된 작업·결정 이유·시뮬레이션·끝낸 일)은 **`docs/status-history.md`** — 평소엔 읽지 않고 필요할 때만 검색.
 
 ## 최신 버전
 - **119단계 (도트 · 미용실 소품 테마 · 코르크 게시판 표지 · 앱 광고 연결 · 발열 줄이기 · 언어 설정 · 영어·일본어 번역)** — 작업본 **`dev/index.html`** · 단일 HTML · 약 1.9MB · 약 19,000줄 · 글꼴은 `fonts/` 폴더(고운돋움·푸어스토리 · 일본어용 요모기 3.9MB 추가 · 약 7.3MB · 쓰는 글자 조각만 받아요)
-- 배포본 루트 `index.html`은 아직 **73단계** (12/6 앱 업데이트판) — 74~119단계는 아직 테스터에게 안 나감
+- 배포본 루트 `index.html`은 **119단계** (12/13 업데이트) — 설치한 앱은 이 주소를 열어서 다음 실행 때 새 버전이 보임 · .aab 버전 코드 +1 업로드는 사용자 진행
 - 작업 방식 (12/8부터): Claude Code에서 `dev/index.html`을 고치고 커밋·푸시 → 폰에서 `https://euntycoon.github.io/dev/` 로 확인 · 자세한 순서는 `CLAUDE.md`
   - 예전(12/8까지): Claude 앱 채팅에서 아티팩트(https://claude.ai/artifact/SV66ymArT6udGjJGvAsoQU · slug `ce606fdb-99d4-410d-810b-4f81f92a0d89` · 마지막 버전 `1796736037-2bf2` = 80단계)를 고쳐 발행 · 아티팩트는 보관용으로 남겨 둠
 - 작업본 설정: `TEST_MODE = true`(1일 스킵·공사 건너뛰기 보임) · `SKIP30_CFG.on = false`(30일 스킵만 숨김) · `<head>`에 manifest·아이콘 링크 · `</body>` 앞에 `sw.js` 등록 (`dev/` 안에서는 상대 경로라 404 — 무시해도 됨) · `<title>` '미용실 타이쿤' · 표지 문구 `m41.cvVer`
 - ⚠️ `dev/`와 루트는 같은 주소라 같은 브라우저에서는 저장 데이터를 함께 씀 → 작업본은 새 게임이나 다른 브라우저로 확인
 
 ## 📦 앱 업데이트 (배포)
-- **GitHub 저장소(euntycoon.github.io) 파일**: `.well-known/`(폴더 · 건드리지 않기) · `.nojekyll` · `README.md` · `index.html`(73단계) · `manifest.webmanifest` · `sw.js` · `privacy.html` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` · `icon-maskable-192.png` · (12/8 추가) `CLAUDE.md` · `dev/index.html` · `docs/`
+- **GitHub 저장소(euntycoon.github.io) 파일**: `.well-known/`(폴더 · 건드리지 않기) · `.nojekyll` · `README.md` · `index.html`(119단계) · `manifest.webmanifest` · `sw.js` · `privacy.html` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` · `icon-maskable-192.png` · (12/8 추가) `CLAUDE.md` · `dev/index.html` · `docs/`
   - manifest: name·short_name '미용실 타이쿤' · id/start_url/scope `./` · standalone · portrait · 배경·테마 `#fdf3e6` · ko · 설명 '작은 동네 미용실을 키우는 미용실 경영 타이쿤 게임' · games/simulation
-  - sw.js: 네트워크 우선 + 오프라인 캐시 · 캐시 이름을 단계마다 올림 (12/6 `salon-v73` · 다음 업데이트 때 단계 번호로)
+  - sw.js: 네트워크 우선 + 오프라인 캐시 · 캐시 이름을 단계마다 올림 (12/13 `salon-v119` · 다음 업데이트 때 단계 번호로)
 - 아이콘 원본 보관: claude.ai 아티팩트 **미용실 타이쿤 업데이트 키트** (https://claude.ai/artifact/6J7Ltg8CcU1K51UdY6R2Ke) — `icon-src-80.png`(원본 도트 80×80) · `icon-maskable-src-100.png` · `preview.png` (배포용 PNG 4개는 저장소 루트에 이미 있음)
 - **사용자가 "업데이트해줘"라고 하면**: `CLAUDE.md` '배포' 순서 — 출시 전이면 게임설계서 16장 확인 → `dev/index.html`을 루트로 복사 · manifest·sw 링크 확인 · `sw.js` 캐시 이름 올리기 → 푸시 → 폰 확인 → PWABuilder로 같은 서명 키 · 버전 코드 +1 .aab → Play Console 테스트 트랙(트랙 일시중지 금지) → 아래 표 갱신
 
@@ -28,7 +28,7 @@
 ## 출시 진행
 | 항목 | 상태 |
 |---|---|
-| GitHub Pages (euntycoon.github.io) | **12/6 73단계 업데이트 완료** (파일 7개 덮어쓰기) · 74단계 이후는 아직 안 올림 · 12/8 Claude Code 이전 (`dev/` · `docs/` · `CLAUDE.md` 추가) |
+| GitHub Pages (euntycoon.github.io) | **12/13 119단계 업데이트 완료** (`index.html` · `sw.js` 캐시 `salon-v119` · 글꼴 `fonts/` 포함) · 12/6 73단계 업데이트 · 12/8 Claude Code 이전 (`dev/` · `docs/` · `CLAUDE.md` 추가) |
 | PWABuilder .aab · 서명 키 | 만들어 둠 (패키지 `io.github.euntycoon.salon`) · **12/6 같은 키로 버전 코드 +1 업데이트 완료** |
 | Play Console | 개인(비판매자) 계정 · 앱 설정과 스토어 등록정보 작성 완료 |
 | 비공개(폐쇄) 테스트 | 2026-11-27 승인 · 크몽 테스터로 14일 테스트 중 (**12/13쯤 종료 예상** · 테스터 설치 완료 11/28 밤 → 12명 옵트인 날짜 세기 11/29부터 · 12/10 콘솔 '11일 · 테스터 12명' · 12명 딱 맞아서 한 명도 빠지면 안 됨) · **12/6 새 버전(73단계) 업로드 완료** · 종료까지 테스터 12명 이상 옵트인 유지 · 트랙 일시중지 금지 |
