@@ -1,20 +1,20 @@
 # 미용실 타이쿤 · 현재 상태
 
-> 마지막 갱신: 2026-12-13 (**🎉 프로덕션 액세스 승인 — 프로덕션 트랙 열림 · 다음은 루트 배포 → 출시판 AAB → 프로덕션 단계적 출시**)
+> 마지막 갱신: 2026-12-13 (**📦 루트 배포 122단계 (`sw.js` `salon-v122`) · 프로덕션 승인 뒤 — 다음은 Play Console 준비 → 출시판 AAB → 프로덕션 단계적 출시**)
 > 지난 기록(오래된 작업·결정 이유·시뮬레이션·끝낸 일)은 **`docs/status-history.md`** — 평소엔 읽지 않고 필요할 때만 검색.
 
 ## 최신 버전
 - **122단계 (도트 · 미용실 소품 테마 · 코르크 게시판 표지 · 앱 광고 연결 · 발열 줄이기 · 언어 설정 · 영어·일본어 번역)** — 작업본 **`dev/index.html`** · 단일 HTML · 약 1.9MB · 약 19,000줄 · 글꼴은 `fonts/` 폴더(고운돋움·푸어스토리 · 일본어용 요모기 3.9MB 추가 · 약 7.3MB · 쓰는 글자 조각만 받아요)
-- 배포본 루트 `index.html`은 **119단계** (12/13 업데이트) — 설치한 앱은 이 주소를 열어서 다음 실행 때 새 버전이 보임 · .aab 버전 코드 +1 업로드는 사용자 진행
+- 배포본 루트 `index.html`은 **122단계** (12/13 업데이트 · 출시판 AAB는 이 파일로 만들어짐) — 설치한 앱은 이 주소를 열어서 다음 실행 때 새 버전이 보임 · .aab 버전 코드 +1 업로드는 사용자 진행
 - 작업 방식 (12/8부터): Claude Code에서 `dev/index.html`을 고치고 커밋·푸시 → 폰에서 `https://euntycoon.github.io/dev/` 로 확인 · 자세한 순서는 `CLAUDE.md`
   - 예전(12/8까지): Claude 앱 채팅에서 아티팩트(https://claude.ai/artifact/SV66ymArT6udGjJGvAsoQU · slug `ce606fdb-99d4-410d-810b-4f81f92a0d89` · 마지막 버전 `1796736037-2bf2` = 80단계)를 고쳐 발행 · 아티팩트는 보관용으로 남겨 둠
 - 작업본 설정: `TEST_MODE = true`(1일 스킵·공사 건너뛰기 보임) · `SKIP30_CFG.on = false`(30일 스킵만 숨김) · `<head>`에 manifest·아이콘 링크 · `</body>` 앞에 `sw.js` 등록 (`dev/` 안에서는 상대 경로라 404 — 무시해도 됨) · `<title>` '미용실 타이쿤' · 표지 문구 `m41.cvVer`
 - ⚠️ `dev/`와 루트는 같은 주소라 같은 브라우저에서는 저장 데이터를 함께 씀 → 작업본은 새 게임이나 다른 브라우저로 확인
 
 ## 📦 앱 업데이트 (배포)
-- **GitHub 저장소(euntycoon.github.io) 파일**: `.well-known/`(폴더 · 건드리지 않기) · `.nojekyll` · `README.md` · `index.html`(119단계) · `manifest.webmanifest` · `sw.js` · `privacy.html` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` · `icon-maskable-192.png` · (12/8 추가) `CLAUDE.md` · `dev/index.html` · `docs/`
+- **GitHub 저장소(euntycoon.github.io) 파일**: `.well-known/`(폴더 · 건드리지 않기) · `.nojekyll` · `README.md` · `index.html`(122단계) · `manifest.webmanifest` · `sw.js` · `privacy.html` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` · `icon-maskable-192.png` · (12/8 추가) `CLAUDE.md` · `dev/index.html` · `docs/`
   - manifest: name·short_name '미용실 타이쿤' · id/start_url/scope `./` · standalone · portrait · 배경·테마 `#fdf3e6` · ko · 설명 '작은 동네 미용실을 키우는 미용실 경영 타이쿤 게임' · games/simulation
-  - sw.js: 네트워크 우선 + 오프라인 캐시 · 캐시 이름을 단계마다 올림 (12/13 `salon-v119` · 다음 업데이트 때 단계 번호로)
+  - sw.js: 네트워크 우선 + 오프라인 캐시 · 캐시 이름을 단계마다 올림 (12/13 `salon-v122` · 다음 업데이트 때 단계 번호로)
 - 아이콘 원본 보관: claude.ai 아티팩트 **미용실 타이쿤 업데이트 키트** (https://claude.ai/artifact/6J7Ltg8CcU1K51UdY6R2Ke) — `icon-src-80.png`(원본 도트 80×80) · `icon-maskable-src-100.png` · `preview.png` (배포용 PNG 4개는 저장소 루트에 이미 있음)
 - **사용자가 "업데이트해줘"라고 하면**: `CLAUDE.md` '배포' 순서 — 출시 전이면 게임설계서 16장 확인 → `dev/index.html`을 루트로 복사 · manifest·sw 링크 확인 · `sw.js` 캐시 이름 올리기 → 푸시 → 폰 확인 → PWABuilder로 같은 서명 키 · 버전 코드 +1 .aab → Play Console 테스트 트랙(트랙 일시중지 금지) → 아래 표 갱신
 
@@ -28,7 +28,7 @@
 ## 출시 진행
 | 항목 | 상태 |
 |---|---|
-| GitHub Pages (euntycoon.github.io) | **12/13 119단계 업데이트 완료** (`index.html` · `sw.js` 캐시 `salon-v119` · 글꼴 `fonts/` 포함) · 12/6 73단계 업데이트 · 12/8 Claude Code 이전 (`dev/` · `docs/` · `CLAUDE.md` 추가) |
+| GitHub Pages (euntycoon.github.io) | **12/13 122단계 업데이트 완료** (`index.html` · `sw.js` 캐시 `salon-v122`) · 12/13 119단계 · 12/6 73단계 업데이트 · 12/8 Claude Code 이전 (`dev/` · `docs/` · `CLAUDE.md` 추가) |
 | PWABuilder .aab · 서명 키 | 만들어 둠 (패키지 `io.github.euntycoon.salon`) · **12/6 같은 키로 버전 코드 +1 업데이트 완료** |
 | Play Console | 개인(비판매자) 계정 · 앱 설정과 스토어 등록정보 작성 완료 |
 | 비공개(폐쇄) 테스트 | 2026-11-27 승인 · 크몽 테스터로 14일 테스트 중 (**12/13쯤 종료 예상** · 테스터 설치 완료 11/28 밤 → 12명 옵트인 날짜 세기 11/29부터 · 12/10 콘솔 '11일 · 테스터 12명' · 12명 딱 맞아서 한 명도 빠지면 안 됨) · **12/6 새 버전(73단계) 업로드 완료** · 종료까지 테스터 12명 이상 옵트인 유지 · 트랙 일시중지 금지 |
@@ -73,7 +73,7 @@
 - **(12/9) 광고**: 도메인은 사지 않고 **AdMob 보상형 광고(💎+5 · `onAdRewardDia()`)** 로 · 앱 포장을 PWABuilder(TWA) → **Capacitor**로 바꿔야 함(같은 패키지 이름·서명 키로 기존 등록에 업데이트) · `app-ads.txt`는 `euntycoon.github.io/app-ads.txt` · **비공개 테스트가 끝난 뒤(12/11 이후) · 정식 출시 전에 시작** · 웹 업데이트(74~85단계 배포)는 아직 안 함(사용자 결정)
 
 ## 다음 할 일
-- [ ] **🎉 프로덕션 액세스 승인 (12/13) → 정식 출시 준비** — 순서: ① 루트 배포('업데이트해줘' · 122단계) → ② Play Console 미리 준비(아래 ④) → ③ Actions에서 출시판 AAB(버전 코드 +1) → ④ 프로덕션 트랙 업로드 · **단계적 출시**(예: 20%) → 출시 심사(며칠) → ⑤ 공개 뒤 AdMob에 Play 스토어 앱 연결 · `AD_CFG` 실제 광고 ID 확인 · 비공개 테스트 트랙은 그대로 둬도 됨
+- [ ] **🎉 프로덕션 액세스 승인 (12/13) → 정식 출시 준비** — 순서: ① ~~루트 배포 122단계~~ ✅12/13 → ② Play Console 미리 준비(아래 ④) → ③ Actions에서 출시판 AAB(버전 코드 +1) → ④ 프로덕션 트랙 업로드 · **단계적 출시**(예: 20%) → 출시 심사(며칠) → ⑤ 공개 뒤 AdMob에 Play 스토어 앱 연결 · `AD_CFG` 실제 광고 ID 확인 · 비공개 테스트 트랙은 그대로 둬도 됨
 - [ ] (지난 기록) **📮 프로덕션 신청 결과 대기 (12/13 제출 → 12/13 승인)** · GitHub Actions 경고 2개(Node 20·setup-java v4 오래됨)는 지금 빌드엔 문제없음 — 나중에 고침
   - **기다리는 동안 꼭 지킬 것**: 비공개 테스트 트랙 일시중지·삭제 금지 · 테스터 빼지 않기 · 테스트 앱 그대로 두기 (심사 중에도 테스트 상태를 봄)
   - **기다리는 동안 할 일 (순서대로)**: ① ~~120단계 폰 확인~~ ✅ → 배포('업데이트해줘' · 122단계로) ② ~~노트북으로 서명 키 비밀 4개 넣기~~ ✅12/13 (Actions 실행 성공 · `salon-release-aab` 15.4MB 만들어짐 = 키·비밀번호 맞음 · 이때 버전 코드 1이라 업로드 금지) → ~~시험판 APK로 테스트 광고 확인~~ ✅12/13 사용자 확인 (DEV 120단계 · 테스트 광고 잘 나옴) ③ ~~16장 체크리스트 코드 작업~~ ✅121단계 (출시판 스위치 · 크레딧 · 도움말 · 표지) — 남은 것: 안 쓰는 코드 정리는 출시 뒤 · **출시판 AAB는 루트 배포(121단계 이후) 뒤에 만들기** ④ Play Console 미리 준비: 데이터 보안(광고 ID 수집) · '광고 포함' · 콘텐츠 등급·타깃 연령 다시 확인 · 스크린샷·그래픽 이미지 최신 화면으로 · 영어·일본어 스토어 설명(선택) ⑤ ~~`app-ads.txt` 올리기 · `privacy.html` 광고 문구~~ ✅12/13 (Play Console 스토어 설정 '웹사이트'를 `https://euntycoon.github.io`로 해야 AdMob이 찾음 · AdMob › 앱 › app-ads.txt에서 확인은 스토어 연결 뒤) ⑥ 테스터 저장이 새 앱(Capacitor)으로 안 이어지는 것 — 안내 문구 정하기
