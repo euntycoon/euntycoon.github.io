@@ -20,6 +20,8 @@ PWABuilder(TWA)를 대신하는 새 앱 포장. 진짜 AdMob 보상형 광고를
   - `salon-DEV-apk` — 시험판 APK (zip 안에 apk · 폰에 바로 설치)
   - `salon-release-aab` — 출시판 AAB (서명 키 비밀이 있을 때만 · Play Console 업로드용)
 - 출시판 만들 때: Actions › `android-app` › **Run workflow** → 버전 코드(Play Console에 올린 것 +1)·버전 이름 넣기
+  - 🚀 121단계: 출시판 AAB는 **Run workflow로 돌릴 때만** 만들어짐 (자동 실행은 시험판만) · `prepare-web.sh`가 출시판 복사본의 `RELEASE`를 true + 버전 이름으로 바꿈 → 테스트 기능·광고 흉내 꺼짐 · 진짜 광고 · 표지 'v버전'
+  - 그래서 **루트 `index.html`을 121단계 이후로 배포한 뒤** 만들어야 함 (스위치가 없으면 출시판 빌드가 실패 · 사고 방지)
 
 ## 서명 키 (GitHub 비밀 설정 · 저장소에 파일로 올리지 않기)
 저장소 › Settings › Secrets and variables › Actions › New repository secret

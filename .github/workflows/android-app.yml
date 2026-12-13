@@ -74,6 +74,9 @@ jobs:
           SIGN_KEY_PASSWORD: ${{ secrets.SIGN_KEY_PASSWORD }}
         run: |
           if [ -z "$SIGN_KEYSTORE_B64" ]; then echo "서명 키 비밀이 없어 출시판은 건너뜀"; exit 0; fi
+          # 🚀 121단계: 출시판은 손으로 돌릴 때(Run workflow)만 · 출시판 스위치가 켜졌는지 꼭 확인 (안 켜졌으면 실패 → 테스트 기능 켜진 채 올리는 사고 방지)
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then echo "자동 실행이라 출시판은 건너뜀 (Run workflow로 만들기)"; exit 0; fi
+          grep -q "const RELEASE = true, APP_VER = '" ../www/index.html || { echo "❌ 출시판 스위치가 꺼져 있어요 — 루트 index.html을 121단계 이후로 배포한 뒤 다시 만드세요"; exit 1; }
           echo "$SIGN_KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/upload.keystore"
           export SIGN_STORE_FILE="$RUNNER_TEMP/upload.keystore"
           ./gradlew --no-daemon bundleRelease -PversionCode="$VCODE" -PversionName="$VNAME"
