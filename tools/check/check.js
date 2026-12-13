@@ -12,13 +12,15 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(__dirname, 'out');
 const args = process.argv.slice(2);
-const opt = { file: 'dev/index.html', widths: [360, 412], days: 3, quick: false, shots: [] };
+const opt = { file: 'dev/index.html', widths: [360, 412], days: 3, quick: false, shots: [], lang: '', dpr: 1 };
 for (let i = 0; i < args.length; i++){
   const a = args[i];
   if (a === '--file') opt.file = args[++i];
   else if (a === '--widths') opt.widths = args[++i].split(',').map(Number).filter(Boolean);
   else if (a === '--days') opt.days = +args[++i];
   else if (a === '--quick') opt.quick = true;
+  else if (a === '--lang') opt.lang = args[++i];
+  else if (a === '--dpr') opt.dpr = +args[++i] || 1;
   else if (a === '--shot') opt.shots.push({ name: args[++i], code: args[++i] });
   else { console.log('모르는 옵션:', a); process.exit(2); }
 }
@@ -95,7 +97,8 @@ function watch(page, w, where){
 }
 
 async function newPage(browser, w, init){
-  const ctx = await browser.newContext({ viewport: { width: w, height: Math.round(w * 2.1) }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ko-KR' });
+  const ctx = await browser.newContext({ viewport: { width: w, height: Math.round(w * 2.1) }, deviceScaleFactor: opt.dpr, isMobile: true, hasTouch: true, locale: 'ko-KR' });
+  if (opt.lang) await ctx.addInitScript(l => { try { localStorage.setItem('salonLang', l); } catch (e) {} }, opt.lang);
   if (init) await ctx.addInitScript(init);
   return { ctx, page: await ctx.newPage() };
 }
