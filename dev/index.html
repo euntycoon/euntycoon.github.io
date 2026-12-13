@@ -608,6 +608,8 @@
   #setBtn{position:absolute;top:8px;left:58px;z-index:3;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border-radius:50%;background:rgba(255,250,243,.95);border:2px solid #8a7bd9;box-shadow:0 3px 0 #e2cdb3;font-size:16px;line-height:1;color:#4a3428;cursor:pointer}
   .setList{display:flex;flex-direction:column;gap:8px}
   .setList .btn{width:100%;min-height:46px;font-size:14px}
+  .setList .langRow{display:flex;gap:8px}
+  .setList .langRow .btn{flex:1;width:auto}
   .autoRow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}
   .autoRow .autoT{min-height:52px;font-size:12.5px;line-height:1.3;padding:4px;background:#ecdac5;border:2px solid #d9c3ab;color:#4a3428;text-shadow:none !important}   /* 109단계: 밝은 바탕에 흰 글씨 → 진한 갈색 */
   .autoRow .autoT.on{background:#def8f2;border-color:#8ff0c6}
@@ -2659,6 +2661,13 @@ const I18N = {
   "openSettings.6": "<div style=\"margin-top:6px;font-weight:bold\">🧍 손님 캐릭터</div>",
   "openSettings.7": "마네킹 손님 (테스트) · ON",
   "openSettings.8": "기존 손님 그림 · 마네킹 OFF",
+  "m115.lang": "🌐 언어 · Language",
+  "m115.langNow": "사용 중",
+  "m115.langLock": "언어는 정비 시간(영업 마감 뒤)에 바꿀 수 있어요",
+  "m115.langT": "🌐 언어 바꾸기",
+  "m115.langB": "<b>{$0}</b>(으)로 바꿀까요?<br>지금 게임을 저장하고 다시 불러와요.<br><small>아직 번역되지 않은 화면은 한국어로 보여요.</small>",
+  "m115.langOk": "바꾸기",
+  "m115.langNo": "취소",
   "ST_CAST.1": "순자 원장님",
   "ST_CAST.2": "미숙 할머니",
   "ST_CAST.3": "예린",
@@ -3413,7 +3422,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "114단계 · 테스트 버전",
+  "m41.cvVer": "115단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3436,8 +3445,19 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m105.cvC2": "Designer",
   "m105.cvC3": "Regular",
   "m105.cvGo": "▶ Open the salon",
-  "m41.cvVer": "Stage 42 · Test build",
+  "m41.cvVer": "Stage 115 · Test build",
+  "openSettings.1": "⚙️ Settings",
+  "m115.lang": "🌐 Language",
+  "m115.langNow": "In use",
+  "m115.langLock": "You can change the language during prep time (after closing)",
+  "m115.langT": "🌐 Change language",
+  "m115.langB": "Switch to <b>{$0}</b>?<br>The game saves and reloads.<br><small>Some screens are not translated yet and stay in Korean.</small>",
+  "m115.langOk": "Change",
+  "m115.langNo": "Cancel",
 });
+// 🌐 115단계: 설정에서 고른 언어 — 기기에 따로 기억 (게임 저장 데이터와 별개 · 저장 구조 변경 없음) · 사전이 있는 언어만 목록에 보여요
+const LANG_CFG = { key: 'salonLang', list: [['ko', '한국어'], ['en', 'English']] };
+try { const l = localStorage.getItem(LANG_CFG.key); if (l && I18N.dict[l]){ I18N.lang = l; document.documentElement.lang = l; } } catch (e) {}
 I18N.apply(document);
 </script>
 <script>
@@ -13284,16 +13304,43 @@ function openSettings(){
     T$("openSettings.2") +
     T$("openSettings.3") +
     T$("openSettings.4") +
+    langRowHtml() +
     saveRowHtml() +
     T$("openSettings.5") +
     `<div class="autoWrap">${autoRowHtml()}</div>` +
     T$("openSettings.6") +
     `<button class="btn" type="button" data-set="manne" style="background:${MANNE_CFG.on ? '#2f6b5e' : '#4a4652'}">${MANNE_CFG.on ? T$("openSettings.7") : T$("openSettings.8")}</button></div>`);
 }
+// 🌐 115단계: 언어 바꾸기 — 정비 시간에만 · 저장 → 새로고침 (화면 곳곳의 문구가 처음 켤 때 만들어지므로 다시 불러와야 다 바뀜)
+function langRowHtml(){
+  const lock = phase !== 'maintenance';
+  return `<div style="margin-top:6px;font-weight:bold">${T$("m115.lang")}</div><div class="langRow">` +
+    LANG_CFG.list.filter(([c]) => I18N.dict[c]).map(([c, n]) => c === I18N.lang
+      ? `<button class="btn" type="button" disabled style="background:#2f6b5e;opacity:1">✔ ${n} · ${T$("m115.langNow")}</button>`
+      : `<button class="btn" type="button" data-lang="${c}" ${lock ? 'disabled' : ''} style="background:#6fa3d6">${n}</button>`).join('') +
+    `</div>` + (lock ? `<small style="color:#8c7766">${T$("m115.langLock")}</small>` : '');
+}
+function langAsk(c){
+  const it = LANG_CFG.list.find(x => x[0] === c);
+  if (!it || c === I18N.lang || phase !== 'maintenance') return;
+  closeInfo();
+  setBox.innerHTML = `<h2>${T$("m115.langT")}</h2><div class="card"><div class="rdet keep">${T$("m115.langB", [it[1]])}</div></div>` +
+    `<div class="mfoot"><button class="btn" id="lgNo" type="button" style="background:#a38b78">${T$("m115.langNo")}</button><button class="btn goBtn" id="lgOk" type="button">${T$("m115.langOk")}</button></div>`;
+  setBg.style.display = 'flex';
+  $('lgNo').onclick = () => { setBg.style.display = 'none'; openSettings(); };
+  $('lgOk').onclick = () => {
+    setBg.style.display = 'none';
+    saveGame(true);   // 정비 중이면 지금 상태 저장 (저장할 수 없는 때는 마지막 저장본에서 이어져요)
+    try { localStorage.setItem(LANG_CFG.key, c); } catch (e) {}
+    svLock = true;    // 새로고침 직전 자동 저장이 방금 저장본을 덮지 않게
+    location.reload();
+  };
+}
 document.getElementById('setBtn').addEventListener('click', e => { e.preventDefault(); openSettings(); });
 infoBody.addEventListener('click', e => {
-  const b = e.target && e.target.closest ? e.target.closest('[data-set], [data-auto]') : null;
+  const b = e.target && e.target.closest ? e.target.closest('[data-set], [data-auto], [data-lang]') : null;
   if (!b) return;
+  if (b.dataset.lang){ langAsk(b.dataset.lang); return; }
   if (b.dataset.auto){ toggleAuto(b.dataset.auto); return; }
   if (b.dataset.set === 'manne'){ MANNE_CFG.on = !MANNE_CFG.on; try { localStorage.setItem('salonManne2', MANNE_CFG.on ? '1' : '0'); } catch (e) {} openSettings(); return; }
   if (b.dataset.set === 'save'){ saveGame(false); openSettings(); return; }
