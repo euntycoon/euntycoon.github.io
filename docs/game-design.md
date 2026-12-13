@@ -620,7 +620,7 @@
 - [ ] 바꿀 파일: `icon-512.png` · `icon-192.png` · maskable(동그랗게 잘려도 얼굴·가게·OPEN!이 남게 여백 확인) · `manifest.webmanifest` 아이콘 목록 · PWABuilder로 .aab 다시 만들 때 반영 · **Play Console 스토어 아이콘(512px)**도 같이 교체
 
 **크레딧** (12/11 사용자 결정 · 출시 전에 한 번에)
-- [ ] 설정 맨 아래에 '크레딧' 칸 만들기 — 글꼴: 고운돋움 (Gowun Dodum Project Authors) · 푸어스토리 (윤디자인) — SIL Open Font License 1.1 (`fonts/*/OFL.txt`) · 그 밖의 출처(사용자 Gemini 도트 그림 · 광고 SDK 오픈소스 라이선스 등)도 같이 정리 · 문구는 사전(`I18N.dict.ko`)에
+- [ ] 설정 맨 아래에 '크레딧' 칸 만들기 — 글꼴: 고운돋움 (Gowun Dodum Project Authors) · 푸어스토리 (윤디자인) · 요모기 (Yomogi Project Authors · 117단계 일본어용) — SIL Open Font License 1.1 (`fonts/*/OFL.txt`) · 그 밖의 출처(사용자 Gemini 도트 그림 · 광고 SDK 오픈소스 라이선스 등)도 같이 정리 · 문구는 사전(`I18N.dict.ko`)에
 
 **광고·연동**
 - [ ] 광고 SDK 연결 → 시청 완료 콜백에서 `onAdRewardDia()` 호출 · `AD_DIA.on` 켜기 (15. 결정 대기에서 정한 뒤)
@@ -701,3 +701,4 @@
 - **114단계 (12/12)**: 🔋 바닥·벽·바깥 거리 그림을 저장해 두고 붙이기 (`BG_CFG` · 바뀔 때 + 1초마다 새로 그림) · 규칙·수치 변화 없음
 - **115단계 (12/13)**: 🌐 설정에 언어 바꾸기 (한국어 · English · `LANG_CFG` · 정비 시간에만 · 저장 후 다시 불러옴 · 기기 키 `salonLang`) · 영어는 아직 일부만 · 규칙·수치 변화 없음
 - **116단계 (12/13)**: 🌐 영어 전체 번역 (`I18N.dict.en` 전체 · 금액 'won' · 시계 AM/PM · 날짜·숫자 형식 `LOC()` · 이름 로마자) · 규칙·수치 변화 없음
+- **117단계 (12/13)**: 🌐 일본어 전체 번역 (`I18N.dict.ja` · 설정 언어에 日本語 · 원장=店長 · 사장=オーナー · 금액 'ウォン'·'万/億' · 손글씨는 요모기 글꼴 `fonts/yomogi/` · 본문은 폰의 일본어 글꼴) · 규칙·수치 변화 없음

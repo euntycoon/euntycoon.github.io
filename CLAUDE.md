@@ -15,7 +15,7 @@
 | `docs/status-history.md` | 현재상태에서 옮긴 지난 기록 — 평소엔 읽지 않고, 옛 결정 이유를 찾을 때만 검색 |
 | `docs/pending-1207.md` · `docs/sim-78.md` | 결정대기·출시점검 메모 · 78단계 수동 시뮬레이션 결과 |
 | `docs/sim-81.md` · `tools/sim/` | 81단계 사람 손 시뮬레이션 결과 · 시뮬레이션 봇(다시 돌릴 때 사용 · 사용법은 그 폴더 README) |
-| `fonts/` | 화면 글꼴 (고운돋움 · 푸어스토리 · SIL OFL) — 게임이 `/fonts/…`로 읽음 · 지우지 않기 |
+| `fonts/` | 화면 글꼴 (고운돋움 · 푸어스토리 · 일본어용 요모기 · SIL OFL) — 게임이 `/fonts/…`로 읽음 · 지우지 않기 |
 | `samples/ui-style.html` | UI 스타일 샘플 (12/10~11 · 3번 보완 채택) |
 | `docs/sim-97.md` | 97단계 사람 손 시뮬레이션 3판 (광고·💎·후반 밸런스 검토) |
 | `tools/check/` | **점검 도구** — `node tools/check/check.js` 하나로 문법·화면 오류·주요 화면 캡처·자동 3일 (사용법은 그 폴더 README) |
