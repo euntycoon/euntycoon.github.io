@@ -1418,6 +1418,12 @@ body.thMemo{background-image:linear-gradient(var(--grid) 1px,transparent 1px),li
 .thMemo #cover.art > .cvMBoard{display:block !important;position:absolute;inset:8px;background-color:#c99a66;background-size:96px 96px;image-rendering:pixelated;box-shadow:inset 0 0 0 3px #5e3a22,inset 0 0 0 6px #a8774a}
 .thMemo #cover.art > .cvMemo{display:block !important;position:relative;width:390px;height:844px;flex:none;transform:scale(var(--cvk,1));color:#2a2430;animation:cmFade .6s ease-out both}
 @keyframes cmFade{0%{opacity:0}100%{opacity:1}}
+/* ✨ 123단계: 앱을 켜자마자 표지(갈색 판)로 덮어 두고, 그림·글꼴·크기가 다 준비되면 한 번에 나타나요 (게임 화면 번쩍임 · 표지 크기 튐 없애기) */
+#cover.wait > *{opacity:0 !important;animation:none !important}
+#cover.wait{transition:none}
+/* ✨ 123단계: 시작할 때 표지가 반투명하게 겹쳐 보이지 않게 — 게시판을 위로 걷어 올려요 (동작 줄이기 설정이면 빠르게 사라짐) */
+.thMemo #cover.out{opacity:1;transform:translateY(-104%);transition:transform .42s cubic-bezier(.55,0,.8,.3)}
+@media(prefers-reduced-motion:reduce){.thMemo #cover.out{opacity:0;transform:none;transition:opacity .15s}}
 .cvMemo > *{position:absolute}
 .cvMemo img,.cvMemo canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 .cvMemo .cmT{left:28px;right:28px;top:44px;height:170px;background:#fff6b8;transform:rotate(-2.5deg);box-shadow:2px 4px 0 rgba(60,30,10,.35);padding:22px 10px 0;text-align:center}
@@ -1448,7 +1454,7 @@ body.thMemo{background-image:linear-gradient(var(--grid) 1px,transparent 1px),li
 </style>
 </head>
 <body class="thMemo">
-<div id="cover" class="art" role="button" tabindex="0">
+<div id="cover" class="art on wait" role="button" tabindex="0">
   <i class="cvMBoard" aria-hidden="true"></i>
   <div class="cvMemo" aria-hidden="true">
     <div class="cmT"><h1 data-i18n="m41.cvTitle"></h1><br><span class="en" data-i18n="m42.cvEn"></span><i class="cmTape"></i></div>
@@ -3554,7 +3560,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "122단계 · 테스트 버전",
+  "m41.cvVer": "123단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3577,7 +3583,7 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m105.cvC2": "Designer",
   "m105.cvC3": "Regular",
   "m105.cvGo": "▶ Open the salon",
-  "m41.cvVer": "Stage 122 · Test build",
+  "m41.cvVer": "Stage 123 · Test build",
 });
 // 🌐 116단계: 영어 전체 번역 (같은 키 · 없는 키는 한국어로 표시) — 새 문구를 넣을 때 여기에도 영어를 같이 넣어 주세요
 Object.assign(I18N.dict.en, {
@@ -7612,7 +7618,7 @@ I18N.dict.ja = {
   "m105.cvC2": "デザイナー",
   "m105.cvC3": "常連のおばあちゃん",
   "m105.cvGo": "▶ 営業をはじめる",
-  "m41.cvVer": "122段階 · テスト版",
+  "m41.cvVer": "123段階 · テスト版",
   "m41.cutTo": "✂ 目標: {$0}",
   "m41.avg": "普通",
   "m41.avgUp": "普通以上",
@@ -17590,17 +17596,24 @@ function showCover(){
   $('cvBoss').src = BOSS_SRC.front;
   const ca = $('cvArtImg'); if (ca && !ca.src){ ca.src = PX.on ? ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? PX_POR.cover : COVER_ANIM) : 'data:image/webp;base64,' + COVER_ART_B64; $('cvArtBg').src = ca.src; }   // 🎬 42단계 표지 일러스트
   cv.classList.add('on');
+  // ✨ 123단계: 표지 글꼴이 준비되면(최대 1.2초) 그때 한 번에 보여 줘요
+  { let shown = false; const reveal = () => { if (shown) return; shown = true; requestAnimationFrame(() => cv.classList.remove('wait')); };
+    try { const h = document.querySelector('#cover .cmT h1'), tx = (cv.textContent || '').replace(/\s+/g, '');
+      Promise.all([h ? document.fonts.load(getComputedStyle(h).font, h.textContent || 'A') : 0, document.fonts.load("16px 'Gowun Dodum'", tx || 'A')])
+        .then(() => document.fonts.ready).then(reveal, reveal); } catch (e) { reveal(); }
+    setTimeout(reveal, 1200); }
   const go = () => {
-    if (done) return; done = true;
-    cv.classList.add('out');
-    setTimeout(() => { cv.classList.remove('on', 'out'); bootGame(); }, 450);
+    if (done || cv.classList.contains('wait')) return; done = true;
+    bootGame();   // ✨ 123단계: 뒤 화면(이어하기 창 등)을 먼저 다 만들어 두고 표지를 걷어요 — 겹쳐 비치는 것 없애기
+    requestAnimationFrame(() => cv.classList.add('out'));
+    setTimeout(() => cv.classList.remove('on', 'out'), 500);
   };
   cv.addEventListener('click', go);
   cv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
 }
 setTimeout(() => {
   let flag = null; try { flag = sessionStorage.getItem(SAVE_CFG.flag); } catch (e) {}
-  if (flag) bootGame(); else showCover();
+  if (flag){ $('cover').classList.remove('on', 'wait'); bootGame(); } else showCover();
 }, 0);   // 💾 38단계: 저장 데이터가 있으면 이어하기 · 없으면 📖 35단계: 원장 이름 → 프롤로그 → 첫방문 할인 선택
 // ===== 28단계: 출시 버전 UI — 줄글 설명은 (i) 아이콘 + 설명 팝업으로 정리 (게임 로직과 무관한 표시 전용 모듈) =====
 const INFO_CFG = { min: 24, digitMax: 0.13 };   // 34단계: 34 → 24자 (화면 설명 더 줄임)   // 이 길이(글자) 이상 · 숫자 비율이 낮은 안내 문구만 (i)로 접어요 (수치·상태 정보는 그대로 노출)
