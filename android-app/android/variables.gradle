@@ -10,6 +10,8 @@ ext {
     coreSplashScreenVersion = '1.2.0'
     androidxWebkitVersion = '1.17.1'
     androidxWindowVersion = '1.5.1'
+    // 출시판 시작 크래시(WorkDatabase) 대책: 광고 SDK가 끌어오는 WorkManager를 새 버전으로 고정 (더 높은 게 오면 그게 쓰임)
+    androidxWorkVersion = '2.10.1'
     junitVersion = '4.13.2'
     androidxJunitVersion = '1.3.0'
     androidxEspressoCoreVersion = '3.7.0'
