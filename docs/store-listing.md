@@ -59,3 +59,129 @@
 ■ 안내
 · 광고는 원할 때만 보는 보상형 광고예요 (다이아, 하루 매출 보너스 등)
 · 게임 기록은 기기 안에 저장돼요. 앱을 지우면 기록이 사라질 수 있어요
+
+---
+
+# 🇺🇸 English (en-US) — 12/14
+
+## App name
+K-Beauty Salon Tycoon
+
+## Short description
+Grow a cozy neighborhood hair salon into a total K-beauty salon! Pixel tycoon
+
+## Full description
+
+✂️ You spent 10 years cutting hair at a big salon in Cheongdam, Seoul.
+Now you've taken over 'Bomgyeol', the little neighborhood salon where you first learned to cut.
+Build a salon that looks at every guest's heart before their hair!
+
+■ A salon you run with your own hands
+· Tap guests to consult, then drag them to the shampoo station, styling chair or waiting seat
+· Cuts, blow-dries, treatments, down perms, coloring, perms, digital perms and bleaching — step by step
+· Nail the cut timing and color-mixing mini games to delight your guests
+· One business day takes just 3 minutes — perfect for quick sessions
+
+■ From neighborhood shop to total beauty salon
+· Move and expand: neighborhood salon → popular salon → premium salon → total beauty salon
+· Add more chairs and stations, then open a makeup room, nail room and pedi spa
+· Take on wedding makeup and photo studio partner guests
+
+■ Your team
+· Interview and hire designers, interns and a manager
+· Interns train to become designers, and designers can study abroad
+· Take care of stamina, days off, pay, incentives and salary talks
+· Boost team spirit with a company retreat twice a year
+
+■ Guests and reputation
+· Regulars come back when it's time for their next cut
+· Daily guest reviews and your salon's star rating
+· VIPs and picky guests — more variety as your salon levels up
+· Serve drinks and snacks to keep waiting guests happy
+
+■ Social media and hair shows
+· Post photos, before & after shorts and events to gain followers and guests
+· Every 7 days, take the stage at the hair show: pick hair, color and outfits to match the theme
+
+■ Real salon management
+· Monthly settlement: rent, payroll, stock and loan repayments
+· Raise or lower your menu price tier to balance guests and sales
+· Warnings before your month-end gets risky
+
+■ The story of Bomgyeol
+· A chapter-by-chapter story with Boss Sunja, Grandma Misuk, your staff and your guests
+· Reach story goals to earn rewards
+· All the way to the day Bomgyeol takes the stage!
+
+■ Recommended for
+· Fans of pixel-art management and tycoon games
+· Anyone interested in hair salons and K-beauty
+· Players who like a few relaxing minutes a day and long-term growth
+
+■ Notes
+· Ads are optional rewarded ads you choose to watch (diamonds, daily sales bonus, etc.)
+· Your progress is saved on your device. Deleting the app may erase your progress
+· Supports Korean, English and Japanese
+
+---
+
+# 🇯🇵 日本語 (ja-JP) — 12/14
+
+## アプリ名
+美容室タイクーン
+
+## 簡単な説明
+町の小さな美容室を最高のトータルビューティーサロンへ！ドット絵の美容室経営ゲーム
+
+## 詳しい説明
+
+✂️ ソウル・清潭(チョンダム)の大型サロンで10年間ハサミを握ってきたあなた。
+初めてハサミを教わった町の美容室「ポムギョル」を受け継ぎ、ついに店長になりました。
+お客さん一人ひとりの、髪より先に心を見る美容室をつくりましょう！
+
+■ 自分の手で動かす美容室
+· お客さんをタップしてカウンセリング、長押しでシャンプー台・施術席・補助待合席へ移動
+· カット・ブロー・クリニック・ダウンパーマ・カラー・パーマ・デジタルパーマ・ブリーチまで、工程がひとつずつ進みます
+· カットのタイミング、カラーミックスのミニゲームで満足度アップ
+· 1日の営業はたったの3分！すきま時間に遊べます
+
+■ 町の美容室からトータルビューティーサロンへ
+· 町の美容室 → 人気美容室 → プレミアムサロン → トータルビューティーサロンへ移転・拡張
+· 施術席・シャンプー台・クリニック台を増やし、メイクルーム・ネイルルーム・ペディスパもオープン
+· ウェディングメイクや写真館の提携のお客さんも迎えましょう
+
+■ 一緒に働く仲間
+· デザイナー・インターン・マネージャーを面接して採用
+· インターンは研修を受けてデザイナーに、デザイナーは海外研修へ
+· 体力や休み、給料・インセンティブ、年俸交渉まで気を配りましょう
+· 年2回の社員旅行でチームの雰囲気もアップ
+
+■ お客さんと評判
+· 常連さんは髪を整える時期になるとまた来てくれます
+· 毎日のお客さんレビューとポムギョルの評価
+· VIPや手ごわいお客さんも！レベルが上がるほどお客さんも多彩に
+· ドリンクやおやつで待っているお客さんをなだめましょう
+
+■ SNSとヘアショー
+· 写真・ビフォーアフターのショート動画・イベントを投稿してフォロワーを集めるとお客さんが増えます
+· 7日ごとに開かれるヘアショーで、テーマに合うヘア・カラー・衣装を選んでランウェイへ
+
+■ 本物のお店のような経営
+· 毎月の月末精算 — 家賃・給料・在庫・ローン返済
+· メニュー表の価格ランクを上げ下げして、お客さんの数と売上のバランスをとります
+· 危ないときは月末精算の警告で事前にお知らせ
+
+■ ポムギョルの物語
+· スンジャ店長、ミスクおばあちゃん、スタッフやお客さんと紡ぐ章ごとのストーリー
+· 物語の目標を達成すると報酬がもらえます
+· ポムギョルの名前でステージに立つその日まで！
+
+■ こんな方におすすめ
+· ドット絵の経営・タイクーンゲームが好きな方
+· 美容室の仕事やK-ビューティーに興味がある方
+· 1日数分ずつ気軽に、長く育てるゲームを探している方
+
+■ ご案内
+· 広告は見たいときだけ見るリワード広告です(ダイヤ、1日の売上ボーナスなど)
+· ゲームの記録は端末に保存されます。アプリを削除すると記録が消えることがあります
+· 韓国語・英語・日本語に対応
