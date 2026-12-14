@@ -223,7 +223,8 @@ window.BOT = (() => {
     // 4.7장: 창업 대출 중도상환
     const S = game.story; const cur = S && S.active && CH[S.ch] ? CH[S.ch].id : '';
     if (cur === 'ch4c' || (stage >= STAGES.length - 1 && day % 30 === 15)){
-      const r3 = monthRisk(0); const spare = r3 ? r3.end - 8000000 : 0;
+      const r3 = monthRisk(0); let spare = r3 ? r3.end - 8000000 : 0;
+      if (typeof repaySafe === 'function'){ const RS = repaySafe(); spare = RS ? RS.amt : 0; }   // 129단계: 게임이 알려 주는 안전 금액만큼
       if (spare > 1000000 && debtP() > 0){ debtRepay(Math.floor(Math.min(spare, debtP()) / 10000) * 10000); }
     }
   }
@@ -292,6 +293,7 @@ window.BOT = (() => {
   }
   function snsAdBot(){
     if (!P.snsAd || typeof snsAdGo === 'undefined' || snsAdWait()) return;
+    if (P.snsAdObey !== false && typeof snsAdUseless === 'function' && snsAdUseless()) return;   // 128단계: '평판 충분' 안내를 보면 멈춤
     const t = snsAdTier(); if (game.money < t.cost * 3 || !riskOk(t.cost)) return;
     snsAdGo(); ST.snsAd++;
   }
