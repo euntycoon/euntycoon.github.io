@@ -1,7 +1,7 @@
 // 미용실 타이쿤 서비스 워커
 // 123단계: 저장해 둔 사본으로 바로 켜고(빈 화면 줄이기), 새 버전은 뒤에서 받아 두었다가 다음 실행 때 보여 줘요
 //  - /dev/ (작업본)은 확인용이라 예전처럼 늘 최신을 먼저 받아요
-const CACHE = 'salon-v125';
+const CACHE = 'salon-v127';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

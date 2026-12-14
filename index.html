@@ -340,6 +340,9 @@
   details.card>summary::after{content:'▾';color:#8c7766;font-size:22px;line-height:1;padding:0 2px;transition:transform .15s}   /* 68단계: 13 → 22px */
   details.card[open]>summary::after{transform:rotate(180deg)}
   details.card[open]>summary{margin-bottom:6px}
+  details.rdet.fold>summary{cursor:pointer}   /* 126단계: 지각 기록 접기 */
+  .amtFlash{animation:amtF .7s}@keyframes amtF{0%{background:#ffe08a}100%{}}   /* 126단계: 금액 버튼 → 입력칸 반짝 */
+  .bankRow .btn.amtClr{padding:6px 8px;background:#b9a48f;box-shadow:0 3px 0 #7d6a58}
   /* 🎟️ 33단계: 첫방문 할인 선택 */
   .fvGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
   /* 🎟️ 38단계: 첫방문 할인 버튼 시인성 — 밝은 카드 + 진한 테두리·글자로 대비 강화 */
@@ -2242,7 +2245,7 @@ const I18N = {
   "debtRepayHtml.3": "📈 금리 <b>{$0}</b> · 다음 달 원리금 <b class=\"neg\">{$1}</b> <span class=\"use\">(원금 {$2} + 이자 {$3} · {$4}회 남음)</span> · 📊 신용 {$5}<br>",
   "debtRepayHtml.4": "<span style=\"font-size:11.5px;color:#8c7766\">원리금(원금+이자)은 매달 월말 정산에서 자동 납부(운영비 지급 후 남은 돈) · 추가로 원금을 미리 갚으면 남은 기간 월 상환액이 줄어요 · 원금 {$0}원 상환마다 신용 +{$1} (한 달 최대 +{$2})</span></div>",
   "debtRepayHtml.5": "<div class=\"bankGrid dp\">{$0}<button class=\"btn\" data-{$1}=\"{$2}\" {$3}>가능 전액<br><small>{$4}</small></button></div>",
-  "debtRepayHtml.6": "<div class=\"bankRow\"><input type=\"number\" id=\"{$0}Amt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"직접 입력 (만 원 단위)\"><button class=\"btn\" data-{$1}in=\"1\" style=\"background:#a8644a;box-shadow:0 3px 0 #5a3020\" {$2}>원금 상환</button></div>",
+  "debtRepayHtml.6": "<div class=\"bankRow\"><input type=\"number\" id=\"{$0}Amt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"직접 입력 (만 원 단위)\">{$3}<button class=\"btn\" data-{$1}in=\"1\" style=\"background:#a8644a;box-shadow:0 3px 0 #5a3020\" {$2}>원금 상환</button></div>",
   "debtRepayHtml.7": "<div class=\"rdet\">🎉 창업 대출을 모두 갚았어요!</div>",
   "renderSetRepay.1": "<div class=\"sec\">🏦 창업 대출 원금 상환 <span>보유 {$0}</span></div>",
   "gameOver.1": "<div class=\"over\">💥</div><h2 style=\"text-align:center\">파산했습니다…</h2>",
@@ -2557,8 +2560,8 @@ const I18N = {
   "fineCard.5": "직원 없음",
   "fineCard.6": "최소 메뉴 기준 사장님 부담 예상",
   "fineCard.7": "<div class=\"use\" style=\"margin-top:6px\">🍽️ 회식 메뉴는 분기 회식이 열리는 월말 정산 때 고를 수 있어요.</div>",
-  "fineCard.8": "<div class=\"rdet\" style=\"margin-top:6px\">🧾 <b>직원별 누적 지각</b><br>{$0}</div>",
-  "fineCard.9": "<div class=\"rdet\" style=\"margin-top:6px\">📜 <b>최근 지각 기록</b><br>{$0}</div>",
+  "fineCard.8": "<details class=\"rdet fold\" data-fold=\"lateWho\"{$1} style=\"margin-top:6px\"><summary>🧾 <b>직원별 누적 지각</b></summary>{$0}</details>",
+  "fineCard.9": "<details class=\"rdet fold\" data-fold=\"lateLog\"{$1} style=\"margin-top:6px\"><summary>📜 <b>최근 지각 기록</b></summary>{$0}</details>",
   "fineCard.10": "<div class=\"use\" style=\"margin-top:6px\">지각 1분당 {$0} 벌금이 쌓여 분기마다 회식비로 써요(인당 {$1}~). 모자란 돈은 사장님이 내고, 회식에 온 직원은 체력이 회복돼요.</div>",
   "capTxt.1": "<span class=\"pr\">🔒 💄 메이크업실 오픈 후 {$0} 가능</span>",
   "capTxt.2": "설치",
@@ -2740,7 +2743,7 @@ const I18N = {
   "renderBank.9": "<tr><td style=\"color:{$0};font-weight:bold\">{$1}</td><td>{$2}+</td><td>x{$3}</td><td>{$4}{$5}%p</td></tr>",
   "renderBank.10": "<div class=\"sec\">💵 대출 받기 <span>(남은 한도 {$0})</span></div>",
   "renderBank.11": "<div class=\"bankGrid\">{$0}<button class=\"btn\" data-borrow=\"{$1}\" {$2}>전액<br><small>{$3}</small></button><button class=\"btn\" data-bfocus=\"1\" style=\"background:#c4a78e;box-shadow:0 3px 0 #e2cdb3\">✏️ 직접입력</button></div>",
-  "renderBank.12": "<div class=\"bankRow\"><input type=\"number\" id=\"bankAmt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"직접 입력 (만 원 단위)\"><button class=\"btn\" id=\"bankBorrowIn\" style=\"background:#3a7a5a;box-shadow:0 3px 0 #1d4a33\" {$0}>대출</button><button class=\"btn\" id=\"bankRepayIn\" style=\"background:#4f86c9;box-shadow:0 3px 0 #27507f\" {$1}>상환</button></div>",
+  "renderBank.12": "<div class=\"bankRow\"><input type=\"number\" id=\"bankAmt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"직접 입력 (만 원 단위)\">{$2}<button class=\"btn\" id=\"bankBorrowIn\" style=\"background:#3a7a5a;box-shadow:0 3px 0 #1d4a33\" {$0}>대출</button><button class=\"btn\" id=\"bankRepayIn\" style=\"background:#4f86c9;box-shadow:0 3px 0 #27507f\" {$1}>상환</button></div>",
   "renderBank.13": "<div class=\"sec\">↩️ 은행 대출 상환 <span>(상환 가능 {$0})</span></div>",
   "renderBank.14": "<div class=\"bankGrid rp\">{$0}<button class=\"btn\" data-repay=\"{$1}\" {$2}>전액<br><small>{$3}</small></button><button class=\"btn\" data-bfocus=\"1\" style=\"background:#c4a78e;box-shadow:0 3px 0 #e2cdb3\">✏️ 직접입력</button></div>",
   "renderBank.15": "<div class=\"use\" style=\"margin:-4px 0 10px\">💡 정산 비상 대출(마이너스 잔액)은 매출이 들어오면 자동으로 메워져요.</div>",
@@ -2805,6 +2808,9 @@ const I18N = {
   "m115.langOk": "바꾸기",
   "m115.langNo": "취소",
   "m121.credit": "<details class=\"credit\" style=\"margin-top:10px;font-size:12px;color:#6b5a4c\"><summary style=\"font-weight:bold;cursor:pointer\">📜 크레딧</summary><div style=\"margin-top:4px;line-height:1.6\"><b>글꼴</b> · SIL Open Font License 1.1<br>· 고운돋움 — © The Gowun Dodum Project Authors<br>· 푸어스토리 — © YoonDesign Inc.<br>· 요모기 — © The Yomogi Project Authors<br><b>앱 · 광고</b><br>· Capacitor (MIT License)<br>· @capacitor-community/admob (MIT License)<br>· Google AdMob<br><b>그림</b><br>· 게임 속 도트 그림은 직접 그리거나 만든 그림이에요</div></details>",
+  "m126.clr": "초기화",
+  "m126.rpHint": "<div class=\"use\" style=\"margin:-4px 0 4px\">💡 금액 버튼은 아래 입력칸에 더해져요 → <b>원금 상환</b>을 눌러야 갚아요</div>",
+  "m126.bkHint": "<div class=\"use\" style=\"margin:-4px 0 10px\">💡 금액 버튼은 위 입력칸에 더해져요 → <b>상환</b>을 눌러야 갚아요</div>",
   "m116.trend": "트렌드",
   "ST_CAST.1": "순자 원장님",
   "ST_CAST.2": "미숙 할머니",
@@ -3560,7 +3566,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "125단계 · 테스트 버전",
+  "m41.cvVer": "127단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3583,7 +3589,7 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m105.cvC2": "Designer",
   "m105.cvC3": "Regular",
   "m105.cvGo": "▶ Open the salon",
-  "m41.cvVer": "Stage 125 · Test build",
+  "m41.cvVer": "Stage 127 · Test build",
 });
 // 🌐 116단계: 영어 전체 번역 (같은 키 · 없는 키는 한국어로 표시) — 새 문구를 넣을 때 여기에도 영어를 같이 넣어 주세요
 Object.assign(I18N.dict.en, {
@@ -4210,7 +4216,7 @@ Object.assign(I18N.dict.en, {
   "debtRepayHtml.3": "📈 Rate <b>{$0}</b> · next payment <b class=\"neg\">{$1}</b> <span class=\"use\">(principal {$2} + interest {$3} · {$4} left)</span> · 📊 credit {$5}<br>",
   "debtRepayHtml.4": "<span style=\"font-size:11.5px;color:#8c7766\">Payments (principal + interest) are made automatically at month-end (from what's left after operating costs) · paying extra principal early lowers the monthly payment · credit +{$1} per {$0} repaid (max +{$2} a month)</span></div>",
   "debtRepayHtml.5": "<div class=\"bankGrid dp\">{$0}<button class=\"btn\" data-{$1}=\"{$2}\" {$3}>All I can<br><small>{$4}</small></button></div>",
-  "debtRepayHtml.6": "<div class=\"bankRow\"><input type=\"number\" id=\"{$0}Amt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"Amount ($)\"><button class=\"btn\" data-{$1}in=\"1\" style=\"background:#a8644a;box-shadow:0 3px 0 #5a3020\" {$2}>Repay</button></div>",
+  "debtRepayHtml.6": "<div class=\"bankRow\"><input type=\"number\" id=\"{$0}Amt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"Amount ($)\">{$3}<button class=\"btn\" data-{$1}in=\"1\" style=\"background:#a8644a;box-shadow:0 3px 0 #5a3020\" {$2}>Repay</button></div>",
   "debtRepayHtml.7": "<div class=\"rdet\">🎉 The startup loan is fully paid off!</div>",
   "renderSetRepay.1": "<div class=\"sec\">🏦 Repay Startup Loan <span>have {$0}</span></div>",
   "gameOver.1": "<div class=\"over\">💥</div><h2 style=\"text-align:center\">You went bankrupt…</h2>",
@@ -4525,8 +4531,8 @@ Object.assign(I18N.dict.en, {
   "fineCard.5": "No staff",
   "fineCard.6": "Owner's expected share (cheapest menu)",
   "fineCard.7": "<div class=\"use\" style=\"margin-top:6px\">🍽️ You choose the dinner menu at the month-end settlement when the quarterly dinner happens.</div>",
-  "fineCard.8": "<div class=\"rdet\" style=\"margin-top:6px\">🧾 <b>Late total by staff</b><br>{$0}</div>",
-  "fineCard.9": "<div class=\"rdet\" style=\"margin-top:6px\">📜 <b>Recent lateness</b><br>{$0}</div>",
+  "fineCard.8": "<details class=\"rdet fold\" data-fold=\"lateWho\"{$1} style=\"margin-top:6px\"><summary>🧾 <b>Late total by staff</b></summary>{$0}</details>",
+  "fineCard.9": "<details class=\"rdet fold\" data-fold=\"lateLog\"{$1} style=\"margin-top:6px\"><summary>📜 <b>Recent lateness</b></summary>{$0}</details>",
   "fineCard.10": "<div class=\"use\" style=\"margin-top:6px\">Each late minute adds a {$0} fine, spent on the quarterly dinner ({$1}+ per person). The owner covers any shortfall, and staff who come get stamina back.</div>",
   "capTxt.1": "<span class=\"pr\">🔒 {$0} after the 💄 makeup room opens</span>",
   "capTxt.2": "install",
@@ -4705,7 +4711,7 @@ Object.assign(I18N.dict.en, {
   "renderBank.8": "<div class=\"use infoTxt\" style=\"margin:-2px 0 8px\"><table class=\"crTbl\"><tr><th>Tier</th><th>Score</th><th>Limit</th><th>Rate</th></tr>{$0}</table><table class=\"crTbl\"><tr><th>Credit change</th><th>Points</th></tr><tr><td>Interest paid on time</td><td>+{$1}</td></tr><tr><td>Partly unpaid</td><td>{$2}</td></tr><tr><td>Fully unpaid</td><td>{$3}</td></tr><tr><td>Unpaid in a row (extra)</td><td>{$4}</td></tr><tr><td>Emergency loan</td><td>{$5}</td></tr></table></div>",
   "renderBank.10": "<div class=\"sec\">💵 Borrow <span>(limit left {$0})</span></div>",
   "renderBank.11": "<div class=\"bankGrid\">{$0}<button class=\"btn\" data-borrow=\"{$1}\" {$2}>All<br><small>{$3}</small></button><button class=\"btn\" data-bfocus=\"1\" style=\"background:#c4a78e;box-shadow:0 3px 0 #e2cdb3\">✏️ Enter</button></div>",
-  "renderBank.12": "<div class=\"bankRow\"><input type=\"number\" id=\"bankAmt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"Amount ($)\"><button class=\"btn\" id=\"bankBorrowIn\" style=\"background:#3a7a5a;box-shadow:0 3px 0 #1d4a33\" {$0}>Borrow</button><button class=\"btn\" id=\"bankRepayIn\" style=\"background:#4f86c9;box-shadow:0 3px 0 #27507f\" {$1}>Repay</button></div>",
+  "renderBank.12": "<div class=\"bankRow\"><input type=\"number\" id=\"bankAmt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"Amount ($)\">{$2}<button class=\"btn\" id=\"bankBorrowIn\" style=\"background:#3a7a5a;box-shadow:0 3px 0 #1d4a33\" {$0}>Borrow</button><button class=\"btn\" id=\"bankRepayIn\" style=\"background:#4f86c9;box-shadow:0 3px 0 #27507f\" {$1}>Repay</button></div>",
   "renderBank.13": "<div class=\"sec\">↩️ Repay Bank Loan <span>(can repay {$0})</span></div>",
   "renderBank.14": "<div class=\"bankGrid rp\">{$0}<button class=\"btn\" data-repay=\"{$1}\" {$2}>All<br><small>{$3}</small></button><button class=\"btn\" data-bfocus=\"1\" style=\"background:#c4a78e;box-shadow:0 3px 0 #e2cdb3\">✏️ Enter</button></div>",
   "renderBank.15": "<div class=\"use\" style=\"margin:-4px 0 10px\">💡 Settlement emergency loans (negative balance) are filled automatically as sales come in.</div>",
@@ -4769,6 +4775,9 @@ Object.assign(I18N.dict.en, {
   "m115.langOk": "Change",
   "m115.langNo": "Cancel",
   "m121.credit": "<details class=\"credit\" style=\"margin-top:10px;font-size:12px;color:#6b5a4c\"><summary style=\"font-weight:bold;cursor:pointer\">📜 Credits</summary><div style=\"margin-top:4px;line-height:1.6\"><b>Fonts</b> · SIL Open Font License 1.1<br>· Gowun Dodum — © The Gowun Dodum Project Authors<br>· Poor Story — © YoonDesign Inc.<br>· Yomogi — © The Yomogi Project Authors<br><b>App · Ads</b><br>· Capacitor (MIT License)<br>· @capacitor-community/admob (MIT License)<br>· Google AdMob<br><b>Art</b><br>· All pixel art in the game was drawn or made for this game</div></details>",
+  "m126.clr": "Clear",
+  "m126.rpHint": "<div class=\"use\" style=\"margin:-4px 0 4px\">💡 Amount buttons add to the box below → tap <b>Repay</b> to pay</div>",
+  "m126.bkHint": "<div class=\"use\" style=\"margin:-4px 0 10px\">💡 Amount buttons add to the box above → tap <b>Repay</b> to pay</div>",
   "m116.trend": "Trend",
   "ST_CAST.1": "Boss Sunja",
   "ST_CAST.2": "Grandma Misuk",
@@ -6323,7 +6332,7 @@ I18N.dict.ja = {
   "debtRepayHtml.3": "📈 金利<b>{$0}</b> · 来月の元利金<b class=\"neg\">{$1}</b> <span class=\"use\">(元金{$2} + 利息{$3} · 残り{$4}回)</span> · 📊 信用{$5}<br>",
   "debtRepayHtml.4": "<span style=\"font-size:11.5px;color:#8c7766\">元利金(元金+利息)は毎月の月末精算で自動で支払い(運営費を払った後の残りから) · 元金を前もって返すと残り期間の毎月の返済額が減ります · 元金{$0}返済ごとに信用+{$1} (1か月最大+{$2})</span></div>",
   "debtRepayHtml.5": "<div class=\"bankGrid dp\">{$0}<button class=\"btn\" data-{$1}=\"{$2}\" {$3}>可能な全額<br><small>{$4}</small></button></div>",
-  "debtRepayHtml.6": "<div class=\"bankRow\"><input type=\"number\" id=\"{$0}Amt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"直接入力 (千円単位)\"><button class=\"btn\" data-{$1}in=\"1\" style=\"background:#a8644a;box-shadow:0 3px 0 #5a3020\" {$2}>元金を返済</button></div>",
+  "debtRepayHtml.6": "<div class=\"bankRow\"><input type=\"number\" id=\"{$0}Amt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"直接入力 (千円単位)\">{$3}<button class=\"btn\" data-{$1}in=\"1\" style=\"background:#a8644a;box-shadow:0 3px 0 #5a3020\" {$2}>元金を返済</button></div>",
   "debtRepayHtml.7": "<div class=\"rdet\">🎉 創業ローンをすべて返しました!</div>",
   "renderSetRepay.1": "<div class=\"sec\">🏦 創業ローンの元金返済 <span>所持{$0}</span></div>",
   "gameOver.1": "<div class=\"over\">💥</div><h2 style=\"text-align:center\">破産しました…</h2>",
@@ -6638,8 +6647,8 @@ I18N.dict.ja = {
   "fineCard.5": "スタッフなし",
   "fineCard.6": "最安メニューで見たオーナー負担の予想",
   "fineCard.7": "<div class=\"use\" style=\"margin-top:6px\">🍽️ 飲み会のメニューは四半期の飲み会がある月末精算のときに選べます。</div>",
-  "fineCard.8": "<div class=\"rdet\" style=\"margin-top:6px\">🧾 <b>スタッフ別の累計遅刻</b><br>{$0}</div>",
-  "fineCard.9": "<div class=\"rdet\" style=\"margin-top:6px\">📜 <b>最近の遅刻記録</b><br>{$0}</div>",
+  "fineCard.8": "<details class=\"rdet fold\" data-fold=\"lateWho\"{$1} style=\"margin-top:6px\"><summary>🧾 <b>スタッフ別の累計遅刻</b></summary>{$0}</details>",
+  "fineCard.9": "<details class=\"rdet fold\" data-fold=\"lateLog\"{$1} style=\"margin-top:6px\"><summary>📜 <b>最近の遅刻記録</b></summary>{$0}</details>",
   "fineCard.10": "<div class=\"use\" style=\"margin-top:6px\">遅刻1分につき{$0}の罰金が貯まり、四半期ごとに飲み会代に使います(1人{$1}〜)。足りない分はオーナーが払い、飲み会に来たスタッフは体力が回復します。</div>",
   "capTxt.1": "<span class=\"pr\">🔒 💄 メイクルームのオープン後に{$0}できます</span>",
   "capTxt.2": "設置",
@@ -6818,7 +6827,7 @@ I18N.dict.ja = {
   "renderBank.8": "<div class=\"use infoTxt\" style=\"margin:-2px 0 8px\"><table class=\"crTbl\"><tr><th>ランク</th><th>点数</th><th>枠</th><th>金利</th></tr>{$0}</table><table class=\"crTbl\"><tr><th>信用の変動</th><th>点数</th></tr><tr><td>利息を正常に支払い</td><td>+{$1}</td></tr><tr><td>一部未払い</td><td>{$2}</td></tr><tr><td>全額未払い</td><td>{$3}</td></tr><tr><td>連続未払い (追加)</td><td>{$4}</td></tr><tr><td>緊急ローン</td><td>{$5}</td></tr></table></div>",
   "renderBank.10": "<div class=\"sec\">💵 借りる <span>(残りの枠{$0})</span></div>",
   "renderBank.11": "<div class=\"bankGrid\">{$0}<button class=\"btn\" data-borrow=\"{$1}\" {$2}>全額<br><small>{$3}</small></button><button class=\"btn\" data-bfocus=\"1\" style=\"background:#c4a78e;box-shadow:0 3px 0 #e2cdb3\">✏️ 直接入力</button></div>",
-  "renderBank.12": "<div class=\"bankRow\"><input type=\"number\" id=\"bankAmt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"直接入力 (千円単位)\"><button class=\"btn\" id=\"bankBorrowIn\" style=\"background:#3a7a5a;box-shadow:0 3px 0 #1d4a33\" {$0}>借りる</button><button class=\"btn\" id=\"bankRepayIn\" style=\"background:#4f86c9;box-shadow:0 3px 0 #27507f\" {$1}>返す</button></div>",
+  "renderBank.12": "<div class=\"bankRow\"><input type=\"number\" id=\"bankAmt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"直接入力 (千円単位)\">{$2}<button class=\"btn\" id=\"bankBorrowIn\" style=\"background:#3a7a5a;box-shadow:0 3px 0 #1d4a33\" {$0}>借りる</button><button class=\"btn\" id=\"bankRepayIn\" style=\"background:#4f86c9;box-shadow:0 3px 0 #27507f\" {$1}>返す</button></div>",
   "renderBank.13": "<div class=\"sec\">↩️ 銀行ローンの返済 <span>(返済可能{$0})</span></div>",
   "renderBank.14": "<div class=\"bankGrid rp\">{$0}<button class=\"btn\" data-repay=\"{$1}\" {$2}>全額<br><small>{$3}</small></button><button class=\"btn\" data-bfocus=\"1\" style=\"background:#c4a78e;box-shadow:0 3px 0 #e2cdb3\">✏️ 直接入力</button></div>",
   "renderBank.15": "<div class=\"use\" style=\"margin:-4px 0 10px\">💡 精算の緊急ローン(マイナス残高)は売上が入ると自動で埋まります。</div>",
@@ -6882,6 +6891,9 @@ I18N.dict.ja = {
   "m115.langOk": "変える",
   "m115.langNo": "キャンセル",
   "m121.credit": "<details class=\"credit\" style=\"margin-top:10px;font-size:12px;color:#6b5a4c\"><summary style=\"font-weight:bold;cursor:pointer\">📜 クレジット</summary><div style=\"margin-top:4px;line-height:1.6\"><b>フォント</b> · SIL Open Font License 1.1<br>· Gowun Dodum — © The Gowun Dodum Project Authors<br>· Poor Story — © YoonDesign Inc.<br>· Yomogi — © The Yomogi Project Authors<br><b>アプリ · 広告</b><br>· Capacitor (MIT License)<br>· @capacitor-community/admob (MIT License)<br>· Google AdMob<br><b>イラスト</b><br>· ゲーム内のドット絵はこのゲームのために描いたものです</div></details>",
+  "m126.clr": "クリア",
+  "m126.rpHint": "<div class=\"use\" style=\"margin:-4px 0 4px\">💡 金額ボタンは下の入力欄に足されます → <b>元金を返済</b>で返します</div>",
+  "m126.bkHint": "<div class=\"use\" style=\"margin:-4px 0 10px\">💡 金額ボタンは上の入力欄に足されます → <b>返す</b>で返します</div>",
   "ST_CAST.1": "スンジャ店長",
   "ST_CAST.2": "ミスクおばあちゃん",
   "ST_CAST.3": "イェリン",
@@ -7618,7 +7630,7 @@ I18N.dict.ja = {
   "m105.cvC2": "デザイナー",
   "m105.cvC3": "常連のおばあちゃん",
   "m105.cvGo": "▶ 営業をはじめる",
-  "m41.cvVer": "125段階 · テスト版",
+  "m41.cvVer": "127段階 · テスト版",
   "m41.cutTo": "✂ 目標: {$0}",
   "m41.avg": "普通",
   "m41.avgUp": "普通以上",
@@ -12244,7 +12256,7 @@ function fatigueQuit(){
 //    대기석이 비어 있어도 상한에 닿으면 그날은 더 오지 않아요 (평판 영향 없음)
 //  BACKLOG: 받아 둔 헤어 손님의 남은 시술 시간 ÷ 시술 인원 × slack 이 '마감까지 남은 시간 + otMin(게임 분)'을 넘으면 새 워크인이 오지 않아요
 //    · 시술석 공정(도포 보조대기석 포함)만 시술 인원 몫으로 셈 · 샴푸대·클리닉·중화는 근무 인턴이 없을 때만 셈 · 열처리처럼 사람 손이 안 드는 공정은 제외
-const WALK_CAP = { on: true, start: 6, step: 1, perHead: 10 };
+const WALK_CAP = { on: true, start: 6, step: 0.25, perHead: 10 };   // 📉 127단계: 하루 +1명 → +0.25명 (4일에 1명 · 사용자 요청 '40일차부터 너무 어려움')
 const BACKLOG = { on: true, otMin: 30, slack: 1.2 };
 // ⏱️ 61단계: 손님 유입 템포 — 기본 간격을 넓히고(gapK), 하루 상한(WALK_CAP)을 영업시간에 고르게 나눠 오후 6시 이후가 텅 비지 않게
 //  · 지금까지 온 워크인이 '상한 × 진행률(10:00 → endMin)' + ahead명을 넘으면 잠시 쉬었다 옴
@@ -12264,7 +12276,7 @@ const WALK_FADE = { on: true, fullLv: 8, pow: 1.5, lastOneP: 0.55, shareAdd: 0.6
 const lateW = () => WALK_FADE.on ? Math.max(0, Math.min(1, ((game.level || 1) - 1) / (WALK_FADE.fullLv - 1))) : 0;
 const resvFill = () => { const R = resvToday(); if (!R || !R.cap) return 0; return Math.min(1, R.list.filter(x => !x.mk).length / Math.max(1, R.cap.n)); };
 const walkFadeMul = () => Math.pow(Math.max(0, 1 - resvFill() * lateW()), WALK_FADE.pow);
-const walkCapBase = () => Math.min(WALK_CAP.start + Math.max(0, day - 1) * WALK_CAP.step, WALK_CAP.perHead * hairCrew());
+const walkCapBase = () => Math.min(Math.floor(WALK_CAP.start + Math.max(0, day - 1) * WALK_CAP.step + 1e-9), WALK_CAP.perHead * hairCrew());
 const walkCap = () => {
   const base = walkCapBase();
   if (!WALK_FADE.on || lateW() <= 0) return base;
@@ -15097,6 +15109,22 @@ function repayRiskHtml(){
   return `<div class="riskBox warn">${R.amt > 0 ? T$("m77.rpSafe", [won(R.amt), R.left]) : T$("m77.rpNone", [R.left])}</div>`;
 }
 function repayAfterWarn(){ const r = monthRisk(0); if (r && r.lv) toast(T$(r.lv === 'bust' ? "m77.rpBust" : "m77.rpWarn", [won(-r.end), r.left]).replace(/<[^>]+>/g, '')); }
+// 🛡️ 126단계: 상환 금액 버튼은 바로 갚지 않고 입력칸에 더함 → '원금 상환'·'상환'을 눌러야 갚음 · ↺ 초기화 버튼 (잘못 눌러 갚는 사고 방지)
+const AMT_U = () => USD() ? 1000 : 10000;
+const debtCan = () => Math.min(debtP() + debtArr(), Math.max(0, game.money));
+function amtFill(id, a, cap){
+  const el = $(id); if (!el) return;
+  const v = Math.max(0, Math.min(cap, Math.round((parseFloat(el.value) || 0) * AMT_U()) + a));
+  el.value = v ? String(+(v / AMT_U()).toFixed(4)) : '';
+  el.classList.remove('amtFlash'); void el.offsetWidth; el.classList.add('amtFlash');
+}
+const amtClrBtn = id => `<button class="btn amtClr" data-amtclr="${id}">${T$("m126.clr")}</button>`;
+function amtClr(id){ const el = $(id); if (el){ el.value = ''; el.classList.remove('amtFlash'); void el.offsetWidth; el.classList.add('amtFlash'); } }
+// 📂 126단계: 기본으로 접힌 카드(정산 시술 내역 · 지각 기록) — 펼친 것은 그날 정비 동안만 기억
+const foldOpen = new Set();
+const foldAttr = k => foldOpen.has(k) ? ' open' : '';
+const cardF = (k, title, body, sub = '') => `<details class="card" data-fold="${k}"${foldAttr(k)}><summary><b>${title}</b>${sub ? ` <small>${sub}</small>` : ''}</summary>${body}</details>`;
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.fold) (d.open ? foldOpen.add(d.dataset.fold) : foldOpen.delete(d.dataset.fold)); }, true);
 function debtRepayHtml(tag){
   const can = Math.min(debtP() + debtArr(), Math.max(0, game.money)), off = phase === 'over';
   const RS = repaySafe();
@@ -15104,8 +15132,8 @@ function debtRepayHtml(tag){
   return repayRiskHtml() + T$("debtRepayHtml.1", [won(debtP()), debtArr() ? T$("debtRepayHtml.2", [won(debtArr()), (DEBT_CFG.lateAdd * 100).toFixed(0)]) : '']) +
     T$("debtRepayHtml.3", [debtRateTxt(), won(debtIntEst()), won(debtInst().prin), won(debtInst().int), debtLeftM(), creditChip()]) +
     T$("debtRepayHtml.4", [shortWon(CREDIT_CFG.repayUnit), CREDIT_CFG.repayPer, CREDIT_CFG.repayMaxM]) +
-    (debtP() + debtArr() > 0 ? T$("debtRepayHtml.5", [DEBT_CFG.quick.map(b).join(''), tag, can, can > 0 && !off ? '' : 'disabled', won(can)]) +
-    T$("debtRepayHtml.6", [tag, tag, can > 0 && !off ? '' : 'disabled']) : T$("debtRepayHtml.7"));
+    (debtP() + debtArr() > 0 ? T$("m126.rpHint") + T$("debtRepayHtml.5", [DEBT_CFG.quick.map(b).join(''), tag, can, can > 0 && !off ? '' : 'disabled', won(can)]) +
+    T$("debtRepayHtml.6", [tag, tag, can > 0 && !off ? '' : 'disabled', amtClrBtn(tag + 'Amt')]) : T$("debtRepayHtml.7"));
 }
 function renderSetRepay(){
   const el = $('setRepay'); if (!el) return;
@@ -15113,7 +15141,8 @@ function renderSetRepay(){
 }
 setBox.addEventListener('click', e => {
   const b = btnOf(e); if (!b || b.disabled) return;
-  if (b.dataset.drepay){ debtRepay(parseInt(b.dataset.drepay, 10)); renderSetRepay(); repayAfterWarn(); }
+  if (b.dataset.drepay) amtFill('drepayAmt', parseInt(b.dataset.drepay, 10), debtCan());   // 🛡️ 126단계: 바로 갚지 않고 입력칸에
+  else if (b.dataset.amtclr) amtClr(b.dataset.amtclr);
   else if (b.dataset.drepayin){ debtRepay(Math.round((parseFloat(($('drepayAmt') || {}).value) || 0) * (USD() ? 1000 : 10000))); renderSetRepay(); repayAfterWarn(); }
 });
 function gameOver(list, box, total, rsc){
@@ -15206,6 +15235,7 @@ function reviewCard(){
   return `<div class="card rvCard"><h3>${T$("m78.revT")}</h3>${h}</div>`;
 }
 function enterMaintenance(){
+  foldOpen.clear();   // 📂 126단계: 새 정산마다 다시 접힌 상태로
   phase = 'maintenance';
   pendingFire = null;
   accrueDay();
@@ -15494,7 +15524,7 @@ function renderSales(){
       card(T$("body.1"), kv(T$("body.2"), T$("kpi.5", [D.walkin])) + kv(T$("body.3"), T$("kpi.1", [D.resvN])) +
         kv(T$("body.4"), `${D.resvCome} · ${D.resvNo} · ${D.resvMiss}`, D.resvNo + D.resvMiss ? 'neg' : '') +
         kv(T$("body.5"), T$("kpi.1", [D.resvChg])), D.walkin + D.resvCome ? T$("body.6", [Math.round(D.resvCome / (D.walkin + D.resvCome) * 100)]) : '') +
-      card(T$("body.7"), (by.length ? by.map(([k, n]) => kv(`${SVC[k].icon} ${SVC[k].name}`, T$("staffRows.1", [n, won(D.bySvcRev[k] || 0)]))).join('') : kv(T$("body.8"), '-')) +
+      cardF('svc', T$("body.7"), (by.length ? by.map(([k, n]) => kv(`${SVC[k].icon} ${SVC[k].name}`, T$("staffRows.1", [n, won(D.bySvcRev[k] || 0)]))).join('') : kv(T$("body.8"), '-')) +
         kv(T$("body.9"), T$("staffRows.1", [D.clinicAdd, won(D.clinicRev)])) + kv(T$("body.10", [DOWN_ADD.icon]), T$("staffRows.1", [D.downAdd, won(D.downRev)])) +
         (mkOpen() || D.mkCnt ? kv(T$("body.11"), T$("staffRows.1", [(D.mkHairN || {}).dry || 0, won((D.mkHairRev || {}).dry || 0)])) + kv(T$("body.12"), T$("staffRows.1", [(D.mkHairN || {}).up || 0, won((D.mkHairRev || {}).up || 0)])) : '') +
         kv(T$("body.13"), T$("kpi.1", [D.upsell])) +
@@ -15889,8 +15919,8 @@ function fineCard(){
     kv(T$("fineCard.3", [nextQ / DINNER_CFG.everyMonths, qDay]), crew.length ? T$("fineCard.4", [heads, won(DINNER_CFG.perHead)]) : T$("fineCard.5")) +
     (crew.length ? kv(T$("fineCard.6"), won(short), short ? 'neg' : '') : '') +
     T$("fineCard.7") +
-    (who ? T$("fineCard.8", [who]) : '') +
-    (log ? T$("fineCard.9", [log]) : '') +
+    (who ? T$("fineCard.8", [who, foldAttr('lateWho')]) : '') +   // 📂 126단계: 기본 접힘
+    (log ? T$("fineCard.9", [log, foldAttr('lateLog')]) : '') +
     T$("fineCard.10", [won(LATE_CFG.finePerMin), won(per)]),
     `D-${Math.max(0, qDay - day)}`);
 }
@@ -16696,9 +16726,9 @@ function renderBank(){
     T$("renderBank.8", [CREDIT_TIERS.map(t => T$("renderBank.9", [dk(t.col), t.name, t.min, t.limit, t.add >= 0 ? '+' : '', (t.add * 100).toFixed(0)])).join(''), CREDIT_CFG.onTime, CREDIT_CFG.partInt, CREDIT_CFG.missInt, CREDIT_CFG.repeatMiss, CREDIT_CFG.overdraft]) +
     T$("renderBank.10", [won(left)]) +
     T$("renderBank.11", [BANK_STEPS.map(bBtn).join(''), left, left > 0 && phase !== 'over' ? '' : 'disabled', won(left)]) +
-    T$("renderBank.12", [left > 0 && phase !== 'over' ? '' : 'disabled', canRepay > 0 && phase !== 'over' ? '' : 'disabled']) +
+    T$("renderBank.12", [left > 0 && phase !== 'over' ? '' : 'disabled', canRepay > 0 && phase !== 'over' ? '' : 'disabled', amtClrBtn('bankAmt')]) +
     T$("renderBank.13", [won(canRepay)]) +
-    T$("renderBank.14", [BANK_STEPS.map(rBtn).join(''), canRepay, canRepay > 0 && phase !== 'over' ? '' : 'disabled', won(canRepay)]) +
+    T$("m126.bkHint") + T$("renderBank.14", [BANK_STEPS.map(rBtn).join(''), canRepay, canRepay > 0 && phase !== 'over' ? '' : 'disabled', won(canRepay)]) +
     (loanOver() ? T$("renderBank.15") : '') +
     T$("renderBank.16") + debtRepayHtml('dbrepay');
 }
@@ -16735,10 +16765,11 @@ bankBg.addEventListener('click', e => {
   const b = btnOf(e); if (!b || b.disabled) return;
   const inAmt = () => Math.round((parseFloat(($('bankAmt') || {}).value) || 0) * (USD() ? 1000 : 10000));
   if (b.dataset.borrow) bankBorrow(parseInt(b.dataset.borrow, 10));
-  else if (b.dataset.repay) bankRepay(parseInt(b.dataset.repay, 10));
+  else if (b.dataset.repay) amtFill('bankAmt', parseInt(b.dataset.repay, 10), Math.min(loanBank(), Math.max(0, game.money)));   // 🛡️ 126단계: 바로 갚지 않고 입력칸에
+  else if (b.dataset.amtclr) amtClr(b.dataset.amtclr);
   else if (b.id === 'bankBorrowIn') bankBorrow(inAmt());
   else if (b.id === 'bankRepayIn') bankRepay(inAmt());
-  else if (b.dataset.dbrepay){ debtRepay(parseInt(b.dataset.dbrepay, 10)); refreshMoneyUI(); repayAfterWarn(); }
+  else if (b.dataset.dbrepay) amtFill('dbrepayAmt', parseInt(b.dataset.dbrepay, 10), debtCan());
   else if (b.dataset.dbrepayin){ debtRepay(Math.round((parseFloat(($('dbrepayAmt') || {}).value) || 0) * (USD() ? 1000 : 10000))); refreshMoneyUI(); repayAfterWarn(); }
   else if (b.dataset.bfocus){ const el = $('bankAmt'); if (el){ el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus(); } }
 });
@@ -19413,6 +19444,28 @@ update = function(dt){
 };
 // 자동 모드 버튼 숨김 (추후 광고 보상용으로 코드 유지)
 if (!CTRL_CFG.autoBtn){ modeBtn.style.display = 'none'; autoMode = false; }
+// 👆 127단계: 손님을 누르는 순간(끌기 전) 잡힌 손님 표시 — 노란 테두리 + 머리 위 ▼ · 잘못 잡혔으면 그냥 떼면 됨 (짧게 떼면 평소 탭)
+const PRESS_CFG = { on: true, col: '#ffd23f' };
+(() => {
+  function overlay(){
+    requestAnimationFrame(overlay);
+    if (!PRESS_CFG.on || !DRAG || DRAG.moved || EXT.on || !frameDrew) return;
+    const rect = cv.getBoundingClientRect(); if (!rect.width || !CAM.w || !CAM.h) return;
+    const kx = cv.width / CAM.w, ky = cv.height / CAM.h, dpr = cv.width / rect.width;
+    const sp = p => ({ x: (p.x - CAM.x0) * kx, y: (p.y - CAM.y0) * ky });
+    const c = DRAG.c, h = sp(c.head || iso(c.x, c.y, 50)), f = sp(iso(c.x, c.y, 2));
+    const k = Math.min(1, (performance.now() - DRAG.t) / 120), w = 15 * US * kx, top = h.y - 15 * US * ky, bot = f.y + 3 * US * ky;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.4 + 0.6 * k;
+    const box = () => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(h.x - w, top, w * 2, bot - top, 8 * dpr); else ctx.rect(h.x - w, top, w * 2, bot - top); };
+    box(); ctx.lineWidth = 5 * dpr; ctx.strokeStyle = '#fff'; ctx.stroke();
+    box(); ctx.lineWidth = 2.5 * dpr; ctx.strokeStyle = PRESS_CFG.col; ctx.stroke();
+    const ay = top - 5 * dpr, aw = 7 * dpr;
+    ctx.beginPath(); ctx.moveTo(h.x - aw, ay - aw * 1.3); ctx.lineTo(h.x + aw, ay - aw * 1.3); ctx.lineTo(h.x, ay); ctx.closePath();
+    ctx.fillStyle = PRESS_CFG.col; ctx.fill(); ctx.lineWidth = 1.5 * dpr; ctx.strokeStyle = '#7a5a10'; ctx.stroke();
+    ctx.restore();
+  }
+  setTimeout(() => requestAnimationFrame(overlay), 0);   // 게임 그리기 다음 순서로 덧그림
+})();
 // 끄는 중 표시: 놓을 수 있는 자리 강조 + 손가락 위치에 공정 아이콘 + 화면 끝에서 자동 스크롤
 (() => {
   function overlay(){
