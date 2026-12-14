@@ -17,6 +17,7 @@ const tag = process.argv[2] || 't', maxDays = +(process.argv[3] || 30), opt = JS
     for (const d of r.days) out.write(JSON.stringify({ k: 'd', ...d }) + '\n');
     for (const e of r.events) out.write(JSON.stringify({ k: 'e', ...e }) + '\n');
     for (const h of r.hs) out.write(JSON.stringify({ k: 'h', ...h }) + '\n');
+    for (const h of (r.mo || [])) out.write(JSON.stringify({ k: 'mo', ...h }) + '\n');
     done += r.days.length;
     const L = r.days[r.days.length - 1];
     if (L) console.log(`[${tag}] d${L.d} st${L.st} lv${L.lv} rep${L.rep}/${L.best} m${L.m}만 sv${L.sv} ang${L.ang} uns${L.uns} rv${L.rv} mv${L.mv} busy${L.busy}% ch:${L.ch} ${((Date.now()-t0)/1000|0)}s`);

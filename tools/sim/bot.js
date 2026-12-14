@@ -6,9 +6,17 @@ window.BOT = (() => {
     mgPerDay: 4, mgCut: [95, 4], mgDye: [86, 7], mgSec: 20,
     hsPick: 0.8, hsSd: 0.23, maintSec: 60, stockDays: 3.5, maxDay: 900,
     // 97단계 추가: adDay 매출 1.5배 광고 볼 확률 · adDia 💎 광고 하루 횟수 · autoP 자동 영업 쓸 확률(💎 있을 때) · diaKeep 💎 남겨 둘 양 · diaDrink 💎 음료·간식 재고 목표 · abroad 해외 연수 · snsAd 유료 광고 · hsAgain 헤어쇼 광고 한 번 더
-    adDay: 0, adDia: 0, autoP: 0, diaKeep: 5, diaDrink: [6, 3, 2], abroad: true, snsAd: true, hsAgain: false,
+    adDay: 0, adDia: 0, autoP: 0, diaKeep: 5, diaDrink: [6, 3, 2], abroad: true, snsAd: true, hsAgain: false, adReset: 6,
   }, O.P || {});
-  const R = { days: [], events: [], hs: [] };
+  const R = { days: [], events: [], hs: [], mo: [] };
+  const SP = {};
+  const _mer = monthEndRun;
+  monthEndRun = function(){
+    let inst = {}; try { inst = debtInst(); } catch (e) {}
+    const o = { day, rev: game.monthRev || 0, tips: game.monthTips || 0, pay: payTotal(), rent: rentNow(), util: game.elec + game.water, debt: (inst.int || 0) + (inst.prin || 0), bankInt: Math.round(loanBal() * loanRate()), m0: game.money, st: stage, nD: designers.length, nI: interns.length, nM: managers.length, nMk: mkDesigners.length + mkInterns.length, sp: Object.assign({}, SP) };
+    for (const k in SP) delete SP[k];
+    const r = _mer.apply(this, arguments); o.m1 = game.money; R.mo.push(o); return r;
+  };
   let VT = Date.now(); const realNow = Date.now.bind(Date);
   Date.now = () => VT;
   const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -252,6 +260,8 @@ window.BOT = (() => {
   }
   // ---------- 97단계: 광고 · 💎 · 자동 영업 · 해외 연수 · 유료 광고 ----------
   function ads(){
+    // 127단계 시뮬: 광고 제한이 현실 하루 기준이라, 게임 adReset일마다 '하루가 지난 것'으로 봄
+    if (P.adReset && day % P.adReset === 0) game.adToday = null;
     if (P.adDay && Math.random() < P.adDay && adDayAmt() > 0){ const a = adDayAmt(); adDayGo(); ST.adDay++; ST.adDayWon += a; }
     for (let k = 0; k < P.adDia; k++){ adDiaGo(); ST.adDia++; }
   }
@@ -289,7 +299,8 @@ window.BOT = (() => {
     clearOverlays(); story(); clearOverlays();
     if (phase !== 'maintenance') return;
     if (game.build) checkBuild();
-    ads(); money(); staffMgmt(); hire(); facilities(); expand(); buyStock(); buyDrinks(); sns(); snsAdBot(); abroad(); price(); hairShow(); diaUse();
+    const W = (k, f) => { const m0 = game.money; f(); const d = game.money - m0; if (d) SP[k] = (SP[k] || 0) + d; };
+    W('ads', ads); W('loan', money); W('staff', staffMgmt); W('hire', hire); W('fac', facilities); W('expand', expand); W('stock', buyStock); W('drink', buyDrinks); W('sns', sns); W('snsAd', snsAdBot); W('abroad', abroad); price(); W('hs', hairShow); W('dia', diaUse);
     money(); clearOverlays(); story(); clearOverlays();
     VT += P.maintSec * 1000; tickBuild(1); checkBuild();
   }
@@ -298,7 +309,7 @@ window.BOT = (() => {
     R.days.push({ d: day, st: stage, lv: game.level, rep: game.rep, best: game.best, m: Math.round(game.money / 10000), dia: game.dia,
       sv: D.served || 0, ang: D.angry || 0, uns: D.unsat || 0, rej: D.rejected || 0, rv: D.review || 0, mv: D.mvN ? Math.round(D.mvPat / D.mvN) : null,
       rN: D.resvN || 0, rC: D.resvCome || 0, tap: dayTap, drag: dayDrag, mg: dayMg, busy: o ? Math.round(o.busy / Math.max(1, o.secs) * 100) : 0, secs: o ? Math.round(o.secs) : 0,
-      early: D.early ? 1 : 0, ch: game.story ? game.story.done.length + (game.story.active && CH[game.story.ch] ? '>' + CH[game.story.ch].id : '') : '', loan: Math.round(loanBal() / 10000), debt: Math.round(debtP() / 10000), served: game.served,
+      early: D.early ? 1 : 0, inc: Math.round((D.income || 0) / 10000), noStock: ITEMS.filter(it => totUses(it.id) <= 0 && !(it.mkItem && !mkOpen()) && !(it.nailItem && !nailOpen())).map(it => it.id).join(','), ch: game.story ? game.story.done.length + (game.story.active && CH[game.story.ch] ? '>' + CH[game.story.ch].id : '') : '', loan: Math.round(loanBal() / 10000), debt: Math.round(debtP() / 10000), served: game.served,
       fol: game.followers, pl: priceLv(), build: game.build ? 1 : 0,
       auto: o && o.auto ? 1 : 0, drk: D.drinks || 0, drkC: D.drinksC || 0, vip: game.vipN || 0, photo: game.photoN || 0, out: D.outing ? 1 : 0, paid: game.paidRep || 0, wk: game.week ? (game.week.end || '') : '' });
   }
@@ -318,7 +329,7 @@ window.BOT = (() => {
       clearOverlays();
       recDay(o);
     }
-    return { days: R.days.slice(out0), events: R.events.splice(0), hs: R.hs.splice(0), phase, day, ending: game.story && game.story.ending, realH: 0 };
+    return { days: R.days.slice(out0), events: R.events.splice(0), hs: R.hs.splice(0), mo: R.mo.splice(0), phase, day, ending: game.story && game.story.ending, realH: 0 };
   }
   function boot(){
     tutMark();
