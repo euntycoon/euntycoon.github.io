@@ -340,6 +340,16 @@
   details.card>summary::after{content:'▾';color:#8c7766;font-size:22px;line-height:1;padding:0 2px;transition:transform .15s}   /* 68단계: 13 → 22px */
   details.card[open]>summary::after{transform:rotate(180deg)}
   details.card[open]>summary{margin-bottom:6px}
+  details.stF{margin:6px 0;border-radius:12px;background:#fffaf3;border:1px solid #ead9c6}
+  details.stF>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 10px;font-size:14px;cursor:pointer}
+  details.stF>summary::-webkit-details-marker{display:none}
+  details.stF>summary::after{content:'▾';color:#8c7766;font-size:20px;line-height:1;transition:transform .15s}
+  details.stF[open]>summary::after{transform:rotate(180deg)}
+  details.stF>.si{margin:0 6px 6px}
+  details.stF .stN small{font-size:12px;color:#8c7766}
+  details.stF .stBs{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;margin-left:auto}
+  .stB{font-size:11px;padding:1px 6px;border-radius:9px;background:#efe5d8;color:#6b5546;white-space:nowrap}
+  .stB.neg{background:#ffe1e1;color:#b8323f}.stB.ok{background:#dff4e6;color:#2e7d4f}.stB.warn{background:#fff1c9;color:#8a6410}
   details.rdet.fold>summary{cursor:pointer}   /* 126단계: 지각 기록 접기 */
   .amtFlash{animation:amtF .7s}@keyframes amtF{0%{background:#ffe08a}100%{}}   /* 126단계: 금액 버튼 → 입력칸 반짝 */
   .bankRow .btn.amtClr{padding:6px 8px;background:#b9a48f;box-shadow:0 3px 0 #7d6a58}
@@ -1891,6 +1901,14 @@ const I18N = {
   "resvCard.19": "내일은 예약이 없어요. 워크인 손님 위주로 와요.",
   "resvCard.20": "<div class=\"use\" style=\"margin-top:6px\">⏰ 마지막 접수: 커트·드라이·다운펌 마감 30분 전 · 클리닉·염색 1시간 전 · 일반펌·탈색 1시간 30분 전 · 열펌 2시간 전 · 같은 디자이너의 같은 시간엔 1명만 예약돼요.<br>📈 예약 문화 성장도 {$0}% · 일반 손님 예약 비율 약 {$1}% · 단골 예약 확률 {$2}%</div>",
   "resvCard.21": "개점 전 확인 · 거절/변경 하루 {$0}회",
+  "m131.resvSum": "{$0}건{$1} · 변경 {$2}회 남음",
+  "m131.resvCap": " · 한도 {$0}/{$1}",
+  "m132.bDep": "🚪 퇴사 고민",
+  "m132.bRaise": "💰 인상 요청",
+  "m132.bPromo": "⬆️ 승급 가능",
+  "m132.bSick": "🤒 병가 위험",
+  "m132.bTired": "😮‍💨 지침",
+  "m132.bAbroad": "✈️ 연수 중",
   "title.1": "🕙 예약 시간 선택",
   "items.1": "{$0} 예약 있음",
   "title.2": "💇 담당 디자이너 선택",
@@ -3452,11 +3470,11 @@ Object.assign(I18N.dict.ko, {
   "m88.rescueBox": "<div class=\"adRescue\"><b>📺 광고 보고 긴급 자금 받기</b><br>긴급 자금 <b>{$0}</b>으로 대출 한도 안으로 돌아가 계속 운영해요 (한도 초과분 {$1} + 다음 달 버틸 여유 {$2}) · 평판 -10</div>",
   "m88.rescueBtn": "📺 광고 보고 긴급 자금 {$0}",
   "m88.rescueWarn": "<div class=\"stWarn\">📺 긴급 자금 <b>+{$0}</b>을 받아 파산을 피했어요 · <b>평판 -10</b> · 다음 달도 모자라면 다시 파산 위기예요</div>",
-  "m77.rpSafe": "⚠️ 월말 정산까지 {$1}일 · 정산 돈이 모자라지 않으려면 <b>{$0}</b>까지만 갚는 게 안전해요 (⚠️ 표시 금액은 위험)",
+  "m77.rpSafe": "⚠️ 월말 정산까지 {$1}일 · 정산 돈이 모자라지 않으려면 <b>{$0}</b>까지만 갚는 게 안전해요",
   "m77.rpNone": "⚠️ 지금 갚으면 월말 정산({$0}일 뒤) 때 돈이 모자라요 — 정산을 마친 뒤에 갚는 걸 추천해요",
   "m77.rpBust": "🚨 방금 상환으로 월말 정산 때\n약 <b>{$0}</b>이 모자라 <b>파산</b>할 수 있어요\n(정산까지 {$1}일)",
   "m77.rpWarn": "⚠️ 방금 상환으로 월말 정산 때\n약 <b>{$0}</b>이 모자라 <b>비상 대출</b>이 생겨요\n(정산까지 {$1}일)",
-  "m129.rpSafe": "⚠️ <b>{$0}</b>까지만 갚는 게 안전해요 — 재료를 사고 영업할 돈 <b>{$1}</b>은 남겨 두세요{$2} (⚠️ 표시 금액은 위험)",
+  "m129.rpSafe": "⚠️ <b>{$0}</b>까지만 갚는 게 안전해요 — 재료를 사고 영업할 돈 <b>{$1}</b>은 남겨 두세요{$2}",
   "m129.rpNone": "⚠️ 지금 갚으면 재료 살 돈({$0})이나 월말 정산 돈이 모자라요{$1} — 돈이 더 모인 뒤에 갚는 걸 추천해요",
   "m129.tailM": " · 월말 정산까지 {$0}일",
   "m129.rpLow": "💸 남은 돈이 {$0}뿐이에요\n재료를 살 돈이 모자랄 수 있어요",
@@ -3574,7 +3592,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "130단계 · 테스트 버전",
+  "m41.cvVer": "131단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3597,7 +3615,7 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m105.cvC2": "Designer",
   "m105.cvC3": "Regular",
   "m105.cvGo": "▶ Open the salon",
-  "m41.cvVer": "Stage 130 · Test build",
+  "m41.cvVer": "Stage 131 · Test build",
 });
 // 🌐 116단계: 영어 전체 번역 (같은 키 · 없는 키는 한국어로 표시) — 새 문구를 넣을 때 여기에도 영어를 같이 넣어 주세요
 Object.assign(I18N.dict.en, {
@@ -3869,6 +3887,14 @@ Object.assign(I18N.dict.en, {
   "resvCard.19": "No bookings tomorrow. Mostly walk-in guests.",
   "resvCard.20": "<div class=\"use\" style=\"margin-top:6px\">⏰ Last call: cut, blow-dry, down perm 30 min before closing · clinic, color 1 h before · perm, bleach 1.5 h before · heat perm 2 h before · one designer takes only one booking per time slot.<br>📈 Booking culture {$0}% · about {$1}% of normal guests book · regular booking chance {$2}%</div>",
   "resvCard.21": "Check before opening · {$0} declines/changes per day",
+  "m131.resvSum": "{$0} booked{$1} · {$2} change(s) left",
+  "m131.resvCap": " · limit {$0}/{$1}",
+  "m132.bDep": "🚪 May quit",
+  "m132.bRaise": "💰 Raise ask",
+  "m132.bPromo": "⬆️ Promotable",
+  "m132.bSick": "🤒 Sick risk",
+  "m132.bTired": "😮‍💨 Tired",
+  "m132.bAbroad": "✈️ Abroad",
   "title.1": "🕙 Choose booking time",
   "items.1": "{$0} booked",
   "title.2": "💇 Choose designer",
@@ -5391,11 +5417,11 @@ Object.assign(I18N.dict.en, {
   "m88.rescueBox": "<div class=\"adRescue\"><b>📺 Watch an ad for emergency funds</b><br>Get back under the loan limit with <b>{$0}</b> in emergency funds and keep going (over-limit {$1} + buffer for next month {$2}) · reputation -10</div>",
   "m88.rescueBtn": "📺 Watch ad for {$0} emergency funds",
   "m88.rescueWarn": "<div class=\"stWarn\">📺 Got <b>+{$0}</b> in emergency funds and avoided bankruptcy · <b>reputation -10</b> · if you're short again next month, bankruptcy looms again</div>",
-  "m77.rpSafe": "⚠️ {$1} day(s) to month-end · to avoid coming up short, only repay up to <b>{$0}</b> (amounts marked ⚠️ are risky)",
+  "m77.rpSafe": "⚠️ {$1} day(s) to month-end · to avoid coming up short, only repay up to <b>{$0}</b>",
   "m77.rpNone": "⚠️ Repaying now leaves you short at month-end (in {$0} days) — better to repay after the settlement",
   "m77.rpBust": "🚨 That repayment leaves you\nabout <b>{$0}</b> short at month-end — you may go <b>bankrupt</b>\n({$1} day(s) to settlement)",
   "m77.rpWarn": "⚠️ That repayment leaves you\nabout <b>{$0}</b> short at month-end, causing an <b>emergency loan</b>\n({$1} day(s) to settlement)",
-  "m129.rpSafe": "⚠️ It's safe to repay up to <b>{$0}</b> — keep <b>{$1}</b> for supplies and running the salon{$2} (amounts marked ⚠️ are risky)",
+  "m129.rpSafe": "⚠️ It's safe to repay up to <b>{$0}</b> — keep <b>{$1}</b> for supplies and running the salon{$2}",
   "m129.rpNone": "⚠️ Repaying now would leave you short for supplies ({$0}) or the month-end settlement{$1} — better to wait until you have more money",
   "m129.tailM": " · {$0} day(s) to month-end",
   "m129.rpLow": "💸 Only {$0} left\nYou may not be able to buy supplies",
@@ -5993,6 +6019,14 @@ I18N.dict.ja = {
   "resvCard.19": "明日は予約がありません。飛び込みのお客さん中心です。",
   "resvCard.20": "<div class=\"use\" style=\"margin-top:6px\">⏰ 最終受付: カット・ブロー・ダウンパーマは閉店30分前 · クリニック・カラーは1時間前 · パーマ・ブリーチは1時間30分前 · デジタルパーマは2時間前 · 同じデザイナーの同じ時間は1人だけ予約できます。<br>📈 予約文化の成長度{$0}% · 一般のお客さんの予約率 約{$1}% · 常連さんの予約確率{$2}%</div>",
   "resvCard.21": "開店前に確認 · お断り/変更は1日{$0}回",
+  "m131.resvSum": "{$0}件{$1} · 変更あと{$2}回",
+  "m131.resvCap": " · 上限 {$0}/{$1}",
+  "m132.bDep": "🚪 退職を検討",
+  "m132.bRaise": "💰 昇給希望",
+  "m132.bPromo": "⬆️ 昇格できる",
+  "m132.bSick": "🤒 病欠の危険",
+  "m132.bTired": "😮‍💨 お疲れ",
+  "m132.bAbroad": "✈️ 研修中",
   "title.1": "🕙 予約時間を選ぶ",
   "items.1": "{$0} 予約あり",
   "title.2": "💇 担当デザイナーを選ぶ",
@@ -7521,7 +7555,7 @@ I18N.dict.ja = {
   "m77.rpNone": "⚠️ 今返すと月末精算({$0}日後)のときにお金が足りません — 精算を終えてから返すのがおすすめです",
   "m77.rpBust": "🚨 今の返済で月末精算のときに\n約<b>{$0}</b>足りず<b>破産</b>するかもしれません\n(精算まで{$1}日)",
   "m77.rpWarn": "⚠️ 今の返済で月末精算のときに\n約<b>{$0}</b>足りず<b>緊急ローン</b>が発生します\n(精算まで{$1}日)",
-  "m129.rpSafe": "⚠️ <b>{$0}</b>までなら安全です — 材料を買って営業するお金 <b>{$1}</b>は残しておきましょう{$2} (⚠️の金額は危険)",
+  "m129.rpSafe": "⚠️ <b>{$0}</b>までなら安全です — 材料を買って営業するお金 <b>{$1}</b>は残しておきましょう{$2}",
   "m129.rpNone": "⚠️ 今返すと材料費({$0})か月末精算のお金が足りなくなります{$1} — お金がもっと貯まってから返すのがおすすめです",
   "m129.tailM": " · 月末精算まで{$0}日",
   "m129.rpLow": "💸 残りのお金が{$0}だけです\n材料を買うお金が足りないかもしれません",
@@ -7652,7 +7686,7 @@ I18N.dict.ja = {
   "m105.cvC2": "デザイナー",
   "m105.cvC3": "常連のおばあちゃん",
   "m105.cvGo": "▶ 営業をはじめる",
-  "m41.cvVer": "130段階 · テスト版",
+  "m41.cvVer": "131段階 · テスト版",
   "m41.cutTo": "✂ 目標: {$0}",
   "m41.avg": "普通",
   "m41.avgUp": "普通以上",
@@ -10383,7 +10417,8 @@ function resvCard(){
   }).join('');
   const g = Math.round(R.g * 100), share = Math.round(R.share * 100);
   const table = rows ? T$("table.1", [rows]) : '';
-  return card(T$("resvCard.1", [d, wdOf(d)]),
+  if (resvEditing) foldOpen.add('resv');   // 📂 131단계: 예약 현황은 기본 접힘(한 줄 요약) · 고치는 중이면 펼침
+  return cardF('resv', T$("resvCard.1", [d, wdOf(d)]),
     kv(T$("resvCard.2"), live.length ? T$("resvCard.3", [live.length, regN, live.length - regN, live.filter(r => r.des).length, live.filter(r => !r.des).length]) : T$("offTxtOf.1")) +
     ((TL, nl) => (nl ? nailOpen() : mkOpen()) ? kv(T$(nl ? "nail.resv" : "resvCard.4"), TL.length ? T$("resvCard.5", [TL.length]) + mkDesigners.filter(o => !o.fired && !!o.nail === nl).map(o => T$("resvCard.6", [o.letter, TL.filter(r => r.mkDes === o).length, mkFreeOn(o, d) ? (TL.some(r => r.mkDes === o) ? T$("resvCard.7") : T$("resvCard.8")) : ''])).join(' · ') : (mkDesigners.some(o => !!o.nail === nl) ? T$("offTxtOf.1") : T$("resvCard.9"))) : '')(mkLive.filter(r => !r.nail), false) +
     ((TL, nl) => (nl ? nailOpen() : mkOpen()) ? kv(T$(nl ? "nail.resv" : "resvCard.4"), TL.length ? T$("resvCard.5", [TL.length]) + mkDesigners.filter(o => !o.fired && !!o.nail === nl).map(o => T$("resvCard.6", [o.letter, TL.filter(r => r.mkDes === o).length, mkFreeOn(o, d) ? (TL.some(r => r.mkDes === o) ? T$("resvCard.7") : T$("resvCard.8")) : ''])).join(' · ') : (mkDesigners.some(o => !!o.nail === nl) ? T$("offTxtOf.1") : T$("resvCard.9"))) : '')(mkLive.filter(r => r.nail), true) +
@@ -10392,7 +10427,7 @@ function resvCard(){
     kv(T$("resvCard.16"), T$("resvCard.17", [R.edits, RESV_CFG.edits]), R.edits ? 'pos' : 'neg') +
     (R.outing ? `<div class="rdet">${T$("m95.resv")}</div>` : table || `<div class="rdet">${d <= 3 ? T$("resvCard.18") : T$("resvCard.19")}</div>`) +
     T$("resvCard.20", [g, share, Math.round(resvRegP() * 100)]),
-    T$("resvCard.21", [RESV_CFG.edits]));
+    T$("m131.resvSum", [live.length + mkLive.length, R.cap ? T$("m131.resvCap", [live.length, R.cap.n]) : '', R.edits]));
 }
 // 24단계: 예약 변경 선택 팝업 (시간 · 디자이너 · 시술) — 네이티브 선택창 대신 버튼 목록이라 '이전/다음' 버튼이 없어요
 function rvPickOpen(kind){
@@ -15550,12 +15585,11 @@ function renderSales(){
   const segs = [['sum', T$("segs.1")], ['staff', T$("segs.2")], ['ops', T$("segs.3")], ['money', T$("segs.4")]];
   const segBar = `<div class="seg" id="salesSeg">${segs.map(([k, t]) => `<button class="btn ${salesSeg === k ? 'on' : ''}" data-seg="${k}">${t}</button>`).join('')}</div>`;
   let body = '';
-  if (salesSeg === 'sum'){
-    const svcTot = D.income - D.retailRev - D.drinkRev;
-    const staffRows = designers.concat(mkDesigners).filter(d => d.lastDayCnt || d.lastDayRev).map(d => kv(`<span style="color:${dk(d.tagColor)}">${d.mk ? '' : '💇 '}${d.name}</span>`, T$("staffRows.1", [d.lastDayCnt, won(d.lastDayRev)]))).join('') +
-      kv(T$("staffRows.2"), T$("staffRows.1", [D.bossCnt, won(D.bossRev)]), 'pos') +
-      (D.internCnt ? kv(T$("staffRows.3"), T$("staffRows.1", [D.internCnt, won(D.internRev)])) : '');
-    body = resvCard() +
+  const svcTot = D.income - D.retailRev - D.drinkRev;   // 📂 131단계: 요약·운영 공용
+  const staffRows = designers.concat(mkDesigners).filter(d => d.lastDayCnt || d.lastDayRev).map(d => kv(`<span style="color:${dk(d.tagColor)}">${d.mk ? '' : '💇 '}${d.name}</span>`, T$("staffRows.1", [d.lastDayCnt, won(d.lastDayRev)]))).join('') +
+    kv(T$("staffRows.2"), T$("staffRows.1", [D.bossCnt, won(D.bossRev)]), 'pos') +
+    (D.internCnt ? kv(T$("staffRows.3"), T$("staffRows.1", [D.internCnt, won(D.internRev)])) : '');
+    const W = { walkSvc: () =>
       card(T$("body.1"), kv(T$("body.2"), T$("kpi.5", [D.walkin])) + kv(T$("body.3"), T$("kpi.1", [D.resvN])) +
         kv(T$("body.4"), `${D.resvCome} · ${D.resvNo} · ${D.resvMiss}`, D.resvNo + D.resvMiss ? 'neg' : '') +
         kv(T$("body.5"), T$("kpi.1", [D.resvChg])), D.walkin + D.resvCome ? T$("body.6", [Math.round(D.resvCome / (D.walkin + D.resvCome) * 100)]) : '') +
@@ -15563,26 +15597,31 @@ function renderSales(){
         kv(T$("body.9"), T$("staffRows.1", [D.clinicAdd, won(D.clinicRev)])) + kv(T$("body.10", [DOWN_ADD.icon]), T$("staffRows.1", [D.downAdd, won(D.downRev)])) +
         (mkOpen() || D.mkCnt ? kv(T$("body.11"), T$("staffRows.1", [(D.mkHairN || {}).dry || 0, won((D.mkHairRev || {}).dry || 0)])) + kv(T$("body.12"), T$("staffRows.1", [(D.mkHairN || {}).up || 0, won((D.mkHairRev || {}).up || 0)])) : '') +
         kv(T$("body.13"), T$("kpi.1", [D.upsell])) +
-        T$("body.14", [D.served, won(svcTot)]), T$("body.15", [D.served, won(svcTot)])) +
-      card(T$("body.16"), staffRows + T$("body.17", [D.served, won(svcTot)]), T$("body.18")) +
+        T$("body.14", [D.served, won(svcTot)]), T$("body.15", [D.served, won(svcTot)])) ,
+      staff: () =>
+      card(T$("body.16"), staffRows + T$("body.17", [D.served, won(svcTot)]), T$("body.18")) ,
+      react: () =>
       card(T$("body.19"), kv(T$("body.20"), T$("kpi.5", [D.regVisit]), 'pink') + kv(T$("body.21"), T$("body.22", [D.regNew]), 'pink') + (D.regLost ? kv(T$("body.23"), T$("kpi.5", [D.regLost]), 'neg') : '') +
-        kv(T$("body.24"), T$("kpi.5", [D.rejected]), D.rejected ? 'neg' : '') + kv(T$("body.25"), T$("kpi.5", [D.angry]), D.angry ? 'neg' : '') + kv(T$("body.26"), T$("dinnerCard.7", [D.unsat, D.vibeUnsat ? T$("body.27", [D.vibeUnsat]) : '']), D.unsat ? 'neg' : ''), T$("body.28", [game.regulars.length])) +
+        kv(T$("body.24"), T$("kpi.5", [D.rejected]), D.rejected ? 'neg' : '') + kv(T$("body.25"), T$("kpi.5", [D.angry]), D.angry ? 'neg' : '') + kv(T$("body.26"), T$("dinnerCard.7", [D.unsat, D.vibeUnsat ? T$("body.27", [D.vibeUnsat]) : '']), D.unsat ? 'neg' : ''), T$("body.28", [game.regulars.length])) ,
+      ops: () =>
       card(T$("body.29"), (FEUD_OFF || !(D.moodBad || D.medOk || D.medFail || (D.feudOut && D.feudOut.length) || (D.feudWarn && D.feudWarn.length)) ? kv(T$("body.30"), T$("body.31")) : '') +
         (D.moodBad && !FEUD_OFF ? kv(T$("body.32"), T$("body.33", [D.moodBad])) : '') +
         ((D.medOk || D.medFail) && !FEUD_OFF ? kv(T$("body.34"), T$("body.35", [D.medOk || 0, D.medFail || 0]), D.medOk ? 'pos' : '') : '') +
-        (D.feudOut && D.feudOut.length && !FEUD_OFF ? kv(T$("body.36"), D.feudOut.join(', '), 'neg') : '') + (D.feudWarn && D.feudWarn.length && !FEUD_OFF ? kv(T$("body.37"), D.feudWarn.join(', '), 'neg') : '') , FEUD_OFF ? '' : T$("body.44")) +
+        (D.feudOut && D.feudOut.length && !FEUD_OFF ? kv(T$("body.36"), D.feudOut.join(', '), 'neg') : '') + (D.feudWarn && D.feudWarn.length && !FEUD_OFF ? kv(T$("body.37"), D.feudWarn.join(', '), 'neg') : '') , FEUD_OFF ? '' : T$("body.44"))  };
+  if (salesSeg === 'sum'){
+    body = resvCard() +   // 📂 131단계: 요약은 예약(접힘)·내일 준비만 — 오늘 예약·워크인·시술 내역·손님 반응은 '운영', 담당자별 시술·직원 상태는 '디자이너'로
       card(T$("body.45"), kv(T$("body.46"), T$("body.47", [wdOf(day + 1), dayFlow(day + 1) > 1 ? ` · 🎉 x${dayFlow(day + 1)}` : '', wdIdx(day + 1) === SAT ? T$("body.48") : ''])) +
         kv(T$("body.49"), `x${(flowRate() * dayFlow(day + 1)).toFixed(2)}`) +   // 📅 45단계: 핵심만 — 요일 · 손님 유입 · 첫방문 할인 기간 · 휴무 · 병가 예정
         (fvLive() ? kv(T$("tm45.fv"), T$("tm45.fvV", [fvPct(), Math.round((fvFlow() - 1) * 100), fvLeft()]), 'pink') : '') +
         kv(T$("body.53"), offTomorrowList().join(', ') || T$("offTxtOf.1")) + (sickN.length ? kv(T$("body.54"), sickN.map(x => x.name).join(', '), 'neg') : ''), '', 'tmr');
   } else if (salesSeg === 'staff'){
-    body = card(T$("body.57"), designerRank(), T$("body.58")) +
+    body = W.staff() + card(T$("body.57"), designerRank(), T$("body.58")) +
       /* 68단계: '매출 격차가 생기는 이유' 카드 삭제 (body.59) */
       card(T$("body.61"), workers().map(w => kv(w === boss ? T$("regOwnerName.1") : w.name, `<span style="color:${dk(fatCol(w.fatigue))}">${fatTxt(w.fatigue)}</span>`)).join('') +
         (D.quits && D.quits.length ? kv(T$("body.62"), D.quits.join(', '), 'neg') : '') + (D.risk && D.risk.length ? kv(T$("body.63"), D.risk.join(', '), 'neg') : ''), T$("body.64", [FATIGUE.night, game.tonic, TONIC.unit])) +
-      card(T$("body.65"), (D.late && D.late.length ? D.late.map(l => kv(l.name, T$("body.66", [l.min, won(l.fine)]))).join('') : T$("body.67")) + kv(T$("body.68"), won(game.fineFund), 'pos'), T$("body.69", [won(LATE_CFG.finePerMin)]));
+      card(T$("body.65"), (D.late && D.late.length ? D.late.map(l => kv(l.name, T$("body.66", [l.min, won(l.fine)]))).join('') : T$("body.67")) + kv(T$("body.68"), won(game.fineFund), 'pos'), T$("body.69", [won(LATE_CFG.finePerMin)])) + W.ops();
   } else if (salesSeg === 'ops'){
-    body = card(T$("body.70"), kv(T$("body.71"), T$("body.72", [D.retailN, D.retailTry])) + kv(T$("body.73"), won(D.retailRev), 'pos') + kv(T$("body.74"), won(D.retailProfit)) + kv(T$("body.75"), won(D.retailInc)) + kv(T$("body.76"), won(D.retailProfit - D.retailInc), 'pos') +
+    body = W.walkSvc() + W.react() + card(T$("body.70"), kv(T$("body.71"), T$("body.72", [D.retailN, D.retailTry])) + kv(T$("body.73"), won(D.retailRev), 'pos') + kv(T$("body.74"), won(D.retailProfit)) + kv(T$("body.75"), won(D.retailInc)) + kv(T$("body.76"), won(D.retailProfit - D.retailInc), 'pos') +
         kv(T$("retailHtml.7"), RETAILS.map(r => `${r.icon}${retailStock[r.id]}`).join(' ')) + (D.clinicTipN ? kv(T$("body.77"), T$("body.78", [D.clinicTipN, won(D.clinicTip)])) : '')) +
       card(T$("body.79"), kv(T$("body.80"), T$("ss.2", [D.drinks])) + DRINKS.map(d => kv(`${d.icon} ${d.name}`, T$("body.81", [D.byDrink[d.id] || 0, drinkStock[d.id], drinkStockC[d.id], d.unit]))).join('') + (D.drinksC ? kv(T$("body.82"), T$("ss.2", [D.drinksC])) : '') + kv(T$("body.83"), `💎${game.tonic} · 💵${game.tonicC}${TONIC.unit}`) + kv(T$("body.84"), game.dia)) +
       card(T$("body.85"), kv(T$("body.86"), T$("ss.1", [D.posts])) + kv(T$("body.87"), T$("body.22", [D.newFollowers]), 'pos') + kv(T$("body.88"), T$("kpi.5", [game.followers.toLocaleString(LOC())])) + kv(T$("body.89"), `+${Math.round(snsBonus() * 100)}%`)) +
@@ -15875,6 +15914,19 @@ function abilChips(s){
     ? focusChip(s) + c(T$("abilChips.1", [pct(s.skill)])) + c(T$("abilChips.2", [pct(s.charm || 1)])) + c(T$("abilChips.3", [pct(s.speed / 2.6)]))
     : c(T$("abilChips.4", [pct(s.skill)])) + c(T$("abilChips.2", [pct(s.charm || 1)])) + c(T$("abilChips.5", [Math.round(ASSIST_BONUS * s.assistSkill * 100)])) + c(T$("abilChips.3", [pct(s.speed / 2.6)]))) + traitChip(s);
 }
+// 📂 132단계: 직원관리 — 직원 카드는 기본 접힘(이름 · 등급 · 교육 · 체력 · 할 일 표시 한 줄) · 누르면 펼침 (그날 정비 동안 기억 · 126단계 foldOpen)
+function stTodo(s){
+  const f = s.fatigue || 0, b = (k, cls = '') => `<span class="stB ${cls}">${T$(k)}</span>`;
+  return (s.depart ? b('m132.bDep', 'neg') : '') + (s.raiseReq ? b('m132.bRaise', 'neg') : '') + (promoReady(s) ? b('m132.bPromo', 'ok') : '') +
+    (sickRisk(s) ? b('m132.bSick', 'neg') : f >= FATIGUE.slowFrom ? b('m132.bTired', 'warn') : '') + (s.abroad && !s.abroad.done ? b('m132.bAbroad') : '');
+}
+function stFold(s, icon, h){
+  const f = s.fatigue || 0, tr = TRAIN[s.role], k = 'st' + s.id, todo = stTodo(s);
+  if (pendingFire === s.id) foldOpen.add(k);
+  return `<details class="stF${todo ? ' todo' : ''}" data-fold="${k}"${foldAttr(k)}><summary><span class="stN">${icon} <b style="color:${dk(s.tagColor)}">${s.name}</b>` +
+    (s.grade ? ` <span class="grade sm" style="background:${gradeCol(s.grade)}">${s.grade}</span>` : '') + (tr ? ` <small>🎓${s.trainLv || 0}/${tr.max}</small>` : '') +
+    ` <small style="color:${dk(fatCol(f))}">⚡${sta(f)}</small></span><span class="stBs">${todo}</span></summary>${h}</details>`;
+}
 function renderStaff(){
   const mgrRows = managers.map(m => {
     const cf = pendingFire === m.id;
@@ -15883,8 +15935,9 @@ function renderStaff(){
       T$("mgrRows.4", [tenureOf(m), tenureOf(m) >= SEV_CFG.minDays ? T$("mgrRows.5", [won(sevEst(m))]) : T$("mgrRows.6", [won(sevEst(m)), SEV_CFG.minDays])]) +
       T$("mgrRows.7", [fatLine(m), won(payOf(m))]) +
       `<div class="btns">${tonicBtn(m)}<button class="btn fire ${cf ? 'cf' : ''}" data-fire="${m.id}">${cf ? T$("mgrRows.8") : T$("sevRows.5")}</button></div></div>`;
-  }).join('');
+  }).map((h, i) => stFold(managers[i], '📋', h)).join('');
   const rows = mgrRows + designers.concat(interns, mkDesigners, mkInterns).map(s => {
+    const icon = s.mk ? (s.role === 'designer' ? '💄' : '🧽') : s.role === 'designer' ? '💇' : '🧑‍🎓';   // 📂 132단계
     const isD = s.role === 'designer';
     const lastD = false;   // 사장님 혼자서도 운영 가능 → 마지막 디자이너도 해고 가능
     const cf = pendingFire === s.id;
@@ -15897,7 +15950,7 @@ function renderStaff(){
     const promoTxt = isD ? abroadAway(s) : promoPanel(s, tenure, ready, dFull, tenure >= SEV_CFG.minDays ? T$("promoTxt.4", [won(sevEst(s))]) : T$("promoTxt.5", [won(sevEst(s)), SEV_CFG.minDays, SEV_CFG.minDays - tenure]));   // 🎓 39단계: 승급 조건 패널
     const tc = trainCost(s), tMax = (s.trainLv || 0) >= TRAIN[s.role].max;
     const incTxt = isD && tenure <= BASE_DAYS && !s.incMode ? T$("incTxt.1", [incPct(incOf(s)), won(s.pay.rev * incOf(s)), won(DESIGNER_BASE)]) : '';
-    return T$("rows.4", [s.mk ? (isD ? '💄' : '🧽') : isD ? '💇' : '🧑‍🎓', dk(s.tagColor), s.name, s.pname || '', gradeCol(s.grade), s.grade || 'B', s.trainLv || 0, TRAIN[s.role].max, s.hireDay, isD && s.fromIntern ? T$("rows.5") : T$("rows.6"), sub, incTxt, promoTxt, abilChips(s), '<br>', fatLine(s), isD ? T$("rows.7", [won(s.pay.rev), incPct(incOf(s)), s.mk ? T$("rows.8") : T$("rows.9", [regCount(s), REG_CFG.maxPer, s.pay.nom || 0, s.pay.regNew || 0])]) : '', won(payOf(s)), lastD ? T$("rows.10") : '', tonicBtn(s), !isD && ready ? T$("rows.11", [s.id, dFull ? 'disabled' : '']) : isD ? abroadBtn(s) : '', s.id, tMax || game.money < tc ? 'disabled' : '', tMax ? T$("rows.12") : T$("rows.13", [won(tc)]), cf ? 'cf' : '', s.id, lastD ? 'disabled' : '', cf ? T$("mgrRows.8") : T$("sevRows.5")]);
+    return stFold(s, icon, T$("rows.4", [s.mk ? (isD ? '💄' : '🧽') : isD ? '💇' : '🧑‍🎓', dk(s.tagColor), s.name, s.pname || '', gradeCol(s.grade), s.grade || 'B', s.trainLv || 0, TRAIN[s.role].max, s.hireDay, isD && s.fromIntern ? T$("rows.5") : T$("rows.6"), sub, incTxt, promoTxt, abilChips(s), '<br>', fatLine(s), isD ? T$("rows.7", [won(s.pay.rev), incPct(incOf(s)), s.mk ? T$("rows.8") : T$("rows.9", [regCount(s), REG_CFG.maxPer, s.pay.nom || 0, s.pay.regNew || 0])]) : '', won(payOf(s)), lastD ? T$("rows.10") : '', tonicBtn(s), !isD && ready ? T$("rows.11", [s.id, dFull ? 'disabled' : '']) : isD ? abroadBtn(s) : '', s.id, tMax || game.money < tc ? 'disabled' : '', tMax ? T$("rows.12") : T$("rows.13", [won(tc)]), cf ? 'cf' : '', s.id, lastD ? 'disabled' : '', cf ? T$("mgrRows.8") : T$("sevRows.5")]));
   }).join('');
   const bossRow = T$("bossRow.1", [regCount(boss), fatLine(boss), tonicBtn(boss)]);
   // 🔥 56단계: 친밀도(상성) 카드 삭제 → 갈등이 있는 직원 쌍만 따로 표시
