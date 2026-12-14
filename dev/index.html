@@ -3456,6 +3456,10 @@ Object.assign(I18N.dict.ko, {
   "m77.rpNone": "⚠️ 지금 갚으면 월말 정산({$0}일 뒤) 때 돈이 모자라요 — 정산을 마친 뒤에 갚는 걸 추천해요",
   "m77.rpBust": "🚨 방금 상환으로 월말 정산 때\n약 <b>{$0}</b>이 모자라 <b>파산</b>할 수 있어요\n(정산까지 {$1}일)",
   "m77.rpWarn": "⚠️ 방금 상환으로 월말 정산 때\n약 <b>{$0}</b>이 모자라 <b>비상 대출</b>이 생겨요\n(정산까지 {$1}일)",
+  "m129.rpSafe": "⚠️ <b>{$0}</b>까지만 갚는 게 안전해요 — 재료를 사고 영업할 돈 <b>{$1}</b>은 남겨 두세요{$2} (⚠️ 표시 금액은 위험)",
+  "m129.rpNone": "⚠️ 지금 갚으면 재료 살 돈({$0})이나 월말 정산 돈이 모자라요{$1} — 돈이 더 모인 뒤에 갚는 걸 추천해요",
+  "m129.tailM": " · 월말 정산까지 {$0}일",
+  "m129.rpLow": "💸 남은 돈이 {$0}뿐이에요\n재료를 살 돈이 모자랄 수 있어요",
   "m77.dEff": "인내심 +{$0}",
   "m78.revT": "📝 오늘의 손님 리뷰",
   "m78.avg": "봄결 평점 <b>★ {$0}</b> <small>(최근 {$1}일 · 리뷰 {$2}일)</small>",
@@ -3570,7 +3574,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "128단계 · 테스트 버전",
+  "m41.cvVer": "129단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3593,7 +3597,7 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m105.cvC2": "Designer",
   "m105.cvC3": "Regular",
   "m105.cvGo": "▶ Open the salon",
-  "m41.cvVer": "Stage 128 · Test build",
+  "m41.cvVer": "Stage 129 · Test build",
 });
 // 🌐 116단계: 영어 전체 번역 (같은 키 · 없는 키는 한국어로 표시) — 새 문구를 넣을 때 여기에도 영어를 같이 넣어 주세요
 Object.assign(I18N.dict.en, {
@@ -5391,6 +5395,10 @@ Object.assign(I18N.dict.en, {
   "m77.rpNone": "⚠️ Repaying now leaves you short at month-end (in {$0} days) — better to repay after the settlement",
   "m77.rpBust": "🚨 That repayment leaves you\nabout <b>{$0}</b> short at month-end — you may go <b>bankrupt</b>\n({$1} day(s) to settlement)",
   "m77.rpWarn": "⚠️ That repayment leaves you\nabout <b>{$0}</b> short at month-end, causing an <b>emergency loan</b>\n({$1} day(s) to settlement)",
+  "m129.rpSafe": "⚠️ It's safe to repay up to <b>{$0}</b> — keep <b>{$1}</b> for supplies and running the salon{$2} (amounts marked ⚠️ are risky)",
+  "m129.rpNone": "⚠️ Repaying now would leave you short for supplies ({$0}) or the month-end settlement{$1} — better to wait until you have more money",
+  "m129.tailM": " · {$0} day(s) to month-end",
+  "m129.rpLow": "💸 Only {$0} left\nYou may not be able to buy supplies",
   "m77.dEff": "Patience +{$0}",
   "m78.revT": "📝 Today's Guest Reviews",
   "m78.avg": "Bomgyeol rating <b>★ {$0}</b> <small>(last {$1} days · {$2} days reviewed)</small>",
@@ -7511,6 +7519,10 @@ I18N.dict.ja = {
   "m77.rpNone": "⚠️ 今返すと月末精算({$0}日後)のときにお金が足りません — 精算を終えてから返すのがおすすめです",
   "m77.rpBust": "🚨 今の返済で月末精算のときに\n約<b>{$0}</b>足りず<b>破産</b>するかもしれません\n(精算まで{$1}日)",
   "m77.rpWarn": "⚠️ 今の返済で月末精算のときに\n約<b>{$0}</b>足りず<b>緊急ローン</b>が発生します\n(精算まで{$1}日)",
+  "m129.rpSafe": "⚠️ <b>{$0}</b>までなら安全です — 材料を買って営業するお金 <b>{$1}</b>は残しておきましょう{$2} (⚠️の金額は危険)",
+  "m129.rpNone": "⚠️ 今返すと材料費({$0})か月末精算のお金が足りなくなります{$1} — お金がもっと貯まってから返すのがおすすめです",
+  "m129.tailM": " · 月末精算まで{$0}日",
+  "m129.rpLow": "💸 残りのお金が{$0}だけです\n材料を買うお金が足りないかもしれません",
   "m77.dEff": "忍耐+{$0}",
   "m78.revT": "📝 今日のお客さんレビュー",
   "m78.avg": "ポムギョルの評価<b>★ {$0}</b> <small>(直近{$1}日 · レビュー{$2}日)</small>",
@@ -7638,7 +7650,7 @@ I18N.dict.ja = {
   "m105.cvC2": "デザイナー",
   "m105.cvC3": "常連のおばあちゃん",
   "m105.cvGo": "▶ 営業をはじめる",
-  "m41.cvVer": "128段階 · テスト版",
+  "m41.cvVer": "129段階 · テスト版",
   "m41.cutTo": "✂ 目標: {$0}",
   "m41.avg": "普通",
   "m41.avgUp": "普通以上",
@@ -15115,13 +15127,17 @@ function debtRepay(amt){
   return amt;
 }
 // 🚨 77단계: 창업 대출 상환에도 월말 정산 위험 경고 — 안전하게 갚을 수 있는 금액(정산 뒤 0원 이상) 안내 · 넘는 버튼엔 ⚠️ (막지는 않음)
-const repaySafe = () => { const r = monthRisk(0); return r ? { amt: Math.max(0, Math.floor(r.end / 10000) * 10000), left: r.left } : null; };
+//  🛡️ 129단계: 안전 금액에서 '재료를 사고 영업할 돈'(REPAY_KEEP · 월 지출의 10% · 최소 200만)은 뺌 — 월말 예상만 보면 지금 현금을 다 갚아도 '안전'으로 나와 재료를 못 사고 손님 0명 → 파산하던 함정 (127단계 시뮬레이션) · 새 달 첫날(월말 예상 없음)에도 안내
+const REPAY_KEEP = { on: true, min: 2000000, costK: 0.1 };
+const repayKeep = () => REPAY_KEEP.on ? Math.max(REPAY_KEEP.min, Math.round(monthCost() * REPAY_KEEP.costK / 10000) * 10000) : 0;
+const repaySafe = () => { const r = monthRisk(0), keep = repayKeep(); if (!r && !keep) return null; return { amt: Math.max(0, Math.floor(Math.min(r ? r.end : Infinity, game.money - keep) / 10000) * 10000), left: r ? r.left : null, keep }; };
 function repayRiskHtml(){
   const R = repaySafe(); if (!R || debtP() + debtArr() <= 0) return '';
   const can = Math.min(debtP() + debtArr(), Math.max(0, game.money)); if (R.amt >= can) return '';
-  return `<div class="riskBox warn">${R.amt > 0 ? T$("m77.rpSafe", [won(R.amt), R.left]) : T$("m77.rpNone", [R.left])}</div>`;
+  const tail = R.left != null ? T$("m129.tailM", [R.left]) : '';   // 🛡️ 129단계
+  return `<div class="riskBox warn">${R.amt > 0 ? T$("m129.rpSafe", [won(R.amt), won(R.keep), tail]) : T$("m129.rpNone", [won(R.keep), tail])}</div>`;
 }
-function repayAfterWarn(){ const r = monthRisk(0); if (r && r.lv) toast(T$(r.lv === 'bust' ? "m77.rpBust" : "m77.rpWarn", [won(-r.end), r.left]).replace(/<[^>]+>/g, '')); }
+function repayAfterWarn(){ const r = monthRisk(0); if (r && r.lv) toast(T$(r.lv === 'bust' ? "m77.rpBust" : "m77.rpWarn", [won(-r.end), r.left]).replace(/<[^>]+>/g, '')); else if (REPAY_KEEP.on && game.money < repayKeep()) toast(T$("m129.rpLow", [won(Math.max(0, game.money))]).replace(/<[^>]+>/g, '')); }
 // 🛡️ 126단계: 상환 금액 버튼은 바로 갚지 않고 입력칸에 더함 → '원금 상환'·'상환'을 눌러야 갚음 · ↺ 초기화 버튼 (잘못 눌러 갚는 사고 방지)
 const AMT_U = () => USD() ? 1000 : 10000;
 const debtCan = () => Math.min(debtP() + debtArr(), Math.max(0, game.money));
