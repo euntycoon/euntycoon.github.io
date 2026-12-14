@@ -1,5 +1,6 @@
 # Play 스토어 소개글 (106단계 기준 · 2026-12-11)
 
+> **12/14 122단계(출시판 1.1) 기준으로 확인** — 106단계 뒤 게임 내용 변화는 언어(한·영·일)·오프라인·광고 보상 종류라 '안내'만 고침.
 > Play Console › 기본 스토어 등록정보에 붙여 넣기. 글자 수 제한: 앱 이름 30자 · 간단한 설명 80자 · 자세한 설명 4,000자.
 
 ## 앱 이름
@@ -57,7 +58,9 @@
 · 하루 몇 분씩 가볍게, 오래 키우는 게임을 찾는 분
 
 ■ 안내
-· 광고는 원할 때만 보는 보상형 광고예요 (다이아, 하루 매출 보너스 등)
+· 한국어 · English · 日本語 지원 (설정에서 언제든 바꿀 수 있어요 · 금액도 원·달러·엔으로 보여요)
+· 인터넷이 없어도 플레이할 수 있어요 (광고 보상만 인터넷이 필요해요)
+· 광고는 원할 때만 보는 보상형 광고예요 (다이아 · 하루 매출 보너스 · 공사 시간 단축 · 헤어쇼 한 번 더 등)
 · 게임 기록은 기기 안에 저장돼요. 앱을 지우면 기록이 사라질 수 있어요
 
 ---
@@ -119,9 +122,10 @@ Build a salon that looks at every guest's heart before their hair!
 · Players who like a few relaxing minutes a day and long-term growth
 
 ■ Notes
-· Ads are optional rewarded ads you choose to watch (diamonds, daily sales bonus, etc.)
+· Play in Korean, English or Japanese — switch anytime in Settings (prices shown in won, dollars or yen)
+· Playable offline (only ad rewards need an internet connection)
+· Ads are optional rewarded ads you choose to watch (diamonds, daily sales bonus, faster construction, an extra hair show try, etc.)
 · Your progress is saved on your device. Deleting the app may erase your progress
-· Supports Korean, English and Japanese
 
 ---
 
@@ -182,6 +186,7 @@ Build a salon that looks at every guest's heart before their hair!
 · 1日数分ずつ気軽に、長く育てるゲームを探している方
 
 ■ ご案内
-· 広告は見たいときだけ見るリワード広告です(ダイヤ、1日の売上ボーナスなど)
+· 韓国語・英語・日本語に対応(設定でいつでも切り替え可能・金額もウォン・ドル・円で表示)
+· オフラインでも遊べます(広告のごほうびだけインターネットが必要です)
+· 広告は見たいときだけ見るリワード広告です(ダイヤ・1日の売上ボーナス・工事時間の短縮・ヘアショーもう一回など)
 · ゲームの記録は端末に保存されます。アプリを削除すると記録が消えることがあります
-· 韓国語・英語・日本語に対応
