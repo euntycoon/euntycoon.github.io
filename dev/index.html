@@ -559,6 +559,8 @@
   .snsAd .btn{width:100%;padding:10px;font-size:14px;background:#d9577f;color:#fff;box-shadow:0 3px 0 #92304f;border-radius:12px}
   .snsAd .btn:disabled{background:#cdbfb3;color:#7d6a5c;box-shadow:none}
   .snsAd .sno{font-size:11px;color:#9a8574;margin-top:6px;line-height:1.4}
+  .snsAd .sfull{font-size:12px;color:#2f6b46;background:#e8f6ec;border:1px solid #b9dfc6;border-radius:10px;padding:6px 8px;margin:0 0 8px;line-height:1.45}
+  .snsAd.full .btn:not(:disabled){background:#b49aa6;box-shadow:0 3px 0 #7d6470}
   .abNote{font-size:11.5px;color:#8c7766;line-height:1.4;padding:2px 2px 4px}
   .chipgo.vipc{background:#fff1c4;border-color:#e0a800;color:#8a5a00}
   .rvTr .c-t{font-weight:bold;color:#b07415;font-size:11.5px;white-space:nowrap}
@@ -3387,6 +3389,8 @@ Object.assign(I18N.dict.ko, {
   "m97.msg": "📣 SNS 유료 광고를 올렸어요 · 광고비 {$0} · 평판 +{$1} · 팔로워 +{$2}명 · 다음 광고는 {$3}일차부터",
   "m97.banner": "📣 유료 광고 효과! 평판 +{$0} · 팔로워 +{$1}명",
   "m97.chip": "📣 유료 광고 가능",
+  "m128.full": "✅ <b>평판은 이미 충분해요</b> — 남은 레벨·확장 조건을 모두 넘었어요. 지금 광고는 <b>팔로워만</b> 늘고 돈만 나가요.",
+  "m128.go": "📣 그래도 광고 올리기 · {$0}",
   "m96.note": "연수 가 있는 동안 출근하지 않고 지명·단골 예약도 받지 않아요 · 그 디자이너 단골은 돌아온 뒤로 미뤄져요 · 나라마다 한 번씩 · 🛡️ 다녀오면 180일 동안 그만두지 않고, 그 뒤에도 그만둘 확률이 줄어요",
   "m96.go": "✈️ {$0} 디자이너 {$1} 연수 출발! (-{$2}) · {$3}~{$4}일차 출근 안 함 · 단골 예약은 미뤄요",
   "m96.back": "✈️ {$0} 디자이너가 {$1} 연수에서 돌아왔어요! {$2}",
@@ -3566,7 +3570,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "127단계 · 테스트 버전",
+  "m41.cvVer": "128단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3589,7 +3593,7 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m105.cvC2": "Designer",
   "m105.cvC3": "Regular",
   "m105.cvGo": "▶ Open the salon",
-  "m41.cvVer": "Stage 127 · Test build",
+  "m41.cvVer": "Stage 128 · Test build",
 });
 // 🌐 116단계: 영어 전체 번역 (같은 키 · 없는 키는 한국어로 표시) — 새 문구를 넣을 때 여기에도 영어를 같이 넣어 주세요
 Object.assign(I18N.dict.en, {
@@ -5324,6 +5328,8 @@ Object.assign(I18N.dict.en, {
   "m97.msg": "📣 Ran an SNS paid ad · cost {$0} · reputation +{$1} · followers +{$2} · next ad from day {$3}",
   "m97.banner": "📣 Paid ad worked! Reputation +{$0} · followers +{$1}",
   "m97.chip": "📣 Paid ad available",
+  "m128.full": "✅ <b>Your reputation is already enough</b> — it clears every remaining level and expansion requirement. An ad now only adds <b>followers</b> and costs money.",
+  "m128.go": "📣 Post an ad anyway · {$0}",
   "m96.note": "While training they don't work or take requests and regular bookings · their regulars are pushed back until they return · once per country · 🛡️ after returning they won't quit for 180 days, and are less likely to quit after that",
   "m96.go": "✈️ Designer {$1} leaves for {$0} training! (-{$2}) · off days {$3}–{$4} · regular bookings pushed back",
   "m96.back": "✈️ Designer {$0} is back from {$1} training! {$2}",
@@ -7440,6 +7446,8 @@ I18N.dict.ja = {
   "m97.msg": "📣 SNS有料広告を出しました · 広告費{$0} · 評判+{$1} · フォロワー+{$2}人 · 次の広告は{$3}日目から",
   "m97.banner": "📣 有料広告の効果!評判+{$0} · フォロワー+{$1}人",
   "m97.chip": "📣 有料広告が出せます",
+  "m128.full": "✅ <b>評判はもう十分です</b> — 残りのレベル・拡張条件をすべて超えました。今の広告は<b>フォロワーが増えるだけ</b>で、お金だけかかります。",
+  "m128.go": "📣 それでも広告を出す · {$0}",
   "m96.note": "研修に行っている間は出勤せず、指名・常連の予約も受けません · そのデザイナーの常連さんは戻ってくるまで延期 · 国ごとに1回ずつ · 🛡️ 行ってくると180日間は辞めず、その後も辞める確率が下がります",
   "m96.go": "✈️ {$0}デザイナーの{$1}研修に出発!(-{$2}) · {$3}〜{$4}日目は出勤なし · 常連の予約は延期します",
   "m96.back": "✈️ {$0}デザイナーが{$1}研修から戻ってきました!{$2}",
@@ -7630,7 +7638,7 @@ I18N.dict.ja = {
   "m105.cvC2": "デザイナー",
   "m105.cvC3": "常連のおばあちゃん",
   "m105.cvGo": "▶ 営業をはじめる",
-  "m41.cvVer": "127段階 · テスト版",
+  "m41.cvVer": "128段階 · テスト版",
   "m41.cutTo": "✂ 目標: {$0}",
   "m41.avg": "普通",
   "m41.avgUp": "普通以上",
@@ -9962,15 +9970,17 @@ function outingChip(){
   return goChip('hire', left <= 1 ? T$("m95.chipTmr", [won(outingCost())]) : T$("m95.chip", [left, D, D + 1, won(outingCost())]), 'vipc', 'mgmt');
 }
 // 📣 97단계: SNS 유료 광고 (12/10 사용자 결정 '일주일에 한 번' · 평판 올리기) — 광고로 오른 평판은 가격 등급 계산에서 뺌 (game.paidRep)
-const SNSAD_CFG = { on: true, every: 7, tiers: [ { lv: 1, cost: 300000, rep: 10, fol: 100 }, { lv: 4, cost: 1500000, rep: 20, fol: 300 }, { lv: 7, cost: 5000000, rep: 30, fol: 600 } ] };
+const SNSAD_CFG = { on: true, every: 7, tiers: [ { lv: 1, cost: 300000, rep: 10, fol: 100 }, { lv: 4, cost: 1500000, rep: 20, fol: 300 }, { lv: 7, cost: 5000000, rep: 30, fol: 600 } ], repFull: true };   // 128단계 repFull: 평판이 충분하면 알림 칩 숨김 + 안내
 const snsAdTier = () => SNSAD_CFG.tiers.filter(t => game.level >= t.lv).pop() || SNSAD_CFG.tiers[0];
 const snsAdNext = () => game.snsAd ? game.snsAd.d + SNSAD_CFG.every : 0;   // 이 날부터 다시 가능
 const snsAdWait = () => Math.max(0, snsAdNext() - Math.max(1, day));
 function snsAdHtml(){
   if (!SNSAD_CFG.on) return '';
   const t = snsAdTier(), w = snsAdWait(), poor = game.money < t.cost;
-  const btn = w ? T$("m97.wait", [w]) : poor ? T$("m97.poor", [won(t.cost)]) : T$("m97.go", [won(t.cost)]);
-  return `<div class="snsAd"><div class="sat">${T$("m97.hd")}</div><div class="sad">${T$("m97.sub", [won(t.cost), t.rep, t.fol])}</div>` +
+  const full = snsAdUseless();   // 📣 128단계
+  const btn = w ? T$("m97.wait", [w]) : poor ? T$("m97.poor", [won(t.cost)]) : T$(full ? "m128.go" : "m97.go", [won(t.cost)]);
+  return `<div class="snsAd${full ? ' full' : ''}"><div class="sat">${T$("m97.hd")}</div><div class="sad">${T$("m97.sub", [won(t.cost), t.rep, t.fol])}</div>` +
+    (full ? `<div class="sfull">${T$("m128.full")}</div>` : '') +
     `<button class="btn" data-snsad="1" ${w || poor || phase === 'over' ? 'disabled' : ''}>${btn}</button>` +
     `<div class="sno">${T$("m97.tier")}${game.priceBase != null ? '<br>' + T$("m97.price") : ''}</div></div>`;
 }
@@ -9990,7 +10000,10 @@ function snsAdGo(){
   if (modalBg.style.display === 'flex'){ document.querySelectorAll('.mMoney').forEach(el => { el.textContent = won(game.money); }); renderSales(); }
   try { saveGame(true); } catch (er) {}
 }
-const snsAdChip = () => SNSAD_CFG.on && phase === 'maintenance' && !snsAdWait() && game.money >= snsAdTier().cost * 3 ? goChip('sns', T$("m97.chip")) : '';
+// 📣 128단계: 평판이 이미 충분하면(남은 레벨·확장 평판 조건을 모두 넘고 손님 유입 보너스도 최대) 유료 광고는 팔로워만 늘어남 → 알림 칩 숨김 · SNS 칸에 안내 (12/14 시뮬레이션: 후반 광고비가 한 달 흑자를 다 먹어 엔딩이 늦어짐)
+const repNeedLeft = () => Math.max(0, ...LEVELS.filter(L => L.lv > game.level).map(L => L.rep), ...STAGES.slice(stage + 1).map(s => s.needRep || 0));
+const snsAdUseless = () => SNSAD_CFG.repFull && (game.best || 0) >= repNeedLeft() && game.rep >= REP_FLOW * (FLOW_MAX - 1);
+const snsAdChip = () => SNSAD_CFG.on && phase === 'maintenance' && !snsAdWait() && !snsAdUseless() && game.money >= snsAdTier().cost * 3 ? goChip('sns', T$("m97.chip")) : '';
 // 영업 시작 때 (startDay 끝): 야유회 날이면 첫날 비용·효과 후 바로 마감
 function outingStartDay(){
   const D = outingStart(day); if (!D || !outingOn(day)) return false;
