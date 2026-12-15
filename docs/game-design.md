@@ -645,9 +645,9 @@
 - [ ] 헤어쇼 주제·컬러·의상 이름(`HS_THEMES`·`HS_COLS`·`HS_FITS`)을 문구 사전으로 옮기기 — 프로젝트 원칙(문구 사전 관리) (12-1 · 13-1)
 
 **앱 아이콘 교체** (12/11 사용자 결정 · 출시 전에 꼭)
-- (12/15 확인) **Play 앱(Capacitor · `android-app/`)은 이미 새 아이콘** · 웹(PWA)의 루트 `icon-*.png`·maskable은 아직 옛 가위 그림 → 아래는 웹 쪽 + 스토어 아이콘 확인만 남음
-- [ ] 새 아이콘 = **코르크판 폴라로이드 속 가게 앞 원장님 · OPEN!** — 원본 `samples/icon-cand-c1.png` (512px · 그리는 코드 `samples/cover-icon.html`의 K6). 지금 앱 아이콘(`icon-*.png` · 가위 그림)을 이걸로 바꾼다
-- [ ] 바꿀 파일: `icon-512.png` · `icon-192.png` · maskable(동그랗게 잘려도 얼굴·가게·OPEN!이 남게 여백 확인) · `manifest.webmanifest` 아이콘 목록 · PWABuilder로 .aab 다시 만들 때 반영 · **Play Console 스토어 아이콘(512px)**도 같이 교체
+- (12/15) **Play 앱(Capacitor · `android-app/`)과 웹(PWA) 아이콘 모두 새 아이콘** · 남은 것은 Play Console 스토어 아이콘(사용자)
+- [x] 새 아이콘 = **코르크판 폴라로이드 속 가게 앞 원장님 · OPEN!** — 원본 `samples/icon-cand-c1.png` (512px · 그리는 코드 `samples/cover-icon.html`의 K6). 지금 앱 아이콘(`icon-*.png` · 가위 그림)을 이걸로 바꾼다
+- [x] (12/15 웹 4개 교체 · maskable은 갈색 바탕 75%·67% · manifest는 파일 이름 그대로라 수정 없음 · Play 스토어 아이콘은 사용자) 바꿀 파일: `icon-512.png` · `icon-192.png` · maskable(동그랗게 잘려도 얼굴·가게·OPEN!이 남게 여백 확인) · `manifest.webmanifest` 아이콘 목록 · PWABuilder로 .aab 다시 만들 때 반영 · **Play Console 스토어 아이콘(512px)**도 같이 교체
 
 **크레딧** (12/11 사용자 결정 · 출시 전에 한 번에)
 - [x] (121단계 `m121.credit` · 접는 칸) 설정 맨 아래에 '크레딧' 칸 만들기 — 글꼴: 고운돋움 (Gowun Dodum Project Authors) · 푸어스토리 (윤디자인) · 요모기 (Yomogi Project Authors · 117단계 일본어용) — SIL Open Font License 1.1 (`fonts/*/OFL.txt`) · 그 밖의 출처(사용자 Gemini 도트 그림 · 광고 SDK 오픈소스 라이선스 등)도 같이 정리 · 문구는 사전(`I18N.dict.ko`)에
@@ -754,3 +754,4 @@
 - **135단계 (12/15)**: 📝 SNS 탭 설명 줄·부제 삭제 (13-1)
 - **136단계 (12/15)**: 📝 은행 창 설명 줄 삭제·짧게 (월말 정산 상환 칸 포함) (13-1)
 - **문서 정리 (12/15 · 규칙·수치 변경 없음)**: `docs/pending-1207.md`와 현재상태의 결정 대기를 15장(난이도·밸런스 · 콘텐츠·화면)과 16장(화면 문구·표시 · 저장 확인)으로 합침 · 16장 아이콘: Play 앱은 이미 새 아이콘이라 웹·스토어 아이콘만 남음
+- **웹 아이콘 (12/15)**: 루트 `icon-*.png` 4개를 새 아이콘으로 교체 (16장 앱 아이콘 교체 · Play 스토어 아이콘만 남음)
