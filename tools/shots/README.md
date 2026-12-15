@@ -14,3 +14,4 @@ MODE=first node s4.js                              # 첫 매장 (15·22일)
 - 영어·일본어판: 앞에 `LANG2=en` 또는 `LANG2=ja` · 결과 폴더는 `OUTDIR=…` (예: `LANG2=en OUTDIR=$PWD/out_en node s4.js`) · 표지만: `node cover.js`
 - 고른 것: `docs/play-screenshots/ko` · `en` · `ja` (+ 각 `tall/`)
 - 매장 캡처 직전 손님 인내심을 70 이상으로 올려 화난 얼굴이 덜 보이게 함 (`s4.js`).
+- 그래픽 이미지(1024×500): 표지 코르크 게시판을 가로로 다시 배치 · 오른쪽 사진은 `02-final-salon` 일부 → `LANG2=ko CROP=잘라낸.png W=1024 H=500 DPR=1 node feat.js` (잘라낸 곳: 02 사진의 x 0~560 · y 560~1080) · 투명 없이 RGB로 저장
