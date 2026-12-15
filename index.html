@@ -340,6 +340,16 @@
   details.card>summary::after{content:'▾';color:#8c7766;font-size:22px;line-height:1;padding:0 2px;transition:transform .15s}   /* 68단계: 13 → 22px */
   details.card[open]>summary::after{transform:rotate(180deg)}
   details.card[open]>summary{margin-bottom:6px}
+  details.stF{margin:6px 0;border-radius:12px;background:#fffaf3;border:1px solid #ead9c6}
+  details.stF>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 10px;font-size:14px;cursor:pointer}
+  details.stF>summary::-webkit-details-marker{display:none}
+  details.stF>summary::after{content:'▾';color:#8c7766;font-size:20px;line-height:1;transition:transform .15s}
+  details.stF[open]>summary::after{transform:rotate(180deg)}
+  details.stF>.si{margin:0 6px 6px}
+  details.stF .stN small{font-size:12px;color:#8c7766}
+  details.stF .stBs{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;margin-left:auto}
+  .stB{font-size:11px;padding:1px 6px;border-radius:9px;background:#efe5d8;color:#6b5546;white-space:nowrap}
+  .stB.neg{background:#ffe1e1;color:#b8323f}.stB.ok{background:#dff4e6;color:#2e7d4f}.stB.warn{background:#fff1c9;color:#8a6410}
   details.rdet.fold>summary{cursor:pointer}   /* 126단계: 지각 기록 접기 */
   .amtFlash{animation:amtF .7s}@keyframes amtF{0%{background:#ffe08a}100%{}}   /* 126단계: 금액 버튼 → 입력칸 반짝 */
   .bankRow .btn.amtClr{padding:6px 8px;background:#b9a48f;box-shadow:0 3px 0 #7d6a58}
@@ -559,6 +569,8 @@
   .snsAd .btn{width:100%;padding:10px;font-size:14px;background:#d9577f;color:#fff;box-shadow:0 3px 0 #92304f;border-radius:12px}
   .snsAd .btn:disabled{background:#cdbfb3;color:#7d6a5c;box-shadow:none}
   .snsAd .sno{font-size:11px;color:#9a8574;margin-top:6px;line-height:1.4}
+  .snsAd .sfull{font-size:12px;color:#2f6b46;background:#e8f6ec;border:1px solid #b9dfc6;border-radius:10px;padding:6px 8px;margin:0 0 8px;line-height:1.45}
+  .snsAd.full .btn:not(:disabled){background:#b49aa6;box-shadow:0 3px 0 #7d6470}
   .abNote{font-size:11.5px;color:#8c7766;line-height:1.4;padding:2px 2px 4px}
   .chipgo.vipc{background:#fff1c4;border-color:#e0a800;color:#8a5a00}
   .rvTr .c-t{font-weight:bold;color:#b07415;font-size:11.5px;white-space:nowrap}
@@ -947,7 +959,7 @@
   .cvArt .cvVer{position:absolute;left:0;right:0;top:96.6%;margin:0;text-align:center;font-size:clamp(10px,2.6vw,13px);color:#7a6555}
   html:not([lang=en]) #cover.art > :not(.cvArt):not(#cvArtBg){display:none}
   html[lang=en] #cover .cvArt{display:none}
-  html[lang=en] #cover.art{background:linear-gradient(#bde5f3 0%,#e8f6f3 46%,#fde8ee 100%);justify-content:space-between}
+  html[lang=en] body:not(.thMemo) #cover.art{background:linear-gradient(#bde5f3 0%,#e8f6f3 46%,#fde8ee 100%);justify-content:space-between}
   @keyframes cvFade{0%{opacity:0;transform:scale(1.03)}100%{opacity:1;transform:none}}
   @keyframes cvGlow{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
   @media(prefers-reduced-motion:reduce){#cover *{animation:none !important}}
@@ -961,7 +973,7 @@
   #drinkBar .dpill{position:absolute;top:-9px;right:3px;z-index:1;min-height:18px;padding:0 6px;border-radius:9px;border:1.5px solid #d9c3a8;background:#f3e8da;color:#8c7766;font-family:inherit;font-size:10px;font-weight:bold;line-height:15px;white-space:nowrap}
   #drinkBar .dpill.on{background:#3fb8a2;border-color:#8ff0c6;color:#fff}
   #drinkBar .dpill::before{content:'';position:absolute;inset:-8px -4px -6px}
-  .stBar{grid-template-columns:5.2em minmax(0,1fr) auto 2.6em}
+  .stBar{grid-template-columns:6.2em minmax(0,1fr) auto 2.6em}   /* 138단계: 5.2em → 6.2em (영어·일본어 항목 이름이 막대와 겹침) */
   .stBar>small{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   @media(max-width:760px){
     #drinkBar .dlab{flex:0 0 auto}
@@ -1889,6 +1901,14 @@ const I18N = {
   "resvCard.19": "내일은 예약이 없어요. 워크인 손님 위주로 와요.",
   "resvCard.20": "<div class=\"use\" style=\"margin-top:6px\">⏰ 마지막 접수: 커트·드라이·다운펌 마감 30분 전 · 클리닉·염색 1시간 전 · 일반펌·탈색 1시간 30분 전 · 열펌 2시간 전 · 같은 디자이너의 같은 시간엔 1명만 예약돼요.<br>📈 예약 문화 성장도 {$0}% · 일반 손님 예약 비율 약 {$1}% · 단골 예약 확률 {$2}%</div>",
   "resvCard.21": "개점 전 확인 · 거절/변경 하루 {$0}회",
+  "m131.resvSum": "{$0}건{$1} · 변경 {$2}회 남음",
+  "m131.resvCap": " · 한도 {$0}/{$1}",
+  "m132.bDep": "🚪 퇴사 고민",
+  "m132.bRaise": "💰 인상 요청",
+  "m132.bPromo": "⬆️ 승급 가능",
+  "m132.bSick": "🤒 병가 위험",
+  "m132.bTired": "😮‍💨 지침",
+  "m132.bAbroad": "✈️ 연수 중",
   "title.1": "🕙 예약 시간 선택",
   "items.1": "{$0} 예약 있음",
   "title.2": "💇 담당 디자이너 선택",
@@ -2242,8 +2262,8 @@ const I18N = {
   "b.1": "<button class=\"btn\" data-{$0}=\"{$1}\" {$2}>-{$3}만 원</button>",
   "debtRepayHtml.1": "<div class=\"debtBox\">🏦 창업 대출 남은 원금 <span class=\"big\">{$0}</span>{$1}<br>",
   "debtRepayHtml.2": "<br>⏰ 연체 이자 <b class=\"neg\">{$0}</b> (상환 시 먼저 정리 · 연체 중 가산금리 +{$1}%p)",
-  "debtRepayHtml.3": "📈 금리 <b>{$0}</b> · 다음 달 원리금 <b class=\"neg\">{$1}</b> <span class=\"use\">(원금 {$2} + 이자 {$3} · {$4}회 남음)</span> · 📊 신용 {$5}<br>",
-  "debtRepayHtml.4": "<span style=\"font-size:11.5px;color:#8c7766\">원리금(원금+이자)은 매달 월말 정산에서 자동 납부(운영비 지급 후 남은 돈) · 추가로 원금을 미리 갚으면 남은 기간 월 상환액이 줄어요 · 원금 {$0}원 상환마다 신용 +{$1} (한 달 최대 +{$2})</span></div>",
+  "debtRepayHtml.3": "📈 금리 <b>{$0}</b> · 다음 달 원리금 <b class=\"neg\">{$1}</b> <span class=\"use\">({$4}회 남음)</span> · 📊 신용 {$5}<br>",
+  "debtRepayHtml.4": "<span style=\"font-size:11.5px;color:#8c7766\">원금 {$0}원 갚을 때마다 신용 +{$1} (월 최대 +{$2})</span></div>",
   "debtRepayHtml.5": "<div class=\"bankGrid dp\">{$0}<button class=\"btn\" data-{$1}=\"{$2}\" {$3}>가능 전액<br><small>{$4}</small></button></div>",
   "debtRepayHtml.6": "<div class=\"bankRow\"><input type=\"number\" id=\"{$0}Amt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"직접 입력 (만 원 단위)\">{$3}<button class=\"btn\" data-{$1}in=\"1\" style=\"background:#a8644a;box-shadow:0 3px 0 #5a3020\" {$2}>원금 상환</button></div>",
   "debtRepayHtml.7": "<div class=\"rdet\">🎉 창업 대출을 모두 갚았어요!</div>",
@@ -2289,13 +2309,13 @@ const I18N = {
   "designerRank.1": "<div class=\"rks\"><span>오늘 {$0} · {$1}건{$2}</span><span>💖 단골 {$3}명{$4}</span></div></div>",
   "designerRank.2": " (💖지명 {$0})",
   "moneyCard.1": "💸 이번 달 예상 지출",
-  "moneyCard.2": "💇 직원 급여 (디자이너·인턴·매니저)",
+  "moneyCard.2": "💇 직원 급여",
   "moneyCard.3": "⚡ 전기세 누적",
   "moneyCard.4": "💧 수도세 누적",
   "moneyCard.5": "<div class=\"kv tot\"><span>운영비 합계</span><b class=\"neg\">{$0}</b></div>",
-  "moneyCard.6": "🏦 예상 대출 상환 (창업 대출 원리금{$0}{$1})",
-  "moneyCard.7": "·연체",
-  "moneyCard.8": "·은행 이자",
+  "moneyCard.6": "🏦 대출 상환 예상{$0}{$1}",
+  "moneyCard.7": " +연체",
+  "moneyCard.8": " +은행 이자",
   "moneyCard.9": "정산까지 {$0}일 · {$1}일차 마감 · 대출 상환은 운영비 지급 후 남은 돈에서",
   "moneyCard.10": "🏦 창업 대출 · 보증금 · 신용",
   "moneyCard.11": "창업 대출 남은 원금",
@@ -2303,13 +2323,13 @@ const I18N = {
   "moneyCard.13": "창업 대출 금리",
   "moneyCard.14": "🏠 보증금 (자산)",
   "moneyCard.15": "📊 신용도",
-  "moneyCard.16": "💎 순자산 (보유 돈 + 보증금 − 모든 대출)",
+  "moneyCard.16": "💎 순자산",
   "moneyCard.17": "🏦 자금 현황",
   "moneyCard.18": "💰 보유 돈",
   "moneyCard.19": "대출 잔액",
   "moneyCard.20": "└ 은행 대출 · 비상 대출",
   "moneyCard.21": "남은 대출 가능 한도",
-  "moneyCard.22": "누적 대출 한도 (신용 {$0} x{$1})",
+  "moneyCard.22": "대출 한도",
   "moneyCard.23": "적용 이자",
   "moneyCard.24": "다음 정산 예상 이자",
   "moneyCard.25": "<button class=\"btn bankGo\" data-bank=\"1\">🏦 은행 열기 · 대출 / 상환</button>",
@@ -2422,7 +2442,7 @@ const I18N = {
   "body.61": "🔋 체력 (컨디션)",
   "body.62": "😵 체력 고갈 퇴사",
   "body.63": "⚠️ 퇴사 위험",
-  "body.64": "내일 아침 +{$0} · 휴무 다음 날 100 · 💊 {$1}{$2}",
+  "body.64": "💊 {$1}{$2}",
   "body.65": "⏰ 오늘 지각",
   "body.66": "{$0}분 · 벌금 {$1}",
   "body.67": "<div class=\"rdet\">오늘은 지각한 직원이 없어요.</div>",
@@ -2491,7 +2511,7 @@ const I18N = {
   "h.3": "<div class=\"sec\">✨ 헤어샵 확장 완료 후 업그레이드</div>",
   "h.4": "<div class=\"si exp{$0}\"><div class=\"ic\">{$1}</div><div class=\"info\"><b>{$2}</b> · 총 <span class=\"pr\">{$3}</span><br>",
   "h.5": "<span class=\"use\">공사비 {$0} + 보증금 추가 {$1}</span><br>",
-  "h.6": "🏠 월세 {$1} → <b class=\"neg\">{$2}</b> (공사 완료 후)<br>⏱️ 공사 기간 <b>{$3}분</b> (현실 시간)<br><span class=\"use\">조건: 매장 Lv.{$4} · 평판 {$6} 이상 · {$5}</span></div>",
+  "h.6": "🏠 월세 {$1} → <b class=\"neg\">{$2}</b><br>⏱️ 공사 기간 <b>{$3}분</b><br><span class=\"use\">조건: 매장 Lv.{$4} · 평판 {$6} 이상 · {$5}</span></div>",
   "h.7": "<button class=\"btn\" data-exp=\"1\" {$0}>공사<br>시작</button></div>",
   "h.8": "<div class=\"si exp full\"><div class=\"ic\">🏆</div><div class=\"info\"><b>최대 확장 완료!</b><br>헤어샵 확장과 💄 메이크업실 오픈까지 모두 마쳤어요.</div></div>",
   "abilTxt.1": "능력치: 시술 속도 {$0} · 이동 {$1}",
@@ -2505,9 +2525,9 @@ const I18N = {
   "mgrRows.2": " <b class=\"neg\">({$0} 휴무)</b>",
   "mgrRows.3": "<span class=\"abil\">💳 계산 대행</span><span class=\"abil\">🙋 상담 지원</span><span class=\"abil\">🛍️ 판촉 (수익금 {$0}% 인센)</span><span class=\"abil\">🔋 직원 체력 소모 -{$1}%</span><span class=\"abil\">⏳ 손님 인내심 +{$2}%</span><br>",
   "mgrRows.4": "💼 근속 {$0}일 · 퇴직금 {$1}<br>",
-  "mgrRows.5": "<b class=\"pos\">{$0}</b> (퇴사 시 지급)",
-  "mgrRows.6": "적립 중 {$0} · {$1}일부터 지급",
-  "mgrRows.7": "{$0}<span class=\"use\">누적 급여 {$1} (해고 시 즉시 지급)</span></div>",
+  "mgrRows.5": "<b class=\"pos\">{$0}</b>",
+  "mgrRows.6": "적립 중 {$0} · {$1}일부터",
+  "mgrRows.7": "{$0}<span class=\"use\">누적 급여 {$1}</span></div>",
   "mgrRows.8": "정말 해고",
   "offTxt.10": " · 휴무 {$0}{$1}",
   "sickTxt.1": " · <b class=\"neg\">🤒 내일 병가 예정</b>",
@@ -2519,10 +2539,10 @@ const I18N = {
   "promoTxt.1": "<br><span class=\"use\">🎓 디자이너 승급: 근속 <b class=\"{$0}\">{$1}/{$2}일</b> · 교육 <b class=\"{$3}\">{$4}/{$5}</b>{$6}<br>💼 퇴직금 {$7}</span>",
   "promoTxt.2": " · <b class=\"neg\">디자이너 자리 부족</b>",
   "promoTxt.3": " · <b class=\"pos\">승급 가능!</b>",
-  "promoTxt.4": "<b class=\"pos\">{$0}</b> (퇴사·승급 시 지급)",
-  "promoTxt.5": "적립 중 {$0} · 근속 {$1}일부터 지급 ({$2}일 남음)",
-  "incTxt.1": "<br><span class=\"use\">{$0} 환산 {$1} / 기본급 {$2} 넘으면 조기 전환</span>",
-  "rows.4": "<div class=\"si st\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b style=\"color:{$1}\">{$2}</b> <span class=\"use\">{$3}</span> <span class=\"grade sm\" style=\"background:{$4}\">{$5}</span> <span class=\"cnt\">🎓 Lv.{$6}/{$7}</span><br>{$8}일차 {$9} · {$10}{$11}{$12}<br>{$13}{$14}{$15}{$16}<span class=\"use\">누적 급여 {$17} (해고 시 즉시 지급){$18}</span></div>\n      <div class=\"btns\">{$19}{$20}<button class=\"btn train\" data-train=\"{$21}\" {$22}>{$23}</button>\n      <button class=\"btn fire {$24}\" data-fire=\"{$25}\" {$26}>{$27}</button></div></div>",
+  "promoTxt.4": "<b class=\"pos\">{$0}</b>",
+  "promoTxt.5": "적립 중 {$0} · {$1}일부터",
+  "incTxt.1": "<br><span class=\"use\">{$0} 환산 {$1} / 기본급 {$2}</span>",
+  "rows.4": "<div class=\"si st\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b style=\"color:{$1}\">{$2}</b> <span class=\"use\">{$3}</span> <span class=\"grade sm\" style=\"background:{$4}\">{$5}</span> <span class=\"cnt\">🎓 Lv.{$6}/{$7}</span><br>{$8}일차 {$9} · {$10}{$11}{$12}<br>{$13}{$14}{$15}{$16}<span class=\"use\">누적 급여 {$17}{$18}</span></div>\n      <div class=\"btns\">{$19}{$20}<button class=\"btn train\" data-train=\"{$21}\" {$22}>{$23}</button>\n      <button class=\"btn fire {$24}\" data-fire=\"{$25}\" {$26}>{$27}</button></div></div>",
   "rows.5": "디자이너 시작",
   "rows.6": "채용",
   "rows.7": "이번 달 개인 매출 <span class=\"pr\">{$0}</span> · 인센티브 계약 <b>{$1}</b><br>{$2}",
@@ -2532,7 +2552,7 @@ const I18N = {
   "rows.11": "<button class=\"btn goBtn\" data-promo=\"{$0}\" {$1}>🎓 승급<br><small>디자이너</small></button>",
   "rows.12": "교육 완료",
   "rows.13": "🎓 교육<br><small>{$0}</small>",
-  "bossRow.1": "<div class=\"si st\"><div class=\"ic\">👑</div><div class=\"info\"><b style=\"color:#b07415\">사장님</b> <span class=\"cnt\">퇴사 없음</span><br>카운터 계산 · 직접 상담·시술·보조 · 💖 단골 {$0}명<br>{$1}<span class=\"use\">체력이 떨어지면 사장님 작업도 느려져요</span></div><div class=\"btns\">{$2}</div></div>",
+  "bossRow.1": "<div class=\"si st\"><div class=\"ic\">👑</div><div class=\"info\"><b style=\"color:#b07415\">사장님</b><br>💖 단골 {$0}명<br>{$1}</div><div class=\"btns\">{$2}</div></div>",
   "cpCard.1": "<div class=\"card\"><h4>🔥 직원 갈등</h4>",
   "cpCard.3": "<span class=\"bd negc\" title=\"{$0} × {$1} · 갈등 {$2}{$3}\">{$4}{$5}·{$6}<b>{$7}</b></span>",
   "cpCard.4": " · 퇴사 위험",
@@ -2540,7 +2560,7 @@ const I18N = {
   "cpCard.6": "🗂️ 매니저 없음",
   "cpCard.7": "<div class=\"use\" style=\"margin-top:4px\">체력이 바닥난 직원이 신경전을 벌이면 갈등이 쌓여요. 갈등 60 이상이면 정비 시간에 둘 중 한 명이 퇴사할 수 있어요. 💊 피로회복제 · 휴무 · 회식 · 매니저 중재로 풀어 주세요.</div></div>",
   "renderStaff.1": "<div class=\"si\">👑 아직 직원이 없어요. 사장님 혼자 운영 중이에요. 면접 탭에서 디자이너·인턴을 채용할 수 있어요.</div>",
-  "incCtl.1": "<div class=\"card incCard\"><h4>🎯 디자이너 인센티브 비율 <small>신규 채용 계약에 적용 · 기본 {$0}</small></h4>",
+  "incCtl.1": "<div class=\"card incCard\"><h4>🎯 디자이너 인센티브 비율 <small>새 계약 · 기본 {$0}</small></h4>",
   "incCtl.2": "<div class=\"incRow\"><button class=\"incBtn\" data-incstep=\"-1\" aria-label=\"인센티브 1% 내리기\">−</button><div class=\"incMid\"><b class=\"incVal\">{$5}</b><input type=\"range\" min=\"{$1}\" max=\"{$2}\" step=\"1\" value=\"{$3}\" data-inc=\"1\"><div class=\"incEnds\"><span>{$0}</span><span>{$4}</span></div></div><button class=\"incBtn\" data-incstep=\"1\" aria-label=\"인센티브 1% 올리기\">+</button></div>",
   "incCtl.3": "면접 지원자 수준: {$0} · 비율이 높을수록 좋은 지원자가 오지만 급여 부담도 커져요. 이미 채용한 디자이너는 계약 비율 그대로예요.",
   "incStep.1": "🎯 인센티브 비율은 {$0} ~ {$1} 사이로만 정할 수 있어요.",
@@ -2565,9 +2585,9 @@ const I18N = {
   "fineCard.10": "<div class=\"use\" style=\"margin-top:6px\">지각 1분당 {$0} 벌금이 쌓여 분기마다 회식비로 써요(인당 {$1}~). 모자란 돈은 사장님이 내고, 회식에 온 직원은 체력이 회복돼요.</div>",
   "capTxt.1": "<span class=\"pr\">🔒 💄 메이크업실 오픈 후 {$0} 가능</span>",
   "capTxt.2": "설치",
-  "capTxt.3": "<span class=\"pr\">🔒 매장 Lv.{$0} 이상 채용 가능 (현재 Lv.{$1})</span>",
-  "capTxt.4": "<span class=\"pr\">현재 매장 최대 · 확장 시 늘어나요</span>",
-  "capTxt.5": "<span class=\"pr\">최대 보유 달성</span>",
+  "capTxt.3": "<span class=\"pr\">🔒 Lv.{$0}부터</span>",
+  "capTxt.4": "",
+  "capTxt.5": "",
   "priceTxt.1": "채용 비용: <span class=\"pr\">무료 (0원)</span>",
   "hireLock.1": "<span class=\"pr\">📖 스토리 1장에서 채용이 열려요</span><br><span class=\"use\">프롤로그(첫 손님 10명)를 마치면 다음 정비 시간에 시작돼요</span>",
   "hireLock.2": "📖 지금은 사장님 혼자 가게를 꾸려 가는 프롤로그예요. 첫 손님 10명을 맞이하면 다음 정비 시간에 1장이 시작되고, 그때부터 직원을 채용할 수 있어요.",
@@ -2581,7 +2601,7 @@ const I18N = {
   "diaTiles.3": "보유 <b>{$0}{$1}</b>",
   "diaTiles.4": "체력 +{$0}<br>하루 소모 -{$1}%",
   "renderShop.1": "<div class=\"sec\">🤖 자동 배급 <span>(보유 재고 안에서만 · 재고 소진 시 자동 OFF · ☕ 인내심 {$0}% 이하 · 🍪 {$1}% 이하 · 💊 체력 {$2} 이하)</span></div><div class=\"autoWrap\">{$3}</div>",
-  "renderShop.2": "<div class=\"svHead\">💎 다이아 구매 <span>(보유 <b>💎 {$0}</b> · 효과 높음)</span></div><div class=\"svGrid\">{$1}</div>",
+  "renderShop.2": "<div class=\"svHead\">💎 다이아 구매 <span>(보유 <b>💎 {$0}</b>)</span></div><div class=\"svGrid\">{$1}</div>",
   "renderShop.3": "<div class=\"svHead\">💵 현금 구매 <small style=\"font-size:11.5px;color:#b5651d\">· 음료·간식 하루 {$1}개까지</small> <span>(게임 내 돈 · 다이아보다 비싸고 효과는 낮아요 · 음료·간식은 합쳐서 <b>하루 {$1}개</b>까지 손님에게 줄 수 있어요 · 피로회복제는 제한 없음 · 재고 따로 보관)</span></div><div class=\"svGrid\">{$0}</div>",
   "renderShop.4": "<div class=\"use\" style=\"margin:2px 2px 8px\">☕🍪 음료·간식은 영업 중 인내심 {$0}% 이하 손님에게 대접 (팁은 시술 가격 상한 유지){$1} · 💊 피로회복제는 영업 중 💊 선택 후 직원 탭 / '직원관리' 탭에서 사용</div>",
   "renderShop.5": " · 유료 판매 적용",
@@ -2590,21 +2610,21 @@ const I18N = {
   "bundleHtml.2": " · {$1}클리닉제 예비 {$0}개",
   "bundleHtml.3": "<button class=\"btn {$0}\" data-bundle=\"{$1}\" data-opt=\"{$2}\" {$3}>각 {$4}개{$5}<br><small>{$6}</small></button>",
   "own.1": "보유 {$0}개",
-  "own.2": "잔여 {$0}/{$1}회 · 예비 {$2}개 (총 {$3}회분)",
+  "own.2": "잔여 {$0}/{$1}회 · 예비 {$2}개",
   "own.3": "사용 중 {$0}/{$1} · 예비 {$2}개",
   "unitTxt.1": "1개 단위 구매",
   "unitTxt.2": "{$0}개 묶음 구매",
   "unitTxt.3": "{$0}개 일괄 구매",
   "btns.1": "<button class=\"btn {$0}\" data-id=\"{$1}\" data-n=\"{$2}\" {$3}>{$4}개<br><small>{$5}</small></button>",
-  "renderShop.7": "<div class=\"si\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b>{$1}</b> {$2} /개<br>{$3} · {$4}{$5}</div>\n      {$6}</div>",
+  "renderShop.7": "<div class=\"si\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b>{$1}</b> {$2} /개<br>{$4}{$5}</div>\n      {$6}</div>",
   "renderShop.8": "1회 소모",
   "renderShop.9": "1개 = 30회분",
   "renderShop.10": "회 사용 가능",
   "renderShop.11": "<br><span class=\"use\">{$0} · 사용: {$1}</span>",
-  "renderRetail.1": "<div class=\"rt\" style=\"grid-column:1/-1\"><div class=\"rtT\"><span class=\"ic\">{$4}</span><b>판촉 제품 일괄 구매</b><span class=\"pr\">세트 {$0}</span></div><div class=\"rtS\">{$1} 5종을 한 번에</div><div class=\"rtS\">재고 {$2}</div><div class=\"rtB\">{$3}</div></div>",
+  "renderRetail.1": "<div class=\"rt\" style=\"grid-column:1/-1\"><div class=\"rtT\"><span class=\"ic\">{$4}</span><b>판촉 제품 일괄 구매</b><span class=\"pr\">세트 {$0}</span></div><div class=\"rtS\">재고 {$2}</div><div class=\"rtB\">{$3}</div></div>",
   "renderRetail.2": "<button class=\"btn {$0}\" data-rbundle=\"{$1}\" {$2}>각 {$3}개 <small>{$4}</small></button>",
   "rec.1": "전 시술",
-  "renderRetail.3": "<div class=\"rt\"><div class=\"rtT\"><span class=\"ic\">{$0}</span><b>{$1}</b><span class=\"pr\">{$2}</span></div><div class=\"rtS\">매입 {$3} · 수익 <b class=\"pos\">{$4}</b> (직원 {$5} / 매장 {$6})</div>",
+  "renderRetail.3": "<div class=\"rt\"><div class=\"rtT\"><span class=\"ic\">{$0}</span><b>{$1}</b><span class=\"pr\">{$2}</span></div><div class=\"rtS\">매입 {$3} · 수익 <b class=\"pos\">{$4}</b></div>",
   "renderRetail.4": "<div class=\"rtS\">재고 <b>{$0}개</b> · 추천 {$1}</div>",
   "renderRetail.5": "<button class=\"btn {$0}\" data-retail=\"{$1}\" data-n=\"{$2}\" {$3}>{$4}개 <small>{$5}</small></button>",
   "top.3": "🛒 {$0} {$1}: {$2} 각 {$3}개{$4} 구매 (-{$5})",
@@ -2648,7 +2668,7 @@ const I18N = {
   "ROLE_NM.4": "메이크업 디자이너",
   "ROLE_NM.5": "메이크업 인턴",
   "pay.1": "🧾 프리랜서 · 기본급 3개월 {$0}/월 → 개인 매출 × <b>{$1}</b> (계약 고정)",
-  "pay.2": "월급 {$0} · 1년 이상 근속 후 퇴사 시 퇴직금",
+  "pay.2": "월급 {$0}",
   "pay.3": "일급 {$0} (출근일만) · 1년 이상 근속 후 퇴사 시 퇴직금 · 근속 2년+교육 완료 시 {$1}디자이너 승급",
   "pay.4": "메이크업 ",
   "stats.1": "💄 메이크업 속도",
@@ -2659,7 +2679,7 @@ const I18N = {
   "stats.6": "🏃 이동",
   "stats.7": "🤝 보조",
   "tt.1": "<span class=\"use\">특이 성향 없음</span>",
-  "fBox.1": "<div class=\"ivoff ivfocus\">{$0} <b>주력 시술</b> <b class=\"pr\">{$1}</b> <span class=\"use\">({$2}{$3} 예약이 이 디자이너에게 더 많이 들어와요{$4})</span></div>",
+  "fBox.1": "<div class=\"ivoff ivfocus\">{$0} <b>주력 시술</b> <b class=\"pr\">{$1}</b> <span class=\"use\">({$2}{$3}{$4})</span></div>",
   "fBox.2": " · 클리닉 추가",
   "fBox.3": " · 🔒 아직 해금 전",
   "offBox.1": "<div class=\"ivoff\">🏖️ <b>휴무일</b> <b class=\"pr\">매주 {$0}</b> <span class=\"use\">({$1} · 토요일 출근)</span>",
@@ -2675,8 +2695,8 @@ const I18N = {
   "cards.6": " · <b style=\"color:#c8457f\">💖 기존 단골 {$0}명 동행</b>",
   "cards.7": "<button class=\"btn goBtn\" data-pick=\"{$0}\" style=\"width:100%\">✅ {$1} 채용하기</button></div>",
   "renderInterview.1": "<h2>👥 {$0} 채용 면접</h2>",
-  "renderInterview.2": "<div class=\"ivtop\">{$0}<br><span class=\"use\">능력치·성향을 비교해 1명만 채용할 수 있어요. ★ = 후보 중 최고</span></div>",
-  "renderInterview.3": "🎯 디자이너 인센티브 <b class=\"pr\">{$0}</b> · 지원자 수준 <b>{$1}</b><br><span class=\"use\">비율이 높을수록 고능력 지원자가 와요. '직원 › 면접' 탭 상단에서 조절할 수 있어요.</span>",
+  "renderInterview.2": "<div class=\"ivtop\">{$0}<br><span class=\"use\">1명만 채용 · ★ 최고</span></div>",
+  "renderInterview.3": "🎯 디자이너 인센티브 <b class=\"pr\">{$0}</b> · 지원자 수준 <b>{$1}</b>",
   "renderInterview.4": "🧾 {$0} · 현재 {$1}/{$2}명",
   "renderInterview.5": "<div class=\"mfoot\"><button class=\"btn\" id=\"ivClose\" style=\"background:#a38b78\">닫기</button><button class=\"btn\" id=\"ivReroll\" style=\"background:#4f86c9;box-shadow:0 3px 0 #27507f\" {$0}>🔄 다른 지원자 보기<br><small>구인 광고비 {$1}</small></button></div>",
   "txt.12": "✨ {$0}({$1}{$2})을(를) 채용했어요! ({$3} {$4}/{$5}){$6} {$7} · 휴무: 매주 {$8}요일",
@@ -2714,10 +2734,10 @@ const I18N = {
   "html.1": "<div class=\"snsHead\">📱 <b>@봄결헤어_official</b><br>팔로워 <span class=\"big\">{$0}</span>명 · 게시글 {$1}개<br>",
   "html.2": "👥 손님 유입 보너스 <b class=\"pos\">+{$0}%</b> {$1}<br>",
   "html.3": "(최대)",
-  "html.4": "· 팔로워 {$0}명 달성 시 +{$1}%",
-  "html.5": "⚡ 사장 행동력 <span class=\"apDots\">{$0}</span> <b>{$1}/{$2}</b> <span style=\"font-size:11px;color:#8c7766\">(매일 아침 회복)</span><br>",
+  "html.4": "· {$0}명 → +{$1}%",
+  "html.5": "⚡ 사장 행동력 <span class=\"apDots\">{$0}</span> <b>{$1}/{$2}</b><br>",
   "html.6": "</div>",   // 85단계: 설명 줄 삭제 (사용자 요청)
-  "html.7": "<div class=\"si sns\"><div class=\"ic\">{$0}</div><div class=\"info\"><b>{$1}</b><br>⚡{$2}{$3} · 예상 팔로워 +{$4}~{$5}<br><span class=\"use\">{$6}</span></div>",
+  "html.7": "<div class=\"si sns\"><div class=\"ic\">{$0}</div><div class=\"info\"><b>{$1}</b><br>⚡{$2}{$3} · 예상 팔로워 +{$4}~{$5}</div>",
   "html.8": "<button class=\"btn\" data-post=\"{$0}\" {$1}>업로드</button></div>",
   "html.9": "<div class=\"sec\">🗂️ 최근 게시글</div><div class=\"feed\">{$0}</div>",
   "html.10": "아직 올린 게시글이 없어요. 첫 게시글을 올려보세요!",
@@ -2736,7 +2756,7 @@ const I18N = {
   "renderBank.2": "🏦 대출 잔액 <b class=\"{$0}\">{$1}</b> <span class=\"use\">(은행 대출 {$2} · 정산 비상 대출 {$3})</span><br>",
   "renderBank.3": "✅ 남은 대출 가능 한도 <b class=\"pos\">{$0}</b> / 누적 한도 {$1}<br>",
   "renderBank.4": "📈 적용 이자 <b>{$0}</b> · 다음 월말 정산 예상 이자 <b class=\"neg\">{$1}</b><br>",
-  "renderBank.5": "<span style=\"font-size:11.5px;color:#8c7766\">대출금은 보유 돈에 바로 입금돼 비품 구매·시설 추가·확장·운영비에 쓸 수 있어요. 이자는 매달 정산 때 대출 잔액 전체에 붙고, 누적 대출이 한도를 넘으면 파산이에요. 직접 받는 은행 대출은 평판에 영향이 없어요.</span></div>",
+  "renderBank.5": "<span style=\"font-size:11.5px;color:#8c7766\">⚠️ 누적 대출이 한도를 넘으면 파산</span></div>",
   "renderBank.6": "<div class=\"warn\">📉 신용 {$0}점({$1}) — {$2}점 미만이라 <b>은행 신규 대출이 거절</b>돼요. 이자를 꼬박꼬박 내고 원금을 갚아 신용을 회복하세요.</div>",
   "renderBank.7": "<div class=\"sec\">📊 신용도 {$0} <span>(한도 x{$1} · 금리 {$2}{$3}%p)</span></div>",
   "renderBank.8": "<div class=\"use infoTxt\" style=\"margin:-2px 0 8px\"><table class=\"crTbl\"><tr><th>등급</th><th>점수</th><th>한도</th><th>금리</th></tr>{$0}</table><table class=\"crTbl\"><tr><th>신용 변동</th><th>점수</th></tr><tr><td>이자 정상 납부</td><td>+{$1}</td></tr><tr><td>일부 미납</td><td>{$2}</td></tr><tr><td>전액 미납</td><td>{$3}</td></tr><tr><td>연속 미납 (추가)</td><td>{$4}</td></tr><tr><td>비상 대출</td><td>{$5}</td></tr></table></div>",
@@ -2747,7 +2767,7 @@ const I18N = {
   "renderBank.13": "<div class=\"sec\">↩️ 은행 대출 상환 <span>(상환 가능 {$0})</span></div>",
   "renderBank.14": "<div class=\"bankGrid rp\">{$0}<button class=\"btn\" data-repay=\"{$1}\" {$2}>전액<br><small>{$3}</small></button><button class=\"btn\" data-bfocus=\"1\" style=\"background:#c4a78e;box-shadow:0 3px 0 #e2cdb3\">✏️ 직접입력</button></div>",
   "renderBank.15": "<div class=\"use\" style=\"margin:-4px 0 10px\">💡 정산 비상 대출(마이너스 잔액)은 매출이 들어오면 자동으로 메워져요.</div>",
-  "renderBank.16": "<div class=\"sec\">🏦 창업 대출 중도상환 <span>(월말 정산 화면에서도 상환 가능)</span></div>",
+  "renderBank.16": "<div class=\"sec\">🏦 창업 대출 중도상환</div>",
   "bankBorrow.1": "📉 신용 {$0}점({$1}) — {$2}점 미만이라 은행이 신규 대출을 거절했어요.",
   "bankBorrow.2": "🏦 남은 대출 한도가 없어요. (누적 한도 {$0})",
   "bankBorrow.3": "🏦 은행에서 <b>{$0}</b>을(를) 대출받았어요! 보유 돈 {$1} · 대출 잔액 {$2} · 남은 한도 {$3} ({$4} · 월말 정산 때 이자)",
@@ -3122,7 +3142,7 @@ const I18N = {
   "html.49": "☕ 서비스",
   "html.50": "<img class=\"pxi\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoklEQVR42mO00rL5z4AGjl07wojMx6eGhYGBgWFbjghcwmvKGwZsAJcaJmRFXlPeYNgOsw2XwSzomrE5F2GIzX9kl8D9h6zJSsvmPzpAl0fms2BzMgMDA8PLt58ZGBgYGMSFefEGMBMDhYAF5hx0k9FtRo9SjGj0mmLzHyZorW2LUzNE7RvMWEA3BJdmdMCEnliwRSMuzXAX4Eok6IlsFGAHAMsYaEwlVJUzAAAAAElFTkSuQmCC\" alt=\"\"> 시설",
   "html.51": "🏪 확장",
-  "html.52": "🏦 은행 · 대출받아 바로 구매하기 (보유 돈:",
+  "html.52": "🏦 은행 · 대출 (보유 돈:",
   "html.53": "🛒 약제 · 소모품",
   "html.54": "(보유 돈:",
   "html.55": "🛍️ 고객 판촉용 제품",
@@ -3134,7 +3154,7 @@ const I18N = {
   "html.61": "<img class=\"pxi\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoklEQVR42mO00rL5z4AGjl07wojMx6eGhYGBgWFbjghcwmvKGwZsAJcaJmRFXlPeYNgOsw2XwSzomrE5F2GIzX9kl8D9h6zJSsvmPzpAl0fms2BzMgMDA8PLt58ZGBgYGMSFefEGMBMDhYAF5hx0k9FtRo9SjGj0mmLzHyZorW2LUzNE7RvMWEA3BJdmdMCEnliwRSMuzXAX4Eok6IlsFGAHAMsYaEwlVJUzAAAAAElFTkSuQmCC\" alt=\"\"> 좌석 · 시설 추가",
   "html.62": "🏪 매장 레벨 · 확장",
   "html.63": "닫기",
-  "html.64": "영업 중·정비 시간 언제든 이용 가능",
+  "html.64": "",
   "html.65": "📱 SNS 마케팅",
   "html.66": "영업 중에도 업로드할 수 있어요",
   "doc.1": "미용실 타이쿤",
@@ -3149,13 +3169,13 @@ const I18N = {
   "promo.wait": "진행 중",
   "promo.ten": "⏳ 근속",
   "promo.edu": "📚 교육",
-  "promo.tenLeft": "D-{$0} · {$1}일차 충족",
+  "promo.tenLeft": "D-{$0}",
   "promo.ok": "✅ 충족",
   "promo.eduLeft": "{$0}과목 남음",
   "promo.next": "다음 교육: <b>{$0}</b> · {$1}",
   "promo.max": "📚 모든 교육 이수 완료",
   "promo.sev": "💼 퇴직금 {$0}",
-  "promo.sum": "<div class=\"card promoSum\"><div class=\"phd\">🎓 인턴 승급 현황 <span class=\"use\">근속 {$0}일 + 교육 {$1}과목 전부 이수</span></div>{$2}</div>",
+  "promo.sum": "<div class=\"card promoSum\"><div class=\"phd\">🎓 인턴 승급 현황 <span class=\"use\">{$0}일 + 교육 {$1}과목</span></div>{$2}</div>",
   "promo.sumRow": "<div class=\"psr\"><b style=\"color:{$0}\">{$1}</b><span class=\"pmini\" title=\"근속\"><i style=\"width:{$2}%\"></i></span><span class=\"pmini edu\" title=\"교육\"><i style=\"width:{$3}%\"></i></span><span class=\"pst {$4}\">{$5}</span></div>",
   "promo.sumTxt": "📚{$0}/{$1} · ⏳{$2}%",
   "wrap.t": "🌙 {$0}일차 영업 마감",
@@ -3376,7 +3396,7 @@ Object.assign(I18N.dict.ko, {
   "m96.send": "보내기",
   "m96.ask2": "한 번 더 누르면 출발",
   "m96.poor": "💸 돈이 모자라요",
-  "m97.hd": "📣 <b>SNS 유료 광고</b> <small>일주일에 1번</small>",
+  "m97.hd": "📣 <b>SNS 유료 광고</b>",
   "m97.sub": "광고비 <b>{$0}</b> → 평판 <b class=\"pos\">+{$1}</b> · 팔로워 <b class=\"pos\">+{$2}명</b>",
   "m97.go": "📣 광고 올리기 · {$0}",
   "m97.wait": "⏳ 다음 광고까지 {$0}일",
@@ -3387,6 +3407,8 @@ Object.assign(I18N.dict.ko, {
   "m97.msg": "📣 SNS 유료 광고를 올렸어요 · 광고비 {$0} · 평판 +{$1} · 팔로워 +{$2}명 · 다음 광고는 {$3}일차부터",
   "m97.banner": "📣 유료 광고 효과! 평판 +{$0} · 팔로워 +{$1}명",
   "m97.chip": "📣 유료 광고 가능",
+  "m128.full": "✅ <b>평판 충분</b> · 지금은 팔로워만 늘어요",
+  "m128.go": "📣 그래도 광고 올리기 · {$0}",
   "m96.note": "연수 가 있는 동안 출근하지 않고 지명·단골 예약도 받지 않아요 · 그 디자이너 단골은 돌아온 뒤로 미뤄져요 · 나라마다 한 번씩 · 🛡️ 다녀오면 180일 동안 그만두지 않고, 그 뒤에도 그만둘 확률이 줄어요",
   "m96.go": "✈️ {$0} 디자이너 {$1} 연수 출발! (-{$2}) · {$3}~{$4}일차 출근 안 함 · 단골 예약은 미뤄요",
   "m96.back": "✈️ {$0} 디자이너가 {$1} 연수에서 돌아왔어요! {$2}",
@@ -3448,10 +3470,14 @@ Object.assign(I18N.dict.ko, {
   "m88.rescueBox": "<div class=\"adRescue\"><b>📺 광고 보고 긴급 자금 받기</b><br>긴급 자금 <b>{$0}</b>으로 대출 한도 안으로 돌아가 계속 운영해요 (한도 초과분 {$1} + 다음 달 버틸 여유 {$2}) · 평판 -10</div>",
   "m88.rescueBtn": "📺 광고 보고 긴급 자금 {$0}",
   "m88.rescueWarn": "<div class=\"stWarn\">📺 긴급 자금 <b>+{$0}</b>을 받아 파산을 피했어요 · <b>평판 -10</b> · 다음 달도 모자라면 다시 파산 위기예요</div>",
-  "m77.rpSafe": "⚠️ 월말 정산까지 {$1}일 · 정산 돈이 모자라지 않으려면 <b>{$0}</b>까지만 갚는 게 안전해요 (⚠️ 표시 금액은 위험)",
+  "m77.rpSafe": "⚠️ 월말 정산까지 {$1}일 · 정산 돈이 모자라지 않으려면 <b>{$0}</b>까지만 갚는 게 안전해요",
   "m77.rpNone": "⚠️ 지금 갚으면 월말 정산({$0}일 뒤) 때 돈이 모자라요 — 정산을 마친 뒤에 갚는 걸 추천해요",
   "m77.rpBust": "🚨 방금 상환으로 월말 정산 때\n약 <b>{$0}</b>이 모자라 <b>파산</b>할 수 있어요\n(정산까지 {$1}일)",
   "m77.rpWarn": "⚠️ 방금 상환으로 월말 정산 때\n약 <b>{$0}</b>이 모자라 <b>비상 대출</b>이 생겨요\n(정산까지 {$1}일)",
+  "m129.rpSafe": "⚠️ 안전 상환 <b>{$0}</b>까지 · 운영비 <b>{$1}</b> 남김{$2}",
+  "m129.rpNone": "⚠️ 지금 갚으면 재료 살 돈({$0})이나 월말 정산 돈이 모자라요{$1} — 돈이 더 모인 뒤에 갚는 걸 추천해요",
+  "m129.tailM": " · 월말 정산까지 {$0}일",
+  "m129.rpLow": "💸 남은 돈이 {$0}뿐이에요\n재료를 살 돈이 모자랄 수 있어요",
   "m77.dEff": "인내심 +{$0}",
   "m78.revT": "📝 오늘의 손님 리뷰",
   "m78.avg": "봄결 평점 <b>★ {$0}</b> <small>(최근 {$1}일 · 리뷰 {$2}일)</small>",
@@ -3552,7 +3578,7 @@ Object.assign(I18N.dict.ko, {
   "m41.cvTitle": "미용실 타이쿤",
   "m42.cvEn": APP_TITLE_EN,
   "m42.st1": "평범한 동네 매장", "m42.st2": "괜찮은 매장", "m42.st3": "일하고 싶은 매장", "m42.st4": "업계 인기 매장",
-  "m42.ivStore": "<br>🏪 매장 매력도 <b>{$0}</b> · 경력직 지원 확률 {$1}%<br><span class=\"use\">매장 확장·레벨·평판·시설이 좋아질수록 능력 좋은 인턴이 지원해요</span>",
+  "m42.ivStore": "<br>🏪 매장 매력도 <b>{$0}</b> · 경력직 지원 확률 {$1}%",
   "m42.cardExp": "💼 경력 {$0}년 · 경력직",
   "m42.pay3x": "일급 {$0} + 💼 경력 수당 월 {$2} · 경력직 승급: 근속 {$3}년+교육 완료 시 {$1}디자이너",
   "m42.payAdd": " + 💼 경력 수당 월 {$0}",
@@ -3566,7 +3592,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "127단계 · 테스트 버전",
+  "m41.cvVer": "138단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3589,7 +3615,7 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m105.cvC2": "Designer",
   "m105.cvC3": "Regular",
   "m105.cvGo": "▶ Open the salon",
-  "m41.cvVer": "Stage 127 · Test build",
+  "m41.cvVer": "Stage 138 · Test build",
 });
 // 🌐 116단계: 영어 전체 번역 (같은 키 · 없는 키는 한국어로 표시) — 새 문구를 넣을 때 여기에도 영어를 같이 넣어 주세요
 Object.assign(I18N.dict.en, {
@@ -3861,6 +3887,14 @@ Object.assign(I18N.dict.en, {
   "resvCard.19": "No bookings tomorrow. Mostly walk-in guests.",
   "resvCard.20": "<div class=\"use\" style=\"margin-top:6px\">⏰ Last call: cut, blow-dry, down perm 30 min before closing · clinic, color 1 h before · perm, bleach 1.5 h before · heat perm 2 h before · one designer takes only one booking per time slot.<br>📈 Booking culture {$0}% · about {$1}% of normal guests book · regular booking chance {$2}%</div>",
   "resvCard.21": "Check before opening · {$0} declines/changes per day",
+  "m131.resvSum": "{$0} booked{$1} · {$2} change(s) left",
+  "m131.resvCap": " · limit {$0}/{$1}",
+  "m132.bDep": "🚪 May quit",
+  "m132.bRaise": "💰 Raise ask",
+  "m132.bPromo": "⬆️ Promotable",
+  "m132.bSick": "🤒 Sick risk",
+  "m132.bTired": "😮‍💨 Tired",
+  "m132.bAbroad": "✈️ Abroad",
   "title.1": "🕙 Choose booking time",
   "items.1": "{$0} booked",
   "title.2": "💇 Choose designer",
@@ -4176,7 +4210,7 @@ Object.assign(I18N.dict.en, {
   "outRows.1": "👥 Payroll",
   "outRows.2": "🏠 Rent",
   "outRows.3": "⚡💧 Utilities",
-  "outRows.4": "🏦 Loan payments",
+  "outRows.4": "🏦 Loans",
   "outRows.5": "🍻 Team dinner",
   "inRows.1": "✂️ Services",
   "inRows.2": "🛍️ Products",
@@ -4213,8 +4247,8 @@ Object.assign(I18N.dict.en, {
   "b.1": "<button class=\"btn\" data-{$0}=\"{$1}\" {$2}>-{$4}</button>",
   "debtRepayHtml.1": "<div class=\"debtBox\">🏦 Startup loan principal left <span class=\"big\">{$0}</span>{$1}<br>",
   "debtRepayHtml.2": "<br>⏰ Late interest <b class=\"neg\">{$0}</b> (cleared first when repaying · +{$1}%p while overdue)",
-  "debtRepayHtml.3": "📈 Rate <b>{$0}</b> · next payment <b class=\"neg\">{$1}</b> <span class=\"use\">(principal {$2} + interest {$3} · {$4} left)</span> · 📊 credit {$5}<br>",
-  "debtRepayHtml.4": "<span style=\"font-size:11.5px;color:#8c7766\">Payments (principal + interest) are made automatically at month-end (from what's left after operating costs) · paying extra principal early lowers the monthly payment · credit +{$1} per {$0} repaid (max +{$2} a month)</span></div>",
+  "debtRepayHtml.3": "📈 Rate <b>{$0}</b> · next payment <b class=\"neg\">{$1}</b> <span class=\"use\">({$4} left)</span> · 📊 credit {$5}<br>",
+  "debtRepayHtml.4": "<span style=\"font-size:11.5px;color:#8c7766\">Credit +{$1} per {$0} repaid (max +{$2}/month)</span></div>",
   "debtRepayHtml.5": "<div class=\"bankGrid dp\">{$0}<button class=\"btn\" data-{$1}=\"{$2}\" {$3}>All I can<br><small>{$4}</small></button></div>",
   "debtRepayHtml.6": "<div class=\"bankRow\"><input type=\"number\" id=\"{$0}Amt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"Amount ($)\">{$3}<button class=\"btn\" data-{$1}in=\"1\" style=\"background:#a8644a;box-shadow:0 3px 0 #5a3020\" {$2}>Repay</button></div>",
   "debtRepayHtml.7": "<div class=\"rdet\">🎉 The startup loan is fully paid off!</div>",
@@ -4260,13 +4294,13 @@ Object.assign(I18N.dict.en, {
   "designerRank.1": "<div class=\"rks\"><span>Today {$0} · {$1}{$2}</span><span>💖 {$3} regulars{$4}</span></div></div>",
   "designerRank.2": " (💖requests {$0})",
   "moneyCard.1": "💸 Expected costs this month",
-  "moneyCard.2": "💇 Staff pay (designers, interns, manager)",
+  "moneyCard.2": "💇 Staff pay",
   "moneyCard.3": "⚡ Electricity so far",
   "moneyCard.4": "💧 Water so far",
   "moneyCard.5": "<div class=\"kv tot\"><span>Operating total</span><b class=\"neg\">{$0}</b></div>",
-  "moneyCard.6": "🏦 Expected loan payment (startup loan{$0}{$1})",
-  "moneyCard.7": "·overdue",
-  "moneyCard.8": "·bank interest",
+  "moneyCard.6": "🏦 Loan payment due{$0}{$1}",
+  "moneyCard.7": " +overdue",
+  "moneyCard.8": " +bank interest",
   "moneyCard.9": "{$0} day(s) to settlement · closes day {$1} · loans are paid from what's left after operating costs",
   "moneyCard.10": "🏦 Startup Loan · Deposit · Credit",
   "moneyCard.11": "Startup loan principal left",
@@ -4274,13 +4308,13 @@ Object.assign(I18N.dict.en, {
   "moneyCard.13": "Startup loan rate",
   "moneyCard.14": "🏠 Deposit (asset)",
   "moneyCard.15": "📊 Credit",
-  "moneyCard.16": "💎 Net worth (money + deposit − all loans)",
+  "moneyCard.16": "💎 Net worth",
   "moneyCard.17": "🏦 Finances",
   "moneyCard.18": "💰 Money",
   "moneyCard.19": "Loan balance",
   "moneyCard.20": "└ Bank loan · Emergency loan",
   "moneyCard.21": "Borrowing limit left",
-  "moneyCard.22": "Total loan limit (credit {$0} x{$1})",
+  "moneyCard.22": "Loan limit",
   "moneyCard.23": "Interest rate",
   "moneyCard.24": "Expected interest next settlement",
   "moneyCard.25": "<button class=\"btn bankGo\" data-bank=\"1\">🏦 Open Bank · Borrow / Repay</button>",
@@ -4393,7 +4427,7 @@ Object.assign(I18N.dict.en, {
   "body.61": "🔋 Stamina (condition)",
   "body.62": "😵 Quit from exhaustion",
   "body.63": "⚠️ Risk of quitting",
-  "body.64": "+{$0} tomorrow morning · 100 after a day off · 💊 {$1}{$2}",
+  "body.64": "💊 {$1}{$2}",
   "body.65": "⏰ Late today",
   "body.66": "{$0} min · fine {$1}",
   "body.67": "<div class=\"rdet\">No one was late today.</div>",
@@ -4462,7 +4496,7 @@ Object.assign(I18N.dict.en, {
   "h.3": "<div class=\"sec\">✨ Upgrades after hair salon expansion</div>",
   "h.4": "<div class=\"si exp{$0}\"><div class=\"ic\">{$1}</div><div class=\"info\"><b>{$2}</b> · total <span class=\"pr\">{$3}</span><br>",
   "h.5": "<span class=\"use\">construction {$0} + extra deposit {$1}</span><br>",
-  "h.6": "🏠 Rent {$1} → <b class=\"neg\">{$2}</b> (after construction)<br>⏱️ Construction <b>{$3} min</b> (real time)<br><span class=\"use\">Needs: salon Lv.{$4} · reputation {$6}+ · {$5}</span></div>",
+  "h.6": "🏠 Rent {$1} → <b class=\"neg\">{$2}</b><br>⏱️ Construction <b>{$3} min</b><br><span class=\"use\">Needs: salon Lv.{$4} · reputation {$6}+ · {$5}</span></div>",
   "h.7": "<button class=\"btn\" data-exp=\"1\" {$0}>Start<br>building</button></div>",
   "h.8": "<div class=\"si exp full\"><div class=\"ic\">🏆</div><div class=\"info\"><b>Fully expanded!</b><br>All hair salon expansions and the 💄 makeup room are done.</div></div>",
   "abilTxt.1": "Stats: service speed {$0} · movement {$1}",
@@ -4476,9 +4510,9 @@ Object.assign(I18N.dict.en, {
   "mgrRows.2": " <b class=\"neg\">(off {$0})</b>",
   "mgrRows.3": "<span class=\"abil\">💳 Checkout</span><span class=\"abil\">🙋 Consult help</span><span class=\"abil\">🛍️ Sales ({$0}% of profit)</span><span class=\"abil\">🔋 Staff stamina use -{$1}%</span><span class=\"abil\">⏳ Guest patience +{$2}%</span><br>",
   "mgrRows.4": "💼 {$0} days of service · severance {$1}<br>",
-  "mgrRows.5": "<b class=\"pos\">{$0}</b> (paid on leaving)",
-  "mgrRows.6": "Accruing {$0} · paid from day {$1}",
-  "mgrRows.7": "{$0}<span class=\"use\">Pay so far {$1} (paid at once if fired)</span></div>",
+  "mgrRows.5": "<b class=\"pos\">{$0}</b>",
+  "mgrRows.6": "Accruing {$0} · from day {$1}",
+  "mgrRows.7": "{$0}<span class=\"use\">Pay so far {$1}</span></div>",
   "mgrRows.8": "Really fire",
   "offTxt.10": " · off {$0}{$1}",
   "sickTxt.1": " · <b class=\"neg\">🤒 Sick tomorrow</b>",
@@ -4490,10 +4524,10 @@ Object.assign(I18N.dict.en, {
   "promoTxt.1": "<br><span class=\"use\">🎓 Promotion to designer: service <b class=\"{$0}\">{$1}/{$2} days</b> · training <b class=\"{$3}\">{$4}/{$5}</b>{$6}<br>💼 Severance {$7}</span>",
   "promoTxt.2": " · <b class=\"neg\">no designer slot</b>",
   "promoTxt.3": " · <b class=\"pos\">Can be promoted!</b>",
-  "promoTxt.4": "<b class=\"pos\">{$0}</b> (paid on leaving or promotion)",
-  "promoTxt.5": "Accruing {$0} · paid from day {$1} of service ({$2} days left)",
-  "incTxt.1": "<br><span class=\"use\">{$0} equivalent {$1} / switches early once it beats base pay {$2}</span>",
-  "rows.4": "<div class=\"si st\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b style=\"color:{$1}\">{$2}</b> <span class=\"use\">{$3}</span> <span class=\"grade sm\" style=\"background:{$4}\">{$5}</span> <span class=\"cnt\">🎓 Lv.{$6}/{$7}</span><br>Day {$8} {$9} · {$10}{$11}{$12}<br>{$13}{$14}{$15}{$16}<span class=\"use\">Pay so far {$17} (paid at once if fired){$18}</span></div>\n      <div class=\"btns\">{$19}{$20}<button class=\"btn train\" data-train=\"{$21}\" {$22}>{$23}</button>\n      <button class=\"btn fire {$24}\" data-fire=\"{$25}\" {$26}>{$27}</button></div></div>",
+  "promoTxt.4": "<b class=\"pos\">{$0}</b>",
+  "promoTxt.5": "Accruing {$0} · from day {$1}",
+  "incTxt.1": "<br><span class=\"use\">{$0} equivalent {$1} / base {$2}</span>",
+  "rows.4": "<div class=\"si st\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b style=\"color:{$1}\">{$2}</b> <span class=\"use\">{$3}</span> <span class=\"grade sm\" style=\"background:{$4}\">{$5}</span> <span class=\"cnt\">🎓 Lv.{$6}/{$7}</span><br>Day {$8} {$9} · {$10}{$11}{$12}<br>{$13}{$14}{$15}{$16}<span class=\"use\">Pay so far {$17}{$18}</span></div>\n      <div class=\"btns\">{$19}{$20}<button class=\"btn train\" data-train=\"{$21}\" {$22}>{$23}</button>\n      <button class=\"btn fire {$24}\" data-fire=\"{$25}\" {$26}>{$27}</button></div></div>",
   "rows.5": "became designer",
   "rows.6": "hired",
   "rows.7": "Own sales this month <span class=\"pr\">{$0}</span> · incentive <b>{$1}</b><br>{$2}",
@@ -4503,7 +4537,7 @@ Object.assign(I18N.dict.en, {
   "rows.11": "<button class=\"btn goBtn\" data-promo=\"{$0}\" {$1}>🎓 Promote<br><small>to designer</small></button>",
   "rows.12": "Training done",
   "rows.13": "🎓 Train<br><small>{$0}</small>",
-  "bossRow.1": "<div class=\"si st\"><div class=\"ic\">👑</div><div class=\"info\"><b style=\"color:#b07415\">Owner</b> <span class=\"cnt\">never quits</span><br>Checkout · consults, services & assists · 💖 {$0} regulars<br>{$1}<span class=\"use\">Low stamina slows the owner down too</span></div><div class=\"btns\">{$2}</div></div>",
+  "bossRow.1": "<div class=\"si st\"><div class=\"ic\">👑</div><div class=\"info\"><b style=\"color:#b07415\">Owner</b><br>💖 {$0} regulars<br>{$1}</div><div class=\"btns\">{$2}</div></div>",
   "cpCard.1": "<div class=\"card\"><h4>🔥 Staff Conflicts</h4>",
   "cpCard.3": "<span class=\"bd negc\" title=\"{$0} × {$1} · conflict {$2}{$3}\">{$4}{$5}·{$6}<b>{$7}</b></span>",
   "cpCard.4": " · risk of quitting",
@@ -4511,7 +4545,7 @@ Object.assign(I18N.dict.en, {
   "cpCard.6": "🗂️ No manager",
   "cpCard.7": "<div class=\"use\" style=\"margin-top:4px\">Conflict builds when exhausted staff clash. At 60+, one of the pair may quit at prep time. Ease it with 💊 Energy Tonic, days off, team dinners or manager mediation.</div></div>",
   "renderStaff.1": "<div class=\"si\">👑 No staff yet. The owner is running things alone. Hire designers and interns in the Interview tab.</div>",
-  "incCtl.1": "<div class=\"card incCard\"><h4>🎯 Designer Incentive Rate <small>for new hires · default {$0}</small></h4>",
+  "incCtl.1": "<div class=\"card incCard\"><h4>🎯 Designer Incentive Rate <small>new contracts · default {$0}</small></h4>",
   "incCtl.2": "<div class=\"incRow\"><button class=\"incBtn\" data-incstep=\"-1\" aria-label=\"Lower incentive 1%\">−</button><div class=\"incMid\"><b class=\"incVal\">{$5}</b><input type=\"range\" min=\"{$1}\" max=\"{$2}\" step=\"1\" value=\"{$3}\" data-inc=\"1\"><div class=\"incEnds\"><span>{$0}</span><span>{$4}</span></div></div><button class=\"incBtn\" data-incstep=\"1\" aria-label=\"Raise incentive 1%\">+</button></div>",
   "incCtl.3": "Applicant level: {$0} · a higher rate draws better applicants but costs more. Designers already hired keep their contract rate.",
   "incStep.1": "🎯 The incentive rate can only be set between {$0} and {$1}.",
@@ -4536,9 +4570,9 @@ Object.assign(I18N.dict.en, {
   "fineCard.10": "<div class=\"use\" style=\"margin-top:6px\">Each late minute adds a {$0} fine, spent on the quarterly dinner ({$1}+ per person). The owner covers any shortfall, and staff who come get stamina back.</div>",
   "capTxt.1": "<span class=\"pr\">🔒 {$0} after the 💄 makeup room opens</span>",
   "capTxt.2": "install",
-  "capTxt.3": "<span class=\"pr\">🔒 Hire from salon Lv.{$0} (now Lv.{$1})</span>",
-  "capTxt.4": "<span class=\"pr\">Max for this salon · goes up with expansion</span>",
-  "capTxt.5": "<span class=\"pr\">Max reached</span>",
+  "capTxt.3": "<span class=\"pr\">🔒 From Lv.{$0}</span>",
+  "capTxt.4": "",
+  "capTxt.5": "",
   "priceTxt.1": "Hiring cost: <span class=\"pr\">Free ($0)</span>",
   "hireLock.1": "<span class=\"pr\">📖 Hiring opens in Story Chapter 1</span><br><span class=\"use\">It starts at the prep time after the prologue (first 10 guests)</span>",
   "hireLock.2": "📖 This is the prologue, where the owner runs the shop alone. After your first 10 guests, Chapter 1 starts at the next prep time and you can hire staff.",
@@ -4552,7 +4586,7 @@ Object.assign(I18N.dict.en, {
   "diaTiles.3": "Have <b>{$0}{$1}</b>",
   "diaTiles.4": "Stamina +{$0}<br>Daily use -{$1}%",
   "renderShop.1": "<div class=\"sec\">🤖 Auto-Serve <span>(from stock only · turns OFF when out · ☕ patience {$0}% or less · 🍪 {$1}% or less · 💊 stamina {$2} or less)</span></div><div class=\"autoWrap\">{$3}</div>",
-  "renderShop.2": "<div class=\"svHead\">💎 Buy with Gems <span>(have <b>💎 {$0}</b> · stronger effect)</span></div><div class=\"svGrid\">{$1}</div>",
+  "renderShop.2": "<div class=\"svHead\">💎 Buy with Gems <span>(have <b>💎 {$0}</b>)</span></div><div class=\"svGrid\">{$1}</div>",
   "renderShop.3": "<div class=\"svHead\">💵 Buy with Cash <small style=\"font-size:11.5px;color:#b5651d\">· drinks & snacks up to {$1}/day</small> <span>(in-game money · pricier and weaker than gems · drinks and snacks together can be given to guests <b>{$1} a day</b> · energy tonic unlimited · kept as separate stock)</span></div><div class=\"svGrid\">{$0}</div>",
   "renderShop.4": "<div class=\"use\" style=\"margin:2px 2px 8px\">☕🍪 During business, serve drinks/snacks to guests at {$0}% patience or less (tips stay capped at the service price){$1} · 💊 Energy Tonic: pick 💊 during business and tap staff / use in the 'Manage' tab</div>",
   "renderShop.5": " · paid version",
@@ -4561,21 +4595,21 @@ Object.assign(I18N.dict.en, {
   "bundleHtml.2": " · {$1}clinic solution spare {$0}",
   "bundleHtml.3": "<button class=\"btn {$0}\" data-bundle=\"{$1}\" data-opt=\"{$2}\" {$3}>{$4} each{$5}<br><small>{$6}</small></button>",
   "own.1": "Have {$0}",
-  "own.2": "{$0}/{$1} uses left · {$2} spare ({$3} uses total)",
+  "own.2": "{$0}/{$1} uses left · {$2} spare",
   "own.3": "In use {$0}/{$1} · {$2} spare",
   "unitTxt.1": "Buy 1 at a time",
   "unitTxt.2": "Buy a pack of {$0}",
   "unitTxt.3": "Buy {$0} at once",
   "btns.1": "<button class=\"btn {$0}\" data-id=\"{$1}\" data-n=\"{$2}\" {$3}>×{$4}<br><small>{$5}</small></button>",
-  "renderShop.7": "<div class=\"si\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b>{$1}</b> {$2} each<br>{$3} · {$4}{$5}</div>\n      {$6}</div>",
+  "renderShop.7": "<div class=\"si\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b>{$1}</b> {$2} each<br>{$4}{$5}</div>\n      {$6}</div>",
   "renderShop.8": "1 per use",
   "renderShop.9": "1 = 30 uses",
   "renderShop.10": " uses",
   "renderShop.11": "<br><span class=\"use\">{$0} · used in: {$1}</span>",
-  "renderRetail.1": "<div class=\"rt\" style=\"grid-column:1/-1\"><div class=\"rtT\"><span class=\"ic\">{$4}</span><b>Buy All Products</b><span class=\"pr\">set {$0}</span></div><div class=\"rtS\">All 5 {$1} at once</div><div class=\"rtS\">Stock {$2}</div><div class=\"rtB\">{$3}</div></div>",
+  "renderRetail.1": "<div class=\"rt\" style=\"grid-column:1/-1\"><div class=\"rtT\"><span class=\"ic\">{$4}</span><b>Buy All Products</b><span class=\"pr\">set {$0}</span></div><div class=\"rtS\">Stock {$2}</div><div class=\"rtB\">{$3}</div></div>",
   "renderRetail.2": "<button class=\"btn {$0}\" data-rbundle=\"{$1}\" {$2}>{$3} each <small>{$4}</small></button>",
   "rec.1": "All services",
-  "renderRetail.3": "<div class=\"rt\"><div class=\"rtT\"><span class=\"ic\">{$0}</span><b>{$1}</b><span class=\"pr\">{$2}</span></div><div class=\"rtS\">Cost {$3} · profit <b class=\"pos\">{$4}</b> (staff {$5} / store {$6})</div>",
+  "renderRetail.3": "<div class=\"rt\"><div class=\"rtT\"><span class=\"ic\">{$0}</span><b>{$1}</b><span class=\"pr\">{$2}</span></div><div class=\"rtS\">Cost {$3} · profit <b class=\"pos\">{$4}</b></div>",
   "renderRetail.4": "<div class=\"rtS\">Stock <b>{$0}</b> · for {$1}</div>",
   "renderRetail.5": "<button class=\"btn {$0}\" data-retail=\"{$1}\" data-n=\"{$2}\" {$3}>×{$4} <small>{$5}</small></button>",
   "top.3": "🛒 {$0} {$1}: bought {$3} each of {$2}{$4} (-{$5})",
@@ -4619,7 +4653,7 @@ Object.assign(I18N.dict.en, {
   "ROLE_NM.4": "Makeup Designer",
   "ROLE_NM.5": "Makeup Intern",
   "pay.1": "🧾 Freelance · base pay {$0}/mo for 3 months → own sales × <b>{$1}</b> (fixed contract)",
-  "pay.2": "Salary {$0} · severance after 1+ year of service",
+  "pay.2": "Salary {$0}",
   "pay.3": "Daily pay {$0} (working days only) · severance after 1+ year · promoted to {$1}designer after 2 years + all training",
   "pay.4": "makeup ",
   "stats.1": "💄 Makeup speed",
@@ -4630,7 +4664,7 @@ Object.assign(I18N.dict.en, {
   "stats.6": "🏃 Movement",
   "stats.7": "🤝 Assist",
   "tt.1": "<span class=\"use\">No special traits</span>",
-  "fBox.1": "<div class=\"ivoff ivfocus\">{$0} <b>Focus</b> <b class=\"pr\">{$1}</b> <span class=\"use\">(more {$2}{$3} bookings go to this designer{$4})</span></div>",
+  "fBox.1": "<div class=\"ivoff ivfocus\">{$0} <b>Focus</b> <b class=\"pr\">{$1}</b> <span class=\"use\">({$2}{$3}{$4})</span></div>",
   "fBox.2": " · clinic add-on",
   "fBox.3": " · 🔒 not unlocked yet",
   "offBox.1": "<div class=\"ivoff\">🏖️ <b>Day off</b> <b class=\"pr\">every {$0}</b> <span class=\"use\">({$1} · works Saturdays)</span>",
@@ -4646,8 +4680,8 @@ Object.assign(I18N.dict.en, {
   "cards.6": " · <b style=\"color:#c8457f\">💖 brings {$0} regulars</b>",
   "cards.7": "<button class=\"btn goBtn\" data-pick=\"{$0}\" style=\"width:100%\">✅ Hire {$1}</button></div>",
   "renderInterview.1": "<h2>👥 {$0} Interviews</h2>",
-  "renderInterview.2": "<div class=\"ivtop\">{$0}<br><span class=\"use\">Compare stats and traits — you can hire only one. ★ = best among candidates</span></div>",
-  "renderInterview.3": "🎯 Designer incentive <b class=\"pr\">{$0}</b> · applicant level <b>{$1}</b><br><span class=\"use\">A higher rate brings stronger applicants. Adjust it at the top of 'Staff › Interview'.</span>",
+  "renderInterview.2": "<div class=\"ivtop\">{$0}<br><span class=\"use\">Hire one · ★ best</span></div>",
+  "renderInterview.3": "🎯 Designer incentive <b class=\"pr\">{$0}</b> · applicant level <b>{$1}</b>",
   "renderInterview.4": "🧾 {$0} · now {$1}/{$2}",
   "renderInterview.5": "<div class=\"mfoot\"><button class=\"btn\" id=\"ivClose\" style=\"background:#a38b78\">Close</button><button class=\"btn\" id=\"ivReroll\" style=\"background:#4f86c9;box-shadow:0 3px 0 #27507f\" {$0}>🔄 See other applicants<br><small>job ad {$1}</small></button></div>",
   "txt.12": "✨ Hired {$0} ({$1}{$2})! ({$3} {$4}/{$5}){$6} {$7} · day off: every {$8}",
@@ -4684,9 +4718,9 @@ Object.assign(I18N.dict.en, {
   "html.1": "<div class=\"snsHead\">📱 <b>@bomgyeol_hair_official</b><br><span class=\"big\">{$0}</span> followers · {$1} posts<br>",
   "html.2": "👥 Guest bonus <b class=\"pos\">+{$0}%</b> {$1}<br>",
   "html.3": "(max)",
-  "html.4": "· +{$1}% at {$0} followers",
-  "html.5": "⚡ Owner actions <span class=\"apDots\">{$0}</span> <b>{$1}/{$2}</b> <span style=\"font-size:11px;color:#8c7766\">(refills every morning)</span><br>",
-  "html.7": "<div class=\"si sns\"><div class=\"ic\">{$0}</div><div class=\"info\"><b>{$1}</b><br>⚡{$2}{$3} · est. followers +{$4}~{$5}<br><span class=\"use\">{$6}</span></div>",
+  "html.4": "· {$0} → +{$1}%",
+  "html.5": "⚡ Owner actions <span class=\"apDots\">{$0}</span> <b>{$1}/{$2}</b><br>",
+  "html.7": "<div class=\"si sns\"><div class=\"ic\">{$0}</div><div class=\"info\"><b>{$1}</b><br>⚡{$2}{$3} · est. followers +{$4}~{$5}</div>",
   "html.8": "<button class=\"btn\" data-post=\"{$0}\" {$1}>Post</button></div>",
   "html.9": "<div class=\"sec\">🗂️ Recent posts</div><div class=\"feed\">{$0}</div>",
   "html.10": "No posts yet. Make your first post!",
@@ -4705,7 +4739,7 @@ Object.assign(I18N.dict.en, {
   "renderBank.2": "🏦 Loan balance <b class=\"{$0}\">{$1}</b> <span class=\"use\">(bank loan {$2} · settlement emergency loan {$3})</span><br>",
   "renderBank.3": "✅ Borrowing limit left <b class=\"pos\">{$0}</b> / total limit {$1}<br>",
   "renderBank.4": "📈 Interest <b>{$0}</b> · expected interest at next month-end <b class=\"neg\">{$1}</b><br>",
-  "renderBank.5": "<span style=\"font-size:11.5px;color:#8c7766\">Loans go straight into your money for supplies, upgrades, expansion and running costs. Interest is charged on the whole balance at each settlement, and going over the limit means bankruptcy. Bank loans you take yourself don't affect reputation.</span></div>",
+  "renderBank.5": "<span style=\"font-size:11.5px;color:#8c7766\">⚠️ Going over the loan limit means bankruptcy</span></div>",
   "renderBank.6": "<div class=\"warn\">📉 Credit {$0} ({$1}) — under {$2}, so <b>new bank loans are refused</b>. Pay interest on time and repay principal to rebuild credit.</div>",
   "renderBank.7": "<div class=\"sec\">📊 Credit {$0} <span>(limit x{$1} · rate {$2}{$3}%p)</span></div>",
   "renderBank.8": "<div class=\"use infoTxt\" style=\"margin:-2px 0 8px\"><table class=\"crTbl\"><tr><th>Tier</th><th>Score</th><th>Limit</th><th>Rate</th></tr>{$0}</table><table class=\"crTbl\"><tr><th>Credit change</th><th>Points</th></tr><tr><td>Interest paid on time</td><td>+{$1}</td></tr><tr><td>Partly unpaid</td><td>{$2}</td></tr><tr><td>Fully unpaid</td><td>{$3}</td></tr><tr><td>Unpaid in a row (extra)</td><td>{$4}</td></tr><tr><td>Emergency loan</td><td>{$5}</td></tr></table></div>",
@@ -4715,7 +4749,7 @@ Object.assign(I18N.dict.en, {
   "renderBank.13": "<div class=\"sec\">↩️ Repay Bank Loan <span>(can repay {$0})</span></div>",
   "renderBank.14": "<div class=\"bankGrid rp\">{$0}<button class=\"btn\" data-repay=\"{$1}\" {$2}>All<br><small>{$3}</small></button><button class=\"btn\" data-bfocus=\"1\" style=\"background:#c4a78e;box-shadow:0 3px 0 #e2cdb3\">✏️ Enter</button></div>",
   "renderBank.15": "<div class=\"use\" style=\"margin:-4px 0 10px\">💡 Settlement emergency loans (negative balance) are filled automatically as sales come in.</div>",
-  "renderBank.16": "<div class=\"sec\">🏦 Repay Startup Loan Early <span>(also possible on the month-end screen)</span></div>",
+  "renderBank.16": "<div class=\"sec\">🏦 Repay Startup Loan Early</div>",
   "bankBorrow.1": "📉 Credit {$0} ({$1}) — under {$2}, so the bank refused a new loan.",
   "bankBorrow.2": "🏦 No borrowing limit left. (total limit {$0})",
   "bankBorrow.3": "🏦 Borrowed <b>{$0}</b> from the bank! Money {$1} · loan balance {$2} · limit left {$3} ({$4} · interest at month-end)",
@@ -5088,7 +5122,7 @@ Object.assign(I18N.dict.en, {
   "html.49": "☕ Service",
   "html.50": "<img class=\"pxi\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoklEQVR42mO00rL5z4AGjl07wojMx6eGhYGBgWFbjghcwmvKGwZsAJcaJmRFXlPeYNgOsw2XwSzomrE5F2GIzX9kl8D9h6zJSsvmPzpAl0fms2BzMgMDA8PLt58ZGBgYGMSFefEGMBMDhYAF5hx0k9FtRo9SjGj0mmLzHyZorW2LUzNE7RvMWEA3BJdmdMCEnliwRSMuzXAX4Eok6IlsFGAHAMsYaEwlVJUzAAAAAElFTkSuQmCC\" alt=\"\"> Facilities",
   "html.51": "🏪 Expand",
-  "html.52": "🏦 Bank · borrow and buy right away (money:",
+  "html.52": "🏦 Bank · loan (money:",
   "html.53": "🛒 Chemicals · Supplies",
   "html.54": "(money:",
   "html.55": "🛍️ Retail Products",
@@ -5099,7 +5133,7 @@ Object.assign(I18N.dict.en, {
   "html.61": "<img class=\"pxi\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoklEQVR42mO00rL5z4AGjl07wojMx6eGhYGBgWFbjghcwmvKGwZsAJcaJmRFXlPeYNgOsw2XwSzomrE5F2GIzX9kl8D9h6zJSsvmPzpAl0fms2BzMgMDA8PLt58ZGBgYGMSFefEGMBMDhYAF5hx0k9FtRo9SjGj0mmLzHyZorW2LUzNE7RvMWEA3BJdmdMCEnliwRSMuzXAX4Eok6IlsFGAHAMsYaEwlVJUzAAAAAElFTkSuQmCC\" alt=\"\"> Seats · Facilities",
   "html.62": "🏪 Salon Level · Expansion",
   "html.63": "Close",
-  "html.64": "Available anytime, open or at prep time",
+  "html.64": "",
   "html.65": "📱 SNS Marketing",
   "html.66": "You can post during business too",
   "promo.tenV": "{$0}/{$1} days",
@@ -5122,13 +5156,13 @@ Object.assign(I18N.dict.en, {
   "promo.wait": "In progress",
   "promo.ten": "⏳ Service",
   "promo.edu": "📚 Training",
-  "promo.tenLeft": "D-{$0} · met on day {$1}",
+  "promo.tenLeft": "D-{$0}",
   "promo.ok": "✅ Met",
   "promo.eduLeft": "{$0} course(s) left",
   "promo.next": "Next training: <b>{$0}</b> · {$1}",
   "promo.max": "📚 All training done",
   "promo.sev": "💼 Severance {$0}",
-  "promo.sum": "<div class=\"card promoSum\"><div class=\"phd\">🎓 Intern Promotion Status <span class=\"use\">{$0} days of service + all {$1} courses</span></div>{$2}</div>",
+  "promo.sum": "<div class=\"card promoSum\"><div class=\"phd\">🎓 Intern Promotion Status <span class=\"use\">{$0} days + {$1} courses</span></div>{$2}</div>",
   "promo.sumRow": "<div class=\"psr\"><b style=\"color:{$0}\">{$1}</b><span class=\"pmini\" title=\"Service\"><i style=\"width:{$2}%\"></i></span><span class=\"pmini edu\" title=\"Training\"><i style=\"width:{$3}%\"></i></span><span class=\"pst {$4}\">{$5}</span></div>",
   "wrap.t": "🌙 Day {$0} Closed",
   "wrap.s": "{$0} guests · sales {$1} · reputation {$2}",
@@ -5313,7 +5347,7 @@ Object.assign(I18N.dict.en, {
   "m96.send": "Send",
   "m96.ask2": "Tap again to depart",
   "m96.poor": "💸 Not enough money",
-  "m97.hd": "📣 <b>SNS Paid Ads</b> <small>once a week</small>",
+  "m97.hd": "📣 <b>SNS Paid Ads</b>",
   "m97.sub": "Ad cost <b>{$0}</b> → reputation <b class=\"pos\">+{$1}</b> · followers <b class=\"pos\">+{$2}</b>",
   "m97.go": "📣 Run ad · {$0}",
   "m97.wait": "⏳ {$0} day(s) to next ad",
@@ -5324,6 +5358,8 @@ Object.assign(I18N.dict.en, {
   "m97.msg": "📣 Ran an SNS paid ad · cost {$0} · reputation +{$1} · followers +{$2} · next ad from day {$3}",
   "m97.banner": "📣 Paid ad worked! Reputation +{$0} · followers +{$1}",
   "m97.chip": "📣 Paid ad available",
+  "m128.full": "✅ <b>Reputation is enough</b> · an ad now only adds followers",
+  "m128.go": "📣 Post an ad anyway · {$0}",
   "m96.note": "While training they don't work or take requests and regular bookings · their regulars are pushed back until they return · once per country · 🛡️ after returning they won't quit for 180 days, and are less likely to quit after that",
   "m96.go": "✈️ Designer {$1} leaves for {$0} training! (-{$2}) · off days {$3}–{$4} · regular bookings pushed back",
   "m96.back": "✈️ Designer {$0} is back from {$1} training! {$2}",
@@ -5381,10 +5417,14 @@ Object.assign(I18N.dict.en, {
   "m88.rescueBox": "<div class=\"adRescue\"><b>📺 Watch an ad for emergency funds</b><br>Get back under the loan limit with <b>{$0}</b> in emergency funds and keep going (over-limit {$1} + buffer for next month {$2}) · reputation -10</div>",
   "m88.rescueBtn": "📺 Watch ad for {$0} emergency funds",
   "m88.rescueWarn": "<div class=\"stWarn\">📺 Got <b>+{$0}</b> in emergency funds and avoided bankruptcy · <b>reputation -10</b> · if you're short again next month, bankruptcy looms again</div>",
-  "m77.rpSafe": "⚠️ {$1} day(s) to month-end · to avoid coming up short, only repay up to <b>{$0}</b> (amounts marked ⚠️ are risky)",
+  "m77.rpSafe": "⚠️ {$1} day(s) to month-end · to avoid coming up short, only repay up to <b>{$0}</b>",
   "m77.rpNone": "⚠️ Repaying now leaves you short at month-end (in {$0} days) — better to repay after the settlement",
   "m77.rpBust": "🚨 That repayment leaves you\nabout <b>{$0}</b> short at month-end — you may go <b>bankrupt</b>\n({$1} day(s) to settlement)",
   "m77.rpWarn": "⚠️ That repayment leaves you\nabout <b>{$0}</b> short at month-end, causing an <b>emergency loan</b>\n({$1} day(s) to settlement)",
+  "m129.rpSafe": "⚠️ Safe to repay up to <b>{$0}</b> · keeps <b>{$1}</b>{$2}",
+  "m129.rpNone": "⚠️ Repaying now would leave you short for supplies ({$0}) or the month-end settlement{$1} — better to wait until you have more money",
+  "m129.tailM": " · {$0} day(s) to month-end",
+  "m129.rpLow": "💸 Only {$0} left\nYou may not be able to buy supplies",
   "m77.dEff": "Patience +{$0}",
   "m78.revT": "📝 Today's Guest Reviews",
   "m78.avg": "Bomgyeol rating <b>★ {$0}</b> <small>(last {$1} days · {$2} days reviewed)</small>",
@@ -5497,7 +5537,7 @@ Object.assign(I18N.dict.en, {
   "m42.st2": "Decent shop",
   "m42.st3": "A shop people want to work at",
   "m42.st4": "Industry favorite",
-  "m42.ivStore": "<br>🏪 Salon appeal <b>{$0}</b> · experienced applicant chance {$1}%<br><span class=\"use\">Better expansion, level, reputation and facilities attract more skilled interns</span>",
+  "m42.ivStore": "<br>🏪 Salon appeal <b>{$0}</b> · experienced applicant chance {$1}%",
   "m42.cardExp": "💼 {$0} yrs experience · experienced",
   "m42.pay3x": "Daily pay {$0} + 💼 experience allowance {$2}/mo · experienced promotion: {$3} yrs of service + training → {$1}designer",
   "m42.payAdd": " + 💼 experience allowance {$0}/mo",
@@ -5597,6 +5637,9 @@ Object.assign(I18N.dict.en, {
   "m82.pPose": "Pose (avg {$0} × 0.3)",
   "m82.pVar": "Hair variety",
   "m82.pSkill": "Designer skill",
+  "m137.pMiss": "😤 Comeback bonus",
+  "m138.pJudge": "⚖️ Judges' variation",
+  "m137.next": "<div class=\"hsNote\">😤 Comeback bonus <b>+{$0}</b> pts</div>",
   "m82.pSum": "Total",
   "m72.chipWait": "🎤 Next hair show D-{$0}",
   "m72.chipPrice": "💰 Price raise available (tier {$0})",
@@ -5632,6 +5675,8 @@ Object.assign(I18N.dict.en, {
   "m72.reward": "<div class=\"hsNote\">⭐ Reputation +{$0} · 📱 followers +{$1}{$2}</div>",
   "m72.done": "OK",
   "m72.msg": "🎤 Hair show {$0} pts · {$1} (entry cost -{$2})",
+  "m130.prize": " · 💰 Prize <b class=\"pos\">+{$0}</b>",
+  "m130.prizeNote": "<div class=\"hsNote\">🏆 Win with 90+ points for a <b>{$0}</b> prize</div>",
   "m72.banner": "🎤 Hair show {$0}! {$1} pts",
   "m72.pTitle": "<div class=\"card prCard\"><h4>💰 Price Tier <b>{$0}</b> / {$1} <small>(service price +{$2}%)</small></h4>",
   "m72.pNext": "<div class=\"use\">The next tier opens at best reputation <b>{$0}</b> (now {$1})</div>",
@@ -5977,6 +6022,14 @@ I18N.dict.ja = {
   "resvCard.19": "明日は予約がありません。飛び込みのお客さん中心です。",
   "resvCard.20": "<div class=\"use\" style=\"margin-top:6px\">⏰ 最終受付: カット・ブロー・ダウンパーマは閉店30分前 · クリニック・カラーは1時間前 · パーマ・ブリーチは1時間30分前 · デジタルパーマは2時間前 · 同じデザイナーの同じ時間は1人だけ予約できます。<br>📈 予約文化の成長度{$0}% · 一般のお客さんの予約率 約{$1}% · 常連さんの予約確率{$2}%</div>",
   "resvCard.21": "開店前に確認 · お断り/変更は1日{$0}回",
+  "m131.resvSum": "{$0}件{$1} · 変更あと{$2}回",
+  "m131.resvCap": " · 上限 {$0}/{$1}",
+  "m132.bDep": "🚪 退職を検討",
+  "m132.bRaise": "💰 昇給希望",
+  "m132.bPromo": "⬆️ 昇格できる",
+  "m132.bSick": "🤒 病欠の危険",
+  "m132.bTired": "😮‍💨 お疲れ",
+  "m132.bAbroad": "✈️ 研修中",
   "title.1": "🕙 予約時間を選ぶ",
   "items.1": "{$0} 予約あり",
   "title.2": "💇 担当デザイナーを選ぶ",
@@ -6329,8 +6382,8 @@ I18N.dict.ja = {
   "b.1": "<button class=\"btn\" data-{$0}=\"{$1}\" {$2}>-{$4}</button>",
   "debtRepayHtml.1": "<div class=\"debtBox\">🏦 創業ローンの残りの元金<span class=\"big\">{$0}</span>{$1}<br>",
   "debtRepayHtml.2": "<br>⏰ 延滞利息<b class=\"neg\">{$0}</b> (返済時に先に精算 · 延滞中は加算金利+{$1}%p)",
-  "debtRepayHtml.3": "📈 金利<b>{$0}</b> · 来月の元利金<b class=\"neg\">{$1}</b> <span class=\"use\">(元金{$2} + 利息{$3} · 残り{$4}回)</span> · 📊 信用{$5}<br>",
-  "debtRepayHtml.4": "<span style=\"font-size:11.5px;color:#8c7766\">元利金(元金+利息)は毎月の月末精算で自動で支払い(運営費を払った後の残りから) · 元金を前もって返すと残り期間の毎月の返済額が減ります · 元金{$0}返済ごとに信用+{$1} (1か月最大+{$2})</span></div>",
+  "debtRepayHtml.3": "📈 金利<b>{$0}</b> · 来月の元利金<b class=\"neg\">{$1}</b> <span class=\"use\">(残り{$4}回)</span> · 📊 信用{$5}<br>",
+  "debtRepayHtml.4": "<span style=\"font-size:11.5px;color:#8c7766\">元金{$0}返済ごとに信用+{$1} (月最大+{$2})</span></div>",
   "debtRepayHtml.5": "<div class=\"bankGrid dp\">{$0}<button class=\"btn\" data-{$1}=\"{$2}\" {$3}>可能な全額<br><small>{$4}</small></button></div>",
   "debtRepayHtml.6": "<div class=\"bankRow\"><input type=\"number\" id=\"{$0}Amt\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"直接入力 (千円単位)\">{$3}<button class=\"btn\" data-{$1}in=\"1\" style=\"background:#a8644a;box-shadow:0 3px 0 #5a3020\" {$2}>元金を返済</button></div>",
   "debtRepayHtml.7": "<div class=\"rdet\">🎉 創業ローンをすべて返しました!</div>",
@@ -6376,13 +6429,13 @@ I18N.dict.ja = {
   "designerRank.1": "<div class=\"rks\"><span>今日{$0} · {$1}件{$2}</span><span>💖 常連{$3}人{$4}</span></div></div>",
   "designerRank.2": " (💖指名{$0})",
   "moneyCard.1": "💸 今月の予想支出",
-  "moneyCard.2": "💇 スタッフの給料 (デザイナー・インターン・マネージャー)",
+  "moneyCard.2": "💇 スタッフの給料",
   "moneyCard.3": "⚡ 電気代の累計",
   "moneyCard.4": "💧 水道代の累計",
   "moneyCard.5": "<div class=\"kv tot\"><span>運営費合計</span><b class=\"neg\">{$0}</b></div>",
-  "moneyCard.6": "🏦 予想ローン返済 (創業ローン元利金{$0}{$1})",
-  "moneyCard.7": "·延滞",
-  "moneyCard.8": "·銀行の利息",
+  "moneyCard.6": "🏦 ローン返済予定{$0}{$1}",
+  "moneyCard.7": " +延滞",
+  "moneyCard.8": " +銀行の利息",
   "moneyCard.9": "精算まで{$0}日 · {$1}日目の閉店 · ローン返済は運営費を払った後の残りから",
   "moneyCard.10": "🏦 創業ローン · 保証金 · 信用",
   "moneyCard.11": "創業ローンの残りの元金",
@@ -6390,13 +6443,13 @@ I18N.dict.ja = {
   "moneyCard.13": "創業ローンの金利",
   "moneyCard.14": "🏠 保証金 (資産)",
   "moneyCard.15": "📊 信用度",
-  "moneyCard.16": "💎 純資産 (所持金 + 保証金 − すべてのローン)",
+  "moneyCard.16": "💎 純資産",
   "moneyCard.17": "🏦 資金の状況",
   "moneyCard.18": "💰 所持金",
   "moneyCard.19": "ローン残高",
   "moneyCard.20": "└ 銀行ローン · 緊急ローン",
   "moneyCard.21": "残りの借入可能枠",
-  "moneyCard.22": "累計ローン枠 (信用{$0} x{$1})",
+  "moneyCard.22": "ローン枠",
   "moneyCard.23": "適用金利",
   "moneyCard.24": "次の精算の予想利息",
   "moneyCard.25": "<button class=\"btn bankGo\" data-bank=\"1\">🏦 銀行を開く · 借入 / 返済</button>",
@@ -6509,7 +6562,7 @@ I18N.dict.ja = {
   "body.61": "🔋 体力 (コンディション)",
   "body.62": "😵 体力切れで退職",
   "body.63": "⚠️ 退職の危険",
-  "body.64": "明日の朝+{$0} · 休みの翌日は100 · 💊 {$1}{$2}",
+  "body.64": "💊 {$1}{$2}",
   "body.65": "⏰ 今日の遅刻",
   "body.66": "{$0}分 · 罰金{$1}",
   "body.67": "<div class=\"rdet\">今日は遅刻したスタッフはいません。</div>",
@@ -6578,7 +6631,7 @@ I18N.dict.ja = {
   "h.3": "<div class=\"sec\">✨ ヘアサロン拡張完了後のアップグレード</div>",
   "h.4": "<div class=\"si exp{$0}\"><div class=\"ic\">{$1}</div><div class=\"info\"><b>{$2}</b> · 合計<span class=\"pr\">{$3}</span><br>",
   "h.5": "<span class=\"use\">工事費{$0} + 保証金の追加{$1}</span><br>",
-  "h.6": "🏠 家賃{$1} → <b class=\"neg\">{$2}</b> (工事完了後)<br>⏱️ 工事期間<b>{$3}分</b> (現実の時間)<br><span class=\"use\">条件: 店舗Lv.{$4} · 評判{$6}以上 · {$5}</span></div>",
+  "h.6": "🏠 家賃{$1} → <b class=\"neg\">{$2}</b><br>⏱️ 工事期間<b>{$3}分</b><br><span class=\"use\">条件: 店舗Lv.{$4} · 評判{$6}以上 · {$5}</span></div>",
   "h.7": "<button class=\"btn\" data-exp=\"1\" {$0}>工事<br>開始</button></div>",
   "h.8": "<div class=\"si exp full\"><div class=\"ic\">🏆</div><div class=\"info\"><b>最大まで拡張完了!</b><br>ヘアサロンの拡張と💄 メイクルームのオープンまですべて終わりました。</div></div>",
   "abilTxt.1": "能力値: 施術スピード{$0} · 移動{$1}",
@@ -6592,9 +6645,9 @@ I18N.dict.ja = {
   "mgrRows.2": " <b class=\"neg\">({$0} 休み)</b>",
   "mgrRows.3": "<span class=\"abil\">💳 会計代行</span><span class=\"abil\">🙋 カウンセリング支援</span><span class=\"abil\">🛍️ おすすめ (利益の{$0}%インセンティブ)</span><span class=\"abil\">🔋 スタッフの体力消耗-{$1}%</span><span class=\"abil\">⏳ お客さんの忍耐+{$2}%</span><br>",
   "mgrRows.4": "💼 勤続{$0}日 · 退職金{$1}<br>",
-  "mgrRows.5": "<b class=\"pos\">{$0}</b> (退職時に支給)",
-  "mgrRows.6": "積立中{$0} · {$1}日から支給",
-  "mgrRows.7": "{$0}<span class=\"use\">累計給料{$1} (解雇時はすぐに支給)</span></div>",
+  "mgrRows.5": "<b class=\"pos\">{$0}</b>",
+  "mgrRows.6": "積立中{$0} · {$1}日から",
+  "mgrRows.7": "{$0}<span class=\"use\">累計給料{$1}</span></div>",
   "mgrRows.8": "本当に解雇",
   "offTxt.10": " · 休み{$0}{$1}",
   "sickTxt.1": " · <b class=\"neg\">🤒 明日は病欠の予定</b>",
@@ -6606,10 +6659,10 @@ I18N.dict.ja = {
   "promoTxt.1": "<br><span class=\"use\">🎓 デザイナー昇格: 勤続<b class=\"{$0}\">{$1}/{$2}日</b> · 研修<b class=\"{$3}\">{$4}/{$5}</b>{$6}<br>💼 退職金{$7}</span>",
   "promoTxt.2": " · <b class=\"neg\">デザイナーの枠が足りない</b>",
   "promoTxt.3": " · <b class=\"pos\">昇格できます!</b>",
-  "promoTxt.4": "<b class=\"pos\">{$0}</b> (退職・昇格時に支給)",
-  "promoTxt.5": "積立中{$0} · 勤続{$1}日から支給 (あと{$2}日)",
-  "incTxt.1": "<br><span class=\"use\">{$0} 換算{$1} / 基本給{$2}を超えると早期切り替え</span>",
-  "rows.4": "<div class=\"si st\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b style=\"color:{$1}\">{$2}</b> <span class=\"use\">{$3}</span> <span class=\"grade sm\" style=\"background:{$4}\">{$5}</span> <span class=\"cnt\">🎓 Lv.{$6}/{$7}</span><br>{$8}日目 {$9} · {$10}{$11}{$12}<br>{$13}{$14}{$15}{$16}<span class=\"use\">累計給料{$17} (解雇時はすぐに支給){$18}</span></div>\n      <div class=\"btns\">{$19}{$20}<button class=\"btn train\" data-train=\"{$21}\" {$22}>{$23}</button>\n      <button class=\"btn fire {$24}\" data-fire=\"{$25}\" {$26}>{$27}</button></div></div>",
+  "promoTxt.4": "<b class=\"pos\">{$0}</b>",
+  "promoTxt.5": "積立中{$0} · {$1}日から",
+  "incTxt.1": "<br><span class=\"use\">{$0} 換算{$1} / 基本給{$2}</span>",
+  "rows.4": "<div class=\"si st\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b style=\"color:{$1}\">{$2}</b> <span class=\"use\">{$3}</span> <span class=\"grade sm\" style=\"background:{$4}\">{$5}</span> <span class=\"cnt\">🎓 Lv.{$6}/{$7}</span><br>{$8}日目 {$9} · {$10}{$11}{$12}<br>{$13}{$14}{$15}{$16}<span class=\"use\">累計給料{$17}{$18}</span></div>\n      <div class=\"btns\">{$19}{$20}<button class=\"btn train\" data-train=\"{$21}\" {$22}>{$23}</button>\n      <button class=\"btn fire {$24}\" data-fire=\"{$25}\" {$26}>{$27}</button></div></div>",
   "rows.5": "デザイナー開始",
   "rows.6": "採用",
   "rows.7": "今月の個人売上<span class=\"pr\">{$0}</span> · インセンティブ契約<b>{$1}</b><br>{$2}",
@@ -6619,7 +6672,7 @@ I18N.dict.ja = {
   "rows.11": "<button class=\"btn goBtn\" data-promo=\"{$0}\" {$1}>🎓 昇格<br><small>デザイナー</small></button>",
   "rows.12": "研修完了",
   "rows.13": "🎓 研修<br><small>{$0}</small>",
-  "bossRow.1": "<div class=\"si st\"><div class=\"ic\">👑</div><div class=\"info\"><b style=\"color:#b07415\">オーナー</b> <span class=\"cnt\">退職なし</span><br>カウンターで会計 · 直接カウンセリング・施術・補助 · 💖 常連{$0}人<br>{$1}<span class=\"use\">体力が落ちるとオーナーの作業も遅くなります</span></div><div class=\"btns\">{$2}</div></div>",
+  "bossRow.1": "<div class=\"si st\"><div class=\"ic\">👑</div><div class=\"info\"><b style=\"color:#b07415\">オーナー</b><br>💖 常連{$0}人<br>{$1}</div><div class=\"btns\">{$2}</div></div>",
   "cpCard.1": "<div class=\"card\"><h4>🔥 スタッフの対立</h4>",
   "cpCard.3": "<span class=\"bd negc\" title=\"{$0} × {$1} · 対立{$2}{$3}\">{$4}{$5}·{$6}<b>{$7}</b></span>",
   "cpCard.4": " · 退職の危険",
@@ -6627,7 +6680,7 @@ I18N.dict.ja = {
   "cpCard.6": "🗂️ マネージャーなし",
   "cpCard.7": "<div class=\"use\" style=\"margin-top:4px\">体力が底をついたスタッフが火花を散らすと対立が積もります。対立が60以上になると準備時間に二人のうちどちらかが辞めるかもしれません。💊 栄養ドリンク · 休み · 飲み会 · マネージャーの仲裁で和らげてね。</div></div>",
   "renderStaff.1": "<div class=\"si\">👑 まだスタッフがいません。オーナーひとりで営業中です。面接タブでデザイナー・インターンを採用できます。</div>",
-  "incCtl.1": "<div class=\"card incCard\"><h4>🎯 デザイナーのインセンティブ率 <small>新規採用の契約に適用 · 基本{$0}</small></h4>",
+  "incCtl.1": "<div class=\"card incCard\"><h4>🎯 デザイナーのインセンティブ率 <small>新しい契約 · 基本{$0}</small></h4>",
   "incCtl.2": "<div class=\"incRow\"><button class=\"incBtn\" data-incstep=\"-1\" aria-label=\"インセンティブを1%下げる\">−</button><div class=\"incMid\"><b class=\"incVal\">{$5}</b><input type=\"range\" min=\"{$1}\" max=\"{$2}\" step=\"1\" value=\"{$3}\" data-inc=\"1\"><div class=\"incEnds\"><span>{$0}</span><span>{$4}</span></div></div><button class=\"incBtn\" data-incstep=\"1\" aria-label=\"インセンティブを1%上げる\">+</button></div>",
   "incCtl.3": "面接の応募者のレベル: {$0} · 率が高いほどいい応募者が来ますが、給料の負担も大きくなります。採用済みのデザイナーは契約の率のままです。",
   "incStep.1": "🎯 インセンティブ率は{$0}〜{$1}の間でしか決められません。",
@@ -6652,9 +6705,9 @@ I18N.dict.ja = {
   "fineCard.10": "<div class=\"use\" style=\"margin-top:6px\">遅刻1分につき{$0}の罰金が貯まり、四半期ごとに飲み会代に使います(1人{$1}〜)。足りない分はオーナーが払い、飲み会に来たスタッフは体力が回復します。</div>",
   "capTxt.1": "<span class=\"pr\">🔒 💄 メイクルームのオープン後に{$0}できます</span>",
   "capTxt.2": "設置",
-  "capTxt.3": "<span class=\"pr\">🔒 店舗Lv.{$0}以上で採用できます (現在Lv.{$1})</span>",
-  "capTxt.4": "<span class=\"pr\">今のお店では最大 · 拡張すると増えます</span>",
-  "capTxt.5": "<span class=\"pr\">最大数に達しました</span>",
+  "capTxt.3": "<span class=\"pr\">🔒 Lv.{$0}から</span>",
+  "capTxt.4": "",
+  "capTxt.5": "",
   "priceTxt.1": "採用費用: <span class=\"pr\">無料 (0円)</span>",
   "hireLock.1": "<span class=\"pr\">📖 ストーリー第1章で採用が開きます</span><br><span class=\"use\">プロローグ(最初のお客さん10人)を終えると次の準備時間に始まります</span>",
   "hireLock.2": "📖 今はオーナーひとりでお店を切り盛りするプロローグです。最初のお客さん10人を迎えると次の準備時間に第1章が始まり、そこからスタッフを採用できます。",
@@ -6668,7 +6721,7 @@ I18N.dict.ja = {
   "diaTiles.3": "所持<b>{$0}{$1}</b>",
   "diaTiles.4": "体力+{$0}<br>1日の消耗-{$1}%",
   "renderShop.1": "<div class=\"sec\">🤖 自動配布 <span>(在庫の範囲内だけ · 在庫がなくなると自動でOFF · ☕ 忍耐{$0}%以下 · 🍪 {$1}%以下 · 💊 体力{$2}以下)</span></div><div class=\"autoWrap\">{$3}</div>",
-  "renderShop.2": "<div class=\"svHead\">💎 ダイヤで購入 <span>(所持<b>💎 {$0}</b> · 効果が高い)</span></div><div class=\"svGrid\">{$1}</div>",
+  "renderShop.2": "<div class=\"svHead\">💎 ダイヤで購入 <span>(所持<b>💎 {$0}</b>)</span></div><div class=\"svGrid\">{$1}</div>",
   "renderShop.3": "<div class=\"svHead\">💵 現金で購入 <small style=\"font-size:11.5px;color:#b5651d\">· ドリンク・おやつは1日{$1}個まで</small> <span>(ゲーム内のお金 · ダイヤより高くて効果は低めです · ドリンク・おやつは合わせて<b>1日{$1}個</b>までお客さんにあげられます · 栄養ドリンクは制限なし · 在庫は別に保管)</span></div><div class=\"svGrid\">{$0}</div>",
   "renderShop.4": "<div class=\"use\" style=\"margin:2px 2px 8px\">☕🍪 ドリンク・おやつは営業中に忍耐{$0}%以下のお客さんにおもてなし (チップは施術料金の上限のまま){$1} · 💊 栄養ドリンクは営業中に💊を選んでスタッフをタップ / 「スタッフ管理」タブで使用</div>",
   "renderShop.5": " · 有料販売を適用",
@@ -6677,21 +6730,21 @@ I18N.dict.ja = {
   "bundleHtml.2": " · {$1}クリニック剤の予備{$0}個",
   "bundleHtml.3": "<button class=\"btn {$0}\" data-bundle=\"{$1}\" data-opt=\"{$2}\" {$3}>各{$4}個{$5}<br><small>{$6}</small></button>",
   "own.1": "所持{$0}個",
-  "own.2": "残り{$0}/{$1}回 · 予備{$2}個 (計{$3}回分)",
+  "own.2": "残り{$0}/{$1}回 · 予備{$2}個",
   "own.3": "使用中{$0}/{$1} · 予備{$2}個",
   "unitTxt.1": "1個ずつ購入",
   "unitTxt.2": "{$0}個まとめて購入",
   "unitTxt.3": "{$0}個一括購入",
   "btns.1": "<button class=\"btn {$0}\" data-id=\"{$1}\" data-n=\"{$2}\" {$3}>{$4}個<br><small>{$5}</small></button>",
-  "renderShop.7": "<div class=\"si\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b>{$1}</b> {$2} /個<br>{$3} · {$4}{$5}</div>\n      {$6}</div>",
+  "renderShop.7": "<div class=\"si\"><div class=\"ic\">{$0}</div>\n      <div class=\"info\"><b>{$1}</b> {$2} /個<br>{$4}{$5}</div>\n      {$6}</div>",
   "renderShop.8": "1回で消耗",
   "renderShop.9": "1個 = 30回分",
   "renderShop.10": "回使用可能",
   "renderShop.11": "<br><span class=\"use\">{$0} · 使用: {$1}</span>",
-  "renderRetail.1": "<div class=\"rt\" style=\"grid-column:1/-1\"><div class=\"rtT\"><span class=\"ic\">{$4}</span><b>おすすめ商品まとめ買い</b><span class=\"pr\">セット{$0}</span></div><div class=\"rtS\">{$1} 5種類を一度に</div><div class=\"rtS\">在庫{$2}</div><div class=\"rtB\">{$3}</div></div>",
+  "renderRetail.1": "<div class=\"rt\" style=\"grid-column:1/-1\"><div class=\"rtT\"><span class=\"ic\">{$4}</span><b>おすすめ商品まとめ買い</b><span class=\"pr\">セット{$0}</span></div><div class=\"rtS\">在庫{$2}</div><div class=\"rtB\">{$3}</div></div>",
   "renderRetail.2": "<button class=\"btn {$0}\" data-rbundle=\"{$1}\" {$2}>各{$3}個 <small>{$4}</small></button>",
   "rec.1": "全施術",
-  "renderRetail.3": "<div class=\"rt\"><div class=\"rtT\"><span class=\"ic\">{$0}</span><b>{$1}</b><span class=\"pr\">{$2}</span></div><div class=\"rtS\">仕入れ{$3} · 利益<b class=\"pos\">{$4}</b> (スタッフ{$5} / お店{$6})</div>",
+  "renderRetail.3": "<div class=\"rt\"><div class=\"rtT\"><span class=\"ic\">{$0}</span><b>{$1}</b><span class=\"pr\">{$2}</span></div><div class=\"rtS\">仕入れ{$3} · 利益<b class=\"pos\">{$4}</b></div>",
   "renderRetail.4": "<div class=\"rtS\">在庫<b>{$0}個</b> · おすすめ{$1}</div>",
   "renderRetail.5": "<button class=\"btn {$0}\" data-retail=\"{$1}\" data-n=\"{$2}\" {$3}>{$4}個 <small>{$5}</small></button>",
   "top.3": "🛒 {$0} {$1}: {$2} 各{$3}個{$4}を購入 (-{$5})",
@@ -6735,7 +6788,7 @@ I18N.dict.ja = {
   "ROLE_NM.4": "メイクデザイナー",
   "ROLE_NM.5": "メイクインターン",
   "pay.1": "🧾 フリーランス · 基本給3か月{$0}/月 → 個人売上 × <b>{$1}</b> (契約で固定)",
-  "pay.2": "月給{$0} · 1年以上勤めて退職すると退職金",
+  "pay.2": "月給{$0}",
   "pay.3": "日給{$0} (出勤日のみ) · 1年以上勤めて退職すると退職金 · 勤続2年+研修完了で{$1}デザイナーに昇格",
   "pay.4": "メイク ",
   "stats.1": "💄 メイクスピード",
@@ -6746,7 +6799,7 @@ I18N.dict.ja = {
   "stats.6": "🏃 移動",
   "stats.7": "🤝 補助",
   "tt.1": "<span class=\"use\">特別な性格なし</span>",
-  "fBox.1": "<div class=\"ivoff ivfocus\">{$0} <b>得意な施術</b> <b class=\"pr\">{$1}</b> <span class=\"use\">({$2}{$3}の予約がこのデザイナーにより多く入ります{$4})</span></div>",
+  "fBox.1": "<div class=\"ivoff ivfocus\">{$0} <b>得意な施術</b> <b class=\"pr\">{$1}</b> <span class=\"use\">({$2}{$3}{$4})</span></div>",
   "fBox.2": " · クリニック追加",
   "fBox.3": " · 🔒 まだ解放前",
   "offBox.1": "<div class=\"ivoff\">🏖️ <b>休みの日</b> <b class=\"pr\">毎週{$0}</b> <span class=\"use\">({$1} · 土曜日は出勤)</span>",
@@ -6762,8 +6815,8 @@ I18N.dict.ja = {
   "cards.6": " · <b style=\"color:#c8457f\">💖 前からの常連さん{$0}人も一緒に</b>",
   "cards.7": "<button class=\"btn goBtn\" data-pick=\"{$0}\" style=\"width:100%\">✅ {$1}を採用する</button></div>",
   "renderInterview.1": "<h2>👥 {$0} 採用面接</h2>",
-  "renderInterview.2": "<div class=\"ivtop\">{$0}<br><span class=\"use\">能力値・性格を比べて1人だけ採用できます。★ = 候補の中で最高</span></div>",
-  "renderInterview.3": "🎯 デザイナーのインセンティブ<b class=\"pr\">{$0}</b> · 応募者のレベル<b>{$1}</b><br><span class=\"use\">率が高いほど能力の高い応募者が来ます。「スタッフ › 面接」タブの上で調整できます。</span>",
+  "renderInterview.2": "<div class=\"ivtop\">{$0}<br><span class=\"use\">1人だけ採用 · ★ 最高</span></div>",
+  "renderInterview.3": "🎯 デザイナーのインセンティブ<b class=\"pr\">{$0}</b> · 応募者のレベル<b>{$1}</b>",
   "renderInterview.4": "🧾 {$0} · 現在{$1}/{$2}人",
   "renderInterview.5": "<div class=\"mfoot\"><button class=\"btn\" id=\"ivClose\" style=\"background:#a38b78\">閉じる</button><button class=\"btn\" id=\"ivReroll\" style=\"background:#4f86c9;box-shadow:0 3px 0 #27507f\" {$0}>🔄 別の応募者を見る<br><small>求人広告費{$1}</small></button></div>",
   "txt.12": "✨ {$0}({$1}{$2})を採用しました!({$3} {$4}/{$5}){$6} {$7} · 休み: 毎週{$8}曜日",
@@ -6800,9 +6853,9 @@ I18N.dict.ja = {
   "html.1": "<div class=\"snsHead\">📱 <b>@bomgyeol_hair_official</b><br>フォロワー<span class=\"big\">{$0}</span>人 · 投稿{$1}件<br>",
   "html.2": "👥 来客ボーナス<b class=\"pos\">+{$0}%</b> {$1}<br>",
   "html.3": "(最大)",
-  "html.4": "· フォロワー{$0}人達成で+{$1}%",
-  "html.5": "⚡ オーナーの行動力<span class=\"apDots\">{$0}</span> <b>{$1}/{$2}</b> <span style=\"font-size:11px;color:#8c7766\">(毎朝回復)</span><br>",
-  "html.7": "<div class=\"si sns\"><div class=\"ic\">{$0}</div><div class=\"info\"><b>{$1}</b><br>⚡{$2}{$3} · 予想フォロワー+{$4}〜{$5}<br><span class=\"use\">{$6}</span></div>",
+  "html.4": "· {$0}人 → +{$1}%",
+  "html.5": "⚡ オーナーの行動力<span class=\"apDots\">{$0}</span> <b>{$1}/{$2}</b><br>",
+  "html.7": "<div class=\"si sns\"><div class=\"ic\">{$0}</div><div class=\"info\"><b>{$1}</b><br>⚡{$2}{$3} · 予想フォロワー+{$4}〜{$5}</div>",
   "html.8": "<button class=\"btn\" data-post=\"{$0}\" {$1}>投稿</button></div>",
   "html.9": "<div class=\"sec\">🗂️ 最近の投稿</div><div class=\"feed\">{$0}</div>",
   "html.10": "まだ投稿がありません。最初の投稿をしてみよう!",
@@ -6821,7 +6874,7 @@ I18N.dict.ja = {
   "renderBank.2": "🏦 ローン残高<b class=\"{$0}\">{$1}</b> <span class=\"use\">(銀行ローン{$2} · 精算の緊急ローン{$3})</span><br>",
   "renderBank.3": "✅ 残りの借入可能枠<b class=\"pos\">{$0}</b> / 累計枠{$1}<br>",
   "renderBank.4": "📈 適用金利<b>{$0}</b> · 次の月末精算の予想利息<b class=\"neg\">{$1}</b><br>",
-  "renderBank.5": "<span style=\"font-size:11.5px;color:#8c7766\">借りたお金はすぐ所持金に入り、備品の購入・設備の追加・拡張・運営費に使えます。利息は毎月の精算でローン残高全体にかかり、累計ローンが枠を超えると破産です。自分で借りる銀行ローンは評判に影響しません。</span></div>",
+  "renderBank.5": "<span style=\"font-size:11.5px;color:#8c7766\">⚠️ 累計ローンが枠を超えると破産</span></div>",
   "renderBank.6": "<div class=\"warn\">📉 信用{$0}点({$1}) — {$2}点未満なので<b>銀行の新規ローンは断られます</b>。利息をきちんと払って元金を返し、信用を回復しましょう。</div>",
   "renderBank.7": "<div class=\"sec\">📊 信用度{$0} <span>(枠x{$1} · 金利{$2}{$3}%p)</span></div>",
   "renderBank.8": "<div class=\"use infoTxt\" style=\"margin:-2px 0 8px\"><table class=\"crTbl\"><tr><th>ランク</th><th>点数</th><th>枠</th><th>金利</th></tr>{$0}</table><table class=\"crTbl\"><tr><th>信用の変動</th><th>点数</th></tr><tr><td>利息を正常に支払い</td><td>+{$1}</td></tr><tr><td>一部未払い</td><td>{$2}</td></tr><tr><td>全額未払い</td><td>{$3}</td></tr><tr><td>連続未払い (追加)</td><td>{$4}</td></tr><tr><td>緊急ローン</td><td>{$5}</td></tr></table></div>",
@@ -6831,7 +6884,7 @@ I18N.dict.ja = {
   "renderBank.13": "<div class=\"sec\">↩️ 銀行ローンの返済 <span>(返済可能{$0})</span></div>",
   "renderBank.14": "<div class=\"bankGrid rp\">{$0}<button class=\"btn\" data-repay=\"{$1}\" {$2}>全額<br><small>{$3}</small></button><button class=\"btn\" data-bfocus=\"1\" style=\"background:#c4a78e;box-shadow:0 3px 0 #e2cdb3\">✏️ 直接入力</button></div>",
   "renderBank.15": "<div class=\"use\" style=\"margin:-4px 0 10px\">💡 精算の緊急ローン(マイナス残高)は売上が入ると自動で埋まります。</div>",
-  "renderBank.16": "<div class=\"sec\">🏦 創業ローンの繰り上げ返済 <span>(月末精算の画面でも返済できます)</span></div>",
+  "renderBank.16": "<div class=\"sec\">🏦 創業ローンの繰り上げ返済</div>",
   "bankBorrow.1": "📉 信用{$0}点({$1}) — {$2}点未満なので銀行が新規ローンを断りました。",
   "bankBorrow.2": "🏦 残りのローン枠がありません。(累計枠{$0})",
   "bankBorrow.3": "🏦 銀行から<b>{$0}</b>を借りました!所持金{$1} · ローン残高{$2} · 残りの枠{$3} ({$4} · 月末精算で利息)",
@@ -7203,7 +7256,7 @@ I18N.dict.ja = {
   "html.49": "☕ 接客",
   "html.50": "<img class=\"pxi\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoklEQVR42mO00rL5z4AGjl07wojMx6eGhYGBgWFbjghcwmvKGwZsAJcaJmRFXlPeYNgOsw2XwSzomrE5F2GIzX9kl8D9h6zJSsvmPzpAl0fms2BzMgMDA8PLt58ZGBgYGMSFefEGMBMDhYAF5hx0k9FtRo9SjGj0mmLzHyZorW2LUzNE7RvMWEA3BJdmdMCEnliwRSMuzXAX4Eok6IlsFGAHAMsYaEwlVJUzAAAAAElFTkSuQmCC\" alt=\"\"> 設備",
   "html.51": "🏪 拡張",
-  "html.52": "🏦 銀行 · 借りてすぐ購入 (所持金:",
+  "html.52": "🏦 銀行 · 借入 (所持金:",
   "html.53": "🛒 薬剤 · 消耗品",
   "html.54": "(所持金:",
   "html.55": "🛍️ お客さん向けのおすすめ商品",
@@ -7214,7 +7267,7 @@ I18N.dict.ja = {
   "html.61": "<img class=\"pxi\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoklEQVR42mO00rL5z4AGjl07wojMx6eGhYGBgWFbjghcwmvKGwZsAJcaJmRFXlPeYNgOsw2XwSzomrE5F2GIzX9kl8D9h6zJSsvmPzpAl0fms2BzMgMDA8PLt58ZGBgYGMSFefEGMBMDhYAF5hx0k9FtRo9SjGj0mmLzHyZorW2LUzNE7RvMWEA3BJdmdMCEnliwRSMuzXAX4Eok6IlsFGAHAMsYaEwlVJUzAAAAAElFTkSuQmCC\" alt=\"\"> 席 · 設備を追加",
   "html.62": "🏪 店舗レベル · 拡張",
   "html.63": "閉じる",
-  "html.64": "営業中・準備時間いつでも利用できます",
+  "html.64": "",
   "html.65": "📱 SNSマーケティング",
   "html.66": "営業中も投稿できます",
   "doc.1": "美容室タイクーン",
@@ -7238,13 +7291,13 @@ I18N.dict.ja = {
   "promo.wait": "進行中",
   "promo.ten": "⏳ 勤続",
   "promo.edu": "📚 研修",
-  "promo.tenLeft": "D-{$0} · {$1}日目に達成",
+  "promo.tenLeft": "D-{$0}",
   "promo.ok": "✅ 達成",
   "promo.eduLeft": "あと{$0}科目",
   "promo.next": "次の研修: <b>{$0}</b> · {$1}",
   "promo.max": "📚 すべての研修を修了",
   "promo.sev": "💼 退職金{$0}",
-  "promo.sum": "<div class=\"card promoSum\"><div class=\"phd\">🎓 インターンの昇格状況 <span class=\"use\">勤続{$0}日 + 研修{$1}科目すべて修了</span></div>{$2}</div>",
+  "promo.sum": "<div class=\"card promoSum\"><div class=\"phd\">🎓 インターンの昇格状況 <span class=\"use\">{$0}日 + 研修{$1}科目</span></div>{$2}</div>",
   "promo.sumRow": "<div class=\"psr\"><b style=\"color:{$0}\">{$1}</b><span class=\"pmini\" title=\"勤続\"><i style=\"width:{$2}%\"></i></span><span class=\"pmini edu\" title=\"研修\"><i style=\"width:{$3}%\"></i></span><span class=\"pst {$4}\">{$5}</span></div>",
   "wrap.t": "🌙 {$0}日目の営業終了",
   "wrap.s": "お客さん{$0}人 · 売上{$1} · 評判{$2}",
@@ -7429,7 +7482,7 @@ I18N.dict.ja = {
   "m96.send": "送り出す",
   "m96.ask2": "もう一度押すと出発",
   "m96.poor": "💸 お金が足りません",
-  "m97.hd": "📣 <b>SNS有料広告</b> <small>1週間に1回</small>",
+  "m97.hd": "📣 <b>SNS有料広告</b>",
   "m97.sub": "広告費<b>{$0}</b> → 評判<b class=\"pos\">+{$1}</b> · フォロワー<b class=\"pos\">+{$2}人</b>",
   "m97.go": "📣 広告を出す · {$0}",
   "m97.wait": "⏳ 次の広告まで{$0}日",
@@ -7440,6 +7493,8 @@ I18N.dict.ja = {
   "m97.msg": "📣 SNS有料広告を出しました · 広告費{$0} · 評判+{$1} · フォロワー+{$2}人 · 次の広告は{$3}日目から",
   "m97.banner": "📣 有料広告の効果!評判+{$0} · フォロワー+{$1}人",
   "m97.chip": "📣 有料広告が出せます",
+  "m128.full": "✅ <b>評判は十分</b> · 今はフォロワーが増えるだけ",
+  "m128.go": "📣 それでも広告を出す · {$0}",
   "m96.note": "研修に行っている間は出勤せず、指名・常連の予約も受けません · そのデザイナーの常連さんは戻ってくるまで延期 · 国ごとに1回ずつ · 🛡️ 行ってくると180日間は辞めず、その後も辞める確率が下がります",
   "m96.go": "✈️ {$0}デザイナーの{$1}研修に出発!(-{$2}) · {$3}〜{$4}日目は出勤なし · 常連の予約は延期します",
   "m96.back": "✈️ {$0}デザイナーが{$1}研修から戻ってきました!{$2}",
@@ -7503,6 +7558,10 @@ I18N.dict.ja = {
   "m77.rpNone": "⚠️ 今返すと月末精算({$0}日後)のときにお金が足りません — 精算を終えてから返すのがおすすめです",
   "m77.rpBust": "🚨 今の返済で月末精算のときに\n約<b>{$0}</b>足りず<b>破産</b>するかもしれません\n(精算まで{$1}日)",
   "m77.rpWarn": "⚠️ 今の返済で月末精算のときに\n約<b>{$0}</b>足りず<b>緊急ローン</b>が発生します\n(精算まで{$1}日)",
+  "m129.rpSafe": "⚠️ 安全な返済<b>{$0}</b>まで · 運営費<b>{$1}</b>を残す{$2}",
+  "m129.rpNone": "⚠️ 今返すと材料費({$0})か月末精算のお金が足りなくなります{$1} — お金がもっと貯まってから返すのがおすすめです",
+  "m129.tailM": " · 月末精算まで{$0}日",
+  "m129.rpLow": "💸 残りのお金が{$0}だけです\n材料を買うお金が足りないかもしれません",
   "m77.dEff": "忍耐+{$0}",
   "m78.revT": "📝 今日のお客さんレビュー",
   "m78.avg": "ポムギョルの評価<b>★ {$0}</b> <small>(直近{$1}日 · レビュー{$2}日)</small>",
@@ -7616,7 +7675,7 @@ I18N.dict.ja = {
   "m42.st2": "なかなかいいお店",
   "m42.st3": "働きたいお店",
   "m42.st4": "業界の人気店",
-  "m42.ivStore": "<br>🏪 お店の魅力度<b>{$0}</b> · 経験者が応募する確率{$1}%<br><span class=\"use\">お店の拡張・レベル・評判・設備がよくなるほど、能力の高いインターンが応募してきます</span>",
+  "m42.ivStore": "<br>🏪 お店の魅力度<b>{$0}</b> · 経験者が応募する確率{$1}%",
   "m42.cardExp": "💼 経験{$0}年 · 経験者",
   "m42.pay3x": "日給{$0} + 💼 経験手当 月{$2} · 経験者の昇格: 勤続{$3}年+研修完了で{$1}デザイナー",
   "m42.payAdd": " + 💼 経験手当 月{$0}",
@@ -7630,7 +7689,7 @@ I18N.dict.ja = {
   "m105.cvC2": "デザイナー",
   "m105.cvC3": "常連のおばあちゃん",
   "m105.cvGo": "▶ 営業をはじめる",
-  "m41.cvVer": "127段階 · テスト版",
+  "m41.cvVer": "138段階 · テスト版",
   "m41.cutTo": "✂ 目標: {$0}",
   "m41.avg": "普通",
   "m41.avgUp": "普通以上",
@@ -7724,6 +7783,9 @@ I18N.dict.ja = {
   "m82.pPose": "ポーズ (平均{$0}点 × 0.3)",
   "m82.pVar": "ヘアの多様さ",
   "m82.pSkill": "デザイナーの腕前",
+  "m137.pMiss": "😤 リベンジボーナス",
+  "m138.pJudge": "⚖️ 審査員の採点差",
+  "m137.next": "<div class=\"hsNote\">😤 リベンジボーナス <b>+{$0}</b>点</div>",
   "m82.pSum": "合計",
   "m72.chipWait": "🎤 次のヘアショーD-{$0}",
   "m72.chipPrice": "💰 値上げできます (ランク{$0})",
@@ -7759,6 +7821,8 @@ I18N.dict.ja = {
   "m72.reward": "<div class=\"hsNote\">⭐ 評判+{$0} · 📱 フォロワー+{$1}{$2}</div>",
   "m72.done": "OK",
   "m72.msg": "🎤 ヘアショー{$0}点 · {$1} (出場費用-{$2})",
+  "m130.prize": " · 💰 優勝賞金 <b class=\"pos\">+{$0}</b>",
+  "m130.prizeNote": "<div class=\"hsNote\">🏆 90点以上で優勝すると賞金 <b>{$0}</b></div>",
   "m72.banner": "🎤 ヘアショー{$0}!{$1}点",
   "m72.pTitle": "<div class=\"card prCard\"><h4>💰 価格ランク<b>{$0}</b> / {$1} <small>(施術料金+{$2}%)</small></h4>",
   "m72.pNext": "<div class=\"use\">次のランクは最高評判<b>{$0}</b>で開きます (今は{$1})</div>",
@@ -9137,7 +9201,10 @@ const repGainP = () => game.rep >= REP_CFG.max ? 0 : game.rep < REP_CFG.soft ? 1
 //  · 출전 비용 = 참가비(헤어 3종목 × 10만 원 · 실제 미용대회 일반부 종목당 약 10만 원) + 모델 3명·의상·소품
 //  · 출전 디자이너(실력이 가장 좋은 디자이너)는 쇼를 마치고 다음 영업일 하루 쉼 (showDay)
 const HS_CFG = { every: 7, feePer: 100000, events: 3, prep: 2700000, styleSec: 30, walkSec: 2.6, spot: 0.7, win: 90, place: 75, poseFree: 2, posePen: 4,   // 🎤 81단계: 포즈 판정 완화 — 조명 중심 ±2%(약 ±0.05초)는 만점 · 벗어난 1%당 −6 → −4 (우승 기준 90점은 그대로)
-  reward: { win: { rep: 30, fol: 500, dia: 5 }, place: { rep: 15, fol: 250, dia: 0 }, join: { rep: 5, fol: 80, dia: 0 } } };
+  reward: { win: { rep: 30, fol: 500, dia: 5, money: 5000000 },   // 💰 130단계: 우승 상금 500만 (12/14 사용자 결정)
+   place: { rep: 15, fol: 250, dia: 0 }, join: { rep: 5, fol: 80, dia: 0 } },
+  miss: { on: true, per: 2, max: 10 } };   // 🎤 137단계: 아쉬움 보너스 — 우승 못 할 때마다 다음 출전 +2점 (최대 +10) · 우승하면 0으로 (12/15 사용자 결정)
+const hsMissB = () => HS_CFG.miss.on ? Math.min(HS_CFG.miss.max, ((game.show && game.show.miss) || 0) * HS_CFG.miss.per) : 0;
 const hsFee = () => HS_CFG.feePer * HS_CFG.events + HS_CFG.prep;
 const HS_HAIRS = ['bob', 'long', 'short', 'pony', 'perm', 'twoblock', 'wave', 'bun',
   'twin', 'hime', 'hush', 'side', 'afro', 'buzz', 'braid', 'pomp'];   // 💇 84단계: 헤어 8 → 16종
@@ -9212,7 +9279,7 @@ function hsOpen(){
   hsEnsureBg();   // 🎤 82단계: 카드 꾸밈(CSS)을 첫 출전 전에도 적용
   const S = game.show || {}, w = hsWait(), d = hsDesigner(), fee = hsFee(), ok = !w && game.money >= fee;
   popOpen(T$("m72.title") + T$("m82.steps") + `<div class="hsCost">` + T$("m72.cost", [won(HS_CFG.feePer), won(HS_CFG.feePer * HS_CFG.events), won(HS_CFG.prep), won(fee)]) + `</div>` +
-    `<div class="hsInfo">` + (d ? T$("m72.who", [d.name]) : T$("m72.whoBoss")) + (S.n ? T$("m72.rec", [S.n, S.wins || 0, S.best || 0]) : '') + `</div>` +
+    `<div class="hsInfo">` + (d ? T$("m72.who", [d.name]) : T$("m72.whoBoss")) + (S.n ? T$("m72.rec", [S.n, S.wins || 0, S.best || 0]) : '') + (hsMissB() ? T$("m137.next", [hsMissB()]) : '') + (HS_CFG.reward.win.money ? T$("m130.prizeNote", [won(HS_CFG.reward.win.money)]) : '') + `</div>` +
     (w ? T$("m72.wait", [w]) : game.money < fee ? `<div class="hsNote neg">${T$("m72.noMoney")}</div>` : (r => r && r.lv ? `<div class="riskBox ${r.lv}">${riskTxt(r, 'm76.exp')}</div>` : '')(monthRisk(fee))),
     `<button class="btn go" data-hs="go" ${ok ? '' : 'disabled'}>${T$("m72.go", [won(fee)])}</button>`);
 }
@@ -9354,13 +9421,16 @@ function hsResult(){
   const variety = new Set(H.models.map(m => m.hair)).size === 3 ? 5 : new Set(H.models.map(m => m.hair)).size === 2 ? 2 : 0;
   const pose = Math.round(H.models.reduce((a, m) => a + m.pose, 0) / 3);
   const skill = H.d ? H.d.skill || 1 : 1.2, sb = Math.max(0, Math.min(5, Math.round((skill - 1) * 12)));
-  const base = match / 9 * 60 + pose * 0.3 + variety + sb;
+  const mb = hsMissB();   // 🎤 137단계
+  const base = match / 9 * 60 + pose * 0.3 + variety + sb + mb;
   const judges = [0, 1, 2].map(() => Math.max(0, Math.min(100, Math.round(base + rand(-3, 3)))));
   const score = Math.round(judges.reduce((a, v) => a + v, 0) / 3);
   const g = score >= HS_CFG.win ? 'win' : score >= HS_CFG.place ? 'place' : 'join', R = HS_CFG.reward[g];
   const S = game.show = game.show || { n: 0, wins: 0, best: 0, last: null };
   S.n++; S.last = day; S.best = Math.max(S.best || 0, score); S.lastScore = score; if (g === 'win') S.wins = (S.wins || 0) + 1;
+  S.miss = g === 'win' ? 0 : (S.miss || 0) + 1;   // 🎤 137단계: 아쉬움 보너스 단계
   game.rep += R.rep; checkUnlock(); game.followers += R.fol; game.dia += R.dia;
+  if (R.money){ game.money += R.money; S.prize = (S.prize || 0) + R.money; }   // 💰 130단계: 우승 상금 (매출이 아니라 월말 예상 수입에는 안 넣음)
   if (H.d) H.d.showDay = day + 1;
   if (typeof momAdd === 'function' && g !== 'join') try { momAdd('team', { pw: g === 'win' ? 2.2 : 1.5 }); } catch (e) {}
   const gt = T$(g === 'win' ? "m72.gWin" : g === 'place' ? "m72.gPlace" : "m72.gJoin");
@@ -9369,21 +9439,25 @@ function hsResult(){
   $('hsBox').innerHTML = `<div class="hsTheme"><b>${th.icon} ${th.name}</b></div>` +
     `<div class="hsPrev">${H.models.map(m => `<img src="${hsImg(m)}" alt="">`).join('')}</div>` +
     `<div class="hsJ">${judges.map((v, i) => `<div>${T$("m72.judge", [i + 1])}<b>${v}</b></div>`).join('')}</div>` +
-    T$("m72.res", [score, gt]) + hsPartsHtml(match, pose, variety, sb, base) +
-    T$("m72.reward", [R.rep, R.fol, R.dia ? T$("m72.rewardDia", [R.dia]) : '']) +
+    T$("m72.res", [score, gt]) + hsPartsHtml(match, pose, variety, sb, base, mb, score) +
+    T$("m72.reward", [R.rep, R.fol, (R.dia ? T$("m72.rewardDia", [R.dia]) : '') + (R.money ? T$("m130.prize", [won(R.money)]) : '')]) +
     (AD_CFG.hsAgain && !H.free ? `<div class="mgFoot" style="margin-top:6px"><button class="btn adBtn big" data-hs="again" ${adFull() ? 'disabled' : ''}>${T$("m88.hsAgain")}</button></div>` + adCntHtml() : '') +   // 📺 88단계
     `<div class="mgFoot" style="margin-top:6px"><button class="btn go big" data-hs="close">${T$("m72.done")}</button></div>`;
   updateHud();
 }
 // 🎤 82단계: 결과 화면 — 항목별 점수가 어떻게 최종 점수가 되는지 표로
-function hsPartsHtml(match, pose, variety, sb, base){
+function hsPartsHtml(match, pose, variety, sb, base, mb, score){
   const row = (k, a, v, mx) => `<div class="hsPr"><span>${T$(k, a)}</span><b>${v}<small> / ${mx}</small></b></div>`;
   return `<div class="hsParts">` +
     row("m82.pTheme", [match], Math.round(match / 9 * 60), 60) +
     row("m82.pPose", [pose], Math.round(pose * 0.3), 30) +
     row("m82.pVar", [], variety, 5) +
     row("m82.pSkill", [], sb, 5) +
-    `<div class="hsPr sum"><span>${T$("m82.pSum")}</span><b>${Math.round(base)}<small> / 100</small></b></div>` +
+    (mb ? `<div class="hsPr"><span>${T$("m137.pMiss")}</span><b>+${mb}</b></div>` : '') +   // 🎤 137단계
+    (() => {   // 🎤 138단계: 합계 = 큰 점수(심사위원 평균) — 항목 합과의 차이는 '심사위원 채점 차이' 줄로 보여 줘요
+      const sum = Math.round(match / 9 * 60) + Math.round(pose * 0.3) + variety + sb + (mb || 0), fin = score == null ? Math.round(base) : score, d = fin - sum;
+      return (d ? `<div class="hsPr"><span>${T$("m138.pJudge")}</span><b>${d > 0 ? '+' : ''}${d}</b></div>` : '') +
+        `<div class="hsPr sum"><span>${T$("m82.pSum")}</span><b>${fin}<small> / 100</small></b></div>`; })() +
     (T$("m82.pNote") ? `<div class="hsPnote">${T$("m82.pNote")}</div>` : '') + `</div>`;
 }
 function hsClick(e){
@@ -9962,17 +10036,19 @@ function outingChip(){
   return goChip('hire', left <= 1 ? T$("m95.chipTmr", [won(outingCost())]) : T$("m95.chip", [left, D, D + 1, won(outingCost())]), 'vipc', 'mgmt');
 }
 // 📣 97단계: SNS 유료 광고 (12/10 사용자 결정 '일주일에 한 번' · 평판 올리기) — 광고로 오른 평판은 가격 등급 계산에서 뺌 (game.paidRep)
-const SNSAD_CFG = { on: true, every: 7, tiers: [ { lv: 1, cost: 300000, rep: 10, fol: 100 }, { lv: 4, cost: 1500000, rep: 20, fol: 300 }, { lv: 7, cost: 5000000, rep: 30, fol: 600 } ] };
+const SNSAD_CFG = { on: true, every: 7, tiers: [ { lv: 1, cost: 300000, rep: 10, fol: 100 }, { lv: 4, cost: 1500000, rep: 20, fol: 300 }, { lv: 7, cost: 5000000, rep: 30, fol: 600 } ], repFull: true };   // 128단계 repFull: 평판이 충분하면 알림 칩 숨김 + 안내
 const snsAdTier = () => SNSAD_CFG.tiers.filter(t => game.level >= t.lv).pop() || SNSAD_CFG.tiers[0];
 const snsAdNext = () => game.snsAd ? game.snsAd.d + SNSAD_CFG.every : 0;   // 이 날부터 다시 가능
 const snsAdWait = () => Math.max(0, snsAdNext() - Math.max(1, day));
 function snsAdHtml(){
   if (!SNSAD_CFG.on) return '';
   const t = snsAdTier(), w = snsAdWait(), poor = game.money < t.cost;
-  const btn = w ? T$("m97.wait", [w]) : poor ? T$("m97.poor", [won(t.cost)]) : T$("m97.go", [won(t.cost)]);
-  return `<div class="snsAd"><div class="sat">${T$("m97.hd")}</div><div class="sad">${T$("m97.sub", [won(t.cost), t.rep, t.fol])}</div>` +
+  const full = snsAdUseless();   // 📣 128단계
+  const btn = w ? T$("m97.wait", [w]) : poor ? T$("m97.poor", [won(t.cost)]) : T$(full ? "m128.go" : "m97.go", [won(t.cost)]);
+  return `<div class="snsAd${full ? ' full' : ''}"><div class="sat">${T$("m97.hd")}</div><div class="sad">${T$("m97.sub", [won(t.cost), t.rep, t.fol])}</div>` +
+    (full ? `<div class="sfull">${T$("m128.full")}</div>` : '') +
     `<button class="btn" data-snsad="1" ${w || poor || phase === 'over' ? 'disabled' : ''}>${btn}</button>` +
-    `<div class="sno">${T$("m97.tier")}${game.priceBase != null ? '<br>' + T$("m97.price") : ''}</div></div>`;
+    (game.priceBase != null ? `<div class="sno">${T$("m97.price")}</div>` : '') + `</div>`;   // 135단계: 광고 규모 안내 줄 삭제 (m97.tier)
 }
 function snsAdGo(){
   if (!SNSAD_CFG.on || phase === 'over' || snsAdWait()) return;
@@ -9990,7 +10066,10 @@ function snsAdGo(){
   if (modalBg.style.display === 'flex'){ document.querySelectorAll('.mMoney').forEach(el => { el.textContent = won(game.money); }); renderSales(); }
   try { saveGame(true); } catch (er) {}
 }
-const snsAdChip = () => SNSAD_CFG.on && phase === 'maintenance' && !snsAdWait() && game.money >= snsAdTier().cost * 3 ? goChip('sns', T$("m97.chip")) : '';
+// 📣 128단계: 평판이 이미 충분하면(남은 레벨·확장 평판 조건을 모두 넘고 손님 유입 보너스도 최대) 유료 광고는 팔로워만 늘어남 → 알림 칩 숨김 · SNS 칸에 안내 (12/14 시뮬레이션: 후반 광고비가 한 달 흑자를 다 먹어 엔딩이 늦어짐)
+const repNeedLeft = () => Math.max(0, ...LEVELS.filter(L => L.lv > game.level).map(L => L.rep), ...STAGES.slice(stage + 1).map(s => s.needRep || 0));
+const snsAdUseless = () => SNSAD_CFG.repFull && (game.best || 0) >= repNeedLeft() && game.rep >= REP_FLOW * (FLOW_MAX - 1);
+const snsAdChip = () => SNSAD_CFG.on && phase === 'maintenance' && !snsAdWait() && !snsAdUseless() && game.money >= snsAdTier().cost * 3 ? goChip('sns', T$("m97.chip")) : '';
 // 영업 시작 때 (startDay 끝): 야유회 날이면 첫날 비용·효과 후 바로 마감
 function outingStartDay(){
   const D = outingStart(day); if (!D || !outingOn(day)) return false;
@@ -10352,7 +10431,8 @@ function resvCard(){
   }).join('');
   const g = Math.round(R.g * 100), share = Math.round(R.share * 100);
   const table = rows ? T$("table.1", [rows]) : '';
-  return card(T$("resvCard.1", [d, wdOf(d)]),
+  if (resvEditing) foldOpen.add('resv');   // 📂 131단계: 예약 현황은 기본 접힘(한 줄 요약) · 고치는 중이면 펼침
+  return cardF('resv', T$("resvCard.1", [d, wdOf(d)]),
     kv(T$("resvCard.2"), live.length ? T$("resvCard.3", [live.length, regN, live.length - regN, live.filter(r => r.des).length, live.filter(r => !r.des).length]) : T$("offTxtOf.1")) +
     ((TL, nl) => (nl ? nailOpen() : mkOpen()) ? kv(T$(nl ? "nail.resv" : "resvCard.4"), TL.length ? T$("resvCard.5", [TL.length]) + mkDesigners.filter(o => !o.fired && !!o.nail === nl).map(o => T$("resvCard.6", [o.letter, TL.filter(r => r.mkDes === o).length, mkFreeOn(o, d) ? (TL.some(r => r.mkDes === o) ? T$("resvCard.7") : T$("resvCard.8")) : ''])).join(' · ') : (mkDesigners.some(o => !!o.nail === nl) ? T$("offTxtOf.1") : T$("resvCard.9"))) : '')(mkLive.filter(r => !r.nail), false) +
     ((TL, nl) => (nl ? nailOpen() : mkOpen()) ? kv(T$(nl ? "nail.resv" : "resvCard.4"), TL.length ? T$("resvCard.5", [TL.length]) + mkDesigners.filter(o => !o.fired && !!o.nail === nl).map(o => T$("resvCard.6", [o.letter, TL.filter(r => r.mkDes === o).length, mkFreeOn(o, d) ? (TL.some(r => r.mkDes === o) ? T$("resvCard.7") : T$("resvCard.8")) : ''])).join(' · ') : (mkDesigners.some(o => !!o.nail === nl) ? T$("offTxtOf.1") : T$("resvCard.9"))) : '')(mkLive.filter(r => r.nail), true) +
@@ -10361,7 +10441,7 @@ function resvCard(){
     kv(T$("resvCard.16"), T$("resvCard.17", [R.edits, RESV_CFG.edits]), R.edits ? 'pos' : 'neg') +
     (R.outing ? `<div class="rdet">${T$("m95.resv")}</div>` : table || `<div class="rdet">${d <= 3 ? T$("resvCard.18") : T$("resvCard.19")}</div>`) +
     T$("resvCard.20", [g, share, Math.round(resvRegP() * 100)]),
-    T$("resvCard.21", [RESV_CFG.edits]));
+    T$("m131.resvSum", [live.length + mkLive.length, R.cap ? T$("m131.resvCap", [live.length, R.cap.n]) : '', R.edits]));
 }
 // 24단계: 예약 변경 선택 팝업 (시간 · 디자이너 · 시술) — 네이티브 선택창 대신 버튼 목록이라 '이전/다음' 버튼이 없어요
 function rvPickOpen(kind){
@@ -10646,7 +10726,7 @@ const UPGRADES = [
     desc: T$("UPGRADES.14") },
   // 💄 29단계: 메이크업실 (헤어샵 확장 완료 후 보이고 · 메이크업실 오픈 후 설치/채용 가능)
   { id: 'mkseat', mk: true, vis: () => mkVis(), name: T$("UPGRADES.15"), icon: pxi('mkseat'), base: MK_CFG.seatCost, step: 0, max: () => mkOpen() ? MK_CFG.seats : 0, count: () => MKSEATS.length,
-    desc: T$("UPGRADES.16") },
+    desc: "" },   // 134단계: 설명 줄 삭제 (UPGRADES.16)
   { id: 'mkdesigner', mk: true, vis: () => mkVis(), name: T$("UPGRADES.17"), icon: '💄', base: 0, step: 0, max: () => mkOpen() ? MK_CFG.designers : 0, count: () => mkTeamD().length,
     desc: T$("UPGRADES.18") },
   { id: 'mkintern', mk: true, vis: () => mkVis(), name: T$("UPGRADES.19"), icon: '🧽', base: 0, step: 0, max: () => mkOpen() ? MK_CFG.interns : 0, count: () => mkTeamI().length,
@@ -15102,13 +15182,17 @@ function debtRepay(amt){
   return amt;
 }
 // 🚨 77단계: 창업 대출 상환에도 월말 정산 위험 경고 — 안전하게 갚을 수 있는 금액(정산 뒤 0원 이상) 안내 · 넘는 버튼엔 ⚠️ (막지는 않음)
-const repaySafe = () => { const r = monthRisk(0); return r ? { amt: Math.max(0, Math.floor(r.end / 10000) * 10000), left: r.left } : null; };
+//  🛡️ 129단계: 안전 금액에서 '재료를 사고 영업할 돈'(REPAY_KEEP · 월 지출의 10% · 최소 200만)은 뺌 — 월말 예상만 보면 지금 현금을 다 갚아도 '안전'으로 나와 재료를 못 사고 손님 0명 → 파산하던 함정 (127단계 시뮬레이션) · 새 달 첫날(월말 예상 없음)에도 안내
+const REPAY_KEEP = { on: true, min: 2000000, costK: 0.1 };
+const repayKeep = () => REPAY_KEEP.on ? Math.max(REPAY_KEEP.min, Math.round(monthCost() * REPAY_KEEP.costK / 10000) * 10000) : 0;
+const repaySafe = () => { const r = monthRisk(0), keep = repayKeep(); if (!r && !keep) return null; return { amt: Math.max(0, Math.floor(Math.min(r ? r.end : Infinity, game.money - keep) / 10000) * 10000), left: r ? r.left : null, keep }; };
 function repayRiskHtml(){
   const R = repaySafe(); if (!R || debtP() + debtArr() <= 0) return '';
   const can = Math.min(debtP() + debtArr(), Math.max(0, game.money)); if (R.amt >= can) return '';
-  return `<div class="riskBox warn">${R.amt > 0 ? T$("m77.rpSafe", [won(R.amt), R.left]) : T$("m77.rpNone", [R.left])}</div>`;
+  const tail = R.left != null ? T$("m129.tailM", [R.left]) : '';   // 🛡️ 129단계
+  return `<div class="riskBox warn">${R.amt > 0 ? T$("m129.rpSafe", [won(R.amt), won(R.keep), tail]) : T$("m129.rpNone", [won(R.keep), tail])}</div>`;
 }
-function repayAfterWarn(){ const r = monthRisk(0); if (r && r.lv) toast(T$(r.lv === 'bust' ? "m77.rpBust" : "m77.rpWarn", [won(-r.end), r.left]).replace(/<[^>]+>/g, '')); }
+function repayAfterWarn(){ const r = monthRisk(0); if (r && r.lv) toast(T$(r.lv === 'bust' ? "m77.rpBust" : "m77.rpWarn", [won(-r.end), r.left]).replace(/<[^>]+>/g, '')); else if (REPAY_KEEP.on && game.money < repayKeep()) toast(T$("m129.rpLow", [won(Math.max(0, game.money))]).replace(/<[^>]+>/g, '')); }
 // 🛡️ 126단계: 상환 금액 버튼은 바로 갚지 않고 입력칸에 더함 → '원금 상환'·'상환'을 눌러야 갚음 · ↺ 초기화 버튼 (잘못 눌러 갚는 사고 방지)
 const AMT_U = () => USD() ? 1000 : 10000;
 const debtCan = () => Math.min(debtP() + debtArr(), Math.max(0, game.money));
@@ -15457,7 +15541,7 @@ function designerRank(){
 function moneyCard(){ const r = monthRisk(); return (r && r.lv ? `<div class="riskBox ${r.lv}">${riskTxt(r, 'm76.money')}</div>` : '') + moneyCard0(); }
 function moneyCard0(){
   const ref = day + 1, settleDay = Math.ceil(ref / MONTH) * MONTH;
-  return card(T$("moneyCard.1"), kv(T$("moneyCard.2"), won(payTotal())) + kv(T$("box.13", [STAGES[stage].name]), won(rentNow())) +
+  return card(T$("moneyCard.1"), kv(T$("moneyCard.2"), won(payTotal())) + kv(T$("outRows.2"), won(rentNow())) +   // 📝 132단계: 월세 뒤 매장 이름 뺌
       kv(T$("moneyCard.3"), won(game.elec)) + kv(T$("moneyCard.4"), won(game.water)) + T$("moneyCard.5", [won(monthCost())]) +
       kv(T$("moneyCard.6", [debtArr() ? T$("moneyCard.7") : '', loanBal() ? T$("moneyCard.8") : '']), won(debtIntEst() + debtArr() + Math.round(loanBal() * loanRate())), 'neg')) +   // 68단계: (i) 정산 안내 삭제 (moneyCard.9)
     card(T$("moneyCard.10"), kv(T$("moneyCard.11"), won(debtP()), debtP() ? 'neg' : 'pos') + (debtArr() ? kv(T$("moneyCard.12"), won(debtArr()), 'neg') : '') +
@@ -15466,8 +15550,7 @@ function moneyCard0(){
     card(T$("moneyCard.17"), kv(T$("moneyCard.18"), won(game.money), game.money < 0 ? 'neg' : 'pos') + kv(T$("moneyCard.19"), won(loanBal()), loanBal() ? 'neg' : '') +
       (loanBal() ? kv(T$("moneyCard.20"), `${won(loanBank())} · ${won(loanOver())}`) : '') +
       kv(T$("moneyCard.21"), won(loanLeft()), 'pos') + kv(T$("moneyCard.22", [creditTier().name, creditTier().limit]), won(loanLimit())) + kv(T$("moneyCard.23"), rateTxt()) + (loanBal() ? kv(T$("moneyCard.24"), won(loanBal() * loanRate()), 'neg') : '') +
-      T$("moneyCard.25")) +
-    card(T$("moneyCard.26"), T$("moneyCard.27", [won(DESIGNER_BASE), incPct(game.incRate), won(MIN_WAGE), WORK_HOURS, won(INTERN_DAY), managers.length ? T$("moneyCard.28", [won(MANAGER.pay)]) : '']));
+      T$("moneyCard.25"));   // 📝 132단계: '급여 기준' 설명 카드 삭제 (moneyCard.26~28)
 }
 function renderSales(){
   const sm = $('summary');
@@ -15492,7 +15575,7 @@ function renderSales(){
       card(T$("renderSales.3"), kv(T$("renderSales.4"), won(debtP()), 'neg') + kv(T$("renderSales.5"), won(game.deposit)) +
         kv(T$("m42.premium"), won(STARTUP_SPLIT.premium)) + kv(T$("renderSales.6"), won(Math.max(0, STARTUP_SPLIT.setup - game.money))) + kv(T$("renderSales.7"), won(game.money), 'pos') +
         kv(T$("outRows.2"), won(rentNow())) + kv(T$("renderSales.8"), T$("renderSales.9", [debtRateTxt(), won(debtIntEst()), DEBT_CFG.months]), 'neg') + ((game.debtGrace || 0) > 0 && debtP() > 0 ? kv(T$("debtGraceK"), T$("debtGraceV", [game.debtGrace, won(debtInst().int)]), 'pos') : '') + kv(T$("moneyCard.15"), creditChip()),
-        T$("renderSales.10")) +
+        '') +   // 📝 132단계: '월말 정산: 원리금 균등 자동 납부…' 설명 줄 삭제 (renderSales.10)
       // 🎁 79단계: '첫 시작 지급 물품' 카드 삭제 → 튜토리얼 시작 팝업에서 안내 (`starterHtml()`)
       resvCard() + incCtl() +
       // 79단계: '🚀 빠른 시작' 카드 삭제 (첫 안내 튜토리얼이 대신함)
@@ -15515,12 +15598,11 @@ function renderSales(){
   const segs = [['sum', T$("segs.1")], ['staff', T$("segs.2")], ['ops', T$("segs.3")], ['money', T$("segs.4")]];
   const segBar = `<div class="seg" id="salesSeg">${segs.map(([k, t]) => `<button class="btn ${salesSeg === k ? 'on' : ''}" data-seg="${k}">${t}</button>`).join('')}</div>`;
   let body = '';
-  if (salesSeg === 'sum'){
-    const svcTot = D.income - D.retailRev - D.drinkRev;
-    const staffRows = designers.concat(mkDesigners).filter(d => d.lastDayCnt || d.lastDayRev).map(d => kv(`<span style="color:${dk(d.tagColor)}">${d.mk ? '' : '💇 '}${d.name}</span>`, T$("staffRows.1", [d.lastDayCnt, won(d.lastDayRev)]))).join('') +
-      kv(T$("staffRows.2"), T$("staffRows.1", [D.bossCnt, won(D.bossRev)]), 'pos') +
-      (D.internCnt ? kv(T$("staffRows.3"), T$("staffRows.1", [D.internCnt, won(D.internRev)])) : '');
-    body = resvCard() +
+  const svcTot = D.income - D.retailRev - D.drinkRev;   // 📂 131단계: 요약·운영 공용
+  const staffRows = designers.concat(mkDesigners).filter(d => d.lastDayCnt || d.lastDayRev).map(d => kv(`<span style="color:${dk(d.tagColor)}">${d.mk ? '' : '💇 '}${d.name}</span>`, T$("staffRows.1", [d.lastDayCnt, won(d.lastDayRev)]))).join('') +
+    kv(T$("staffRows.2"), T$("staffRows.1", [D.bossCnt, won(D.bossRev)]), 'pos') +
+    (D.internCnt ? kv(T$("staffRows.3"), T$("staffRows.1", [D.internCnt, won(D.internRev)])) : '');
+    const W = { walkSvc: () =>
       card(T$("body.1"), kv(T$("body.2"), T$("kpi.5", [D.walkin])) + kv(T$("body.3"), T$("kpi.1", [D.resvN])) +
         kv(T$("body.4"), `${D.resvCome} · ${D.resvNo} · ${D.resvMiss}`, D.resvNo + D.resvMiss ? 'neg' : '') +
         kv(T$("body.5"), T$("kpi.1", [D.resvChg])), D.walkin + D.resvCome ? T$("body.6", [Math.round(D.resvCome / (D.walkin + D.resvCome) * 100)]) : '') +
@@ -15528,26 +15610,31 @@ function renderSales(){
         kv(T$("body.9"), T$("staffRows.1", [D.clinicAdd, won(D.clinicRev)])) + kv(T$("body.10", [DOWN_ADD.icon]), T$("staffRows.1", [D.downAdd, won(D.downRev)])) +
         (mkOpen() || D.mkCnt ? kv(T$("body.11"), T$("staffRows.1", [(D.mkHairN || {}).dry || 0, won((D.mkHairRev || {}).dry || 0)])) + kv(T$("body.12"), T$("staffRows.1", [(D.mkHairN || {}).up || 0, won((D.mkHairRev || {}).up || 0)])) : '') +
         kv(T$("body.13"), T$("kpi.1", [D.upsell])) +
-        T$("body.14", [D.served, won(svcTot)]), T$("body.15", [D.served, won(svcTot)])) +
-      card(T$("body.16"), staffRows + T$("body.17", [D.served, won(svcTot)]), T$("body.18")) +
+        T$("body.14", [D.served, won(svcTot)]), T$("body.15", [D.served, won(svcTot)])) ,
+      staff: () =>
+      card(T$("body.16"), staffRows + T$("body.17", [D.served, won(svcTot)])) ,
+      react: () =>
       card(T$("body.19"), kv(T$("body.20"), T$("kpi.5", [D.regVisit]), 'pink') + kv(T$("body.21"), T$("body.22", [D.regNew]), 'pink') + (D.regLost ? kv(T$("body.23"), T$("kpi.5", [D.regLost]), 'neg') : '') +
-        kv(T$("body.24"), T$("kpi.5", [D.rejected]), D.rejected ? 'neg' : '') + kv(T$("body.25"), T$("kpi.5", [D.angry]), D.angry ? 'neg' : '') + kv(T$("body.26"), T$("dinnerCard.7", [D.unsat, D.vibeUnsat ? T$("body.27", [D.vibeUnsat]) : '']), D.unsat ? 'neg' : ''), T$("body.28", [game.regulars.length])) +
+        kv(T$("body.24"), T$("kpi.5", [D.rejected]), D.rejected ? 'neg' : '') + kv(T$("body.25"), T$("kpi.5", [D.angry]), D.angry ? 'neg' : '') + kv(T$("body.26"), T$("dinnerCard.7", [D.unsat, D.vibeUnsat ? T$("body.27", [D.vibeUnsat]) : '']), D.unsat ? 'neg' : ''), T$("body.28", [game.regulars.length])) ,
+      ops: () =>
       card(T$("body.29"), (FEUD_OFF || !(D.moodBad || D.medOk || D.medFail || (D.feudOut && D.feudOut.length) || (D.feudWarn && D.feudWarn.length)) ? kv(T$("body.30"), T$("body.31")) : '') +
         (D.moodBad && !FEUD_OFF ? kv(T$("body.32"), T$("body.33", [D.moodBad])) : '') +
         ((D.medOk || D.medFail) && !FEUD_OFF ? kv(T$("body.34"), T$("body.35", [D.medOk || 0, D.medFail || 0]), D.medOk ? 'pos' : '') : '') +
-        (D.feudOut && D.feudOut.length && !FEUD_OFF ? kv(T$("body.36"), D.feudOut.join(', '), 'neg') : '') + (D.feudWarn && D.feudWarn.length && !FEUD_OFF ? kv(T$("body.37"), D.feudWarn.join(', '), 'neg') : '') , FEUD_OFF ? '' : T$("body.44")) +
+        (D.feudOut && D.feudOut.length && !FEUD_OFF ? kv(T$("body.36"), D.feudOut.join(', '), 'neg') : '') + (D.feudWarn && D.feudWarn.length && !FEUD_OFF ? kv(T$("body.37"), D.feudWarn.join(', '), 'neg') : '') , FEUD_OFF ? '' : T$("body.44"))  };
+  if (salesSeg === 'sum'){
+    body = resvCard() +   // 📂 131단계: 요약은 예약(접힘)·내일 준비만 — 오늘 예약·워크인·시술 내역·손님 반응은 '운영', 담당자별 시술·직원 상태는 '디자이너'로
       card(T$("body.45"), kv(T$("body.46"), T$("body.47", [wdOf(day + 1), dayFlow(day + 1) > 1 ? ` · 🎉 x${dayFlow(day + 1)}` : '', wdIdx(day + 1) === SAT ? T$("body.48") : ''])) +
         kv(T$("body.49"), `x${(flowRate() * dayFlow(day + 1)).toFixed(2)}`) +   // 📅 45단계: 핵심만 — 요일 · 손님 유입 · 첫방문 할인 기간 · 휴무 · 병가 예정
         (fvLive() ? kv(T$("tm45.fv"), T$("tm45.fvV", [fvPct(), Math.round((fvFlow() - 1) * 100), fvLeft()]), 'pink') : '') +
         kv(T$("body.53"), offTomorrowList().join(', ') || T$("offTxtOf.1")) + (sickN.length ? kv(T$("body.54"), sickN.map(x => x.name).join(', '), 'neg') : ''), '', 'tmr');
   } else if (salesSeg === 'staff'){
-    body = card(T$("body.57"), designerRank(), T$("body.58")) +
+    body = W.staff() + card(T$("body.57"), designerRank()) +
       /* 68단계: '매출 격차가 생기는 이유' 카드 삭제 (body.59) */
       card(T$("body.61"), workers().map(w => kv(w === boss ? T$("regOwnerName.1") : w.name, `<span style="color:${dk(fatCol(w.fatigue))}">${fatTxt(w.fatigue)}</span>`)).join('') +
         (D.quits && D.quits.length ? kv(T$("body.62"), D.quits.join(', '), 'neg') : '') + (D.risk && D.risk.length ? kv(T$("body.63"), D.risk.join(', '), 'neg') : ''), T$("body.64", [FATIGUE.night, game.tonic, TONIC.unit])) +
-      card(T$("body.65"), (D.late && D.late.length ? D.late.map(l => kv(l.name, T$("body.66", [l.min, won(l.fine)]))).join('') : T$("body.67")) + kv(T$("body.68"), won(game.fineFund), 'pos'), T$("body.69", [won(LATE_CFG.finePerMin)]));
+      card(T$("body.65"), (D.late && D.late.length ? D.late.map(l => kv(l.name, T$("body.66", [l.min, won(l.fine)]))).join('') : T$("body.67")) + kv(T$("body.68"), won(game.fineFund), 'pos')) + (FEUD_OFF ? '' : W.ops());   // 📝 132단계: 1분당 벌금 설명 삭제 · 신경전(63단계에 꺼짐)이 꺼져 있으면 '직원·운영' 카드(늘 '특이사항 없음') 안 보임
   } else if (salesSeg === 'ops'){
-    body = card(T$("body.70"), kv(T$("body.71"), T$("body.72", [D.retailN, D.retailTry])) + kv(T$("body.73"), won(D.retailRev), 'pos') + kv(T$("body.74"), won(D.retailProfit)) + kv(T$("body.75"), won(D.retailInc)) + kv(T$("body.76"), won(D.retailProfit - D.retailInc), 'pos') +
+    body = W.walkSvc() + W.react() + card(T$("body.70"), kv(T$("body.71"), T$("body.72", [D.retailN, D.retailTry])) + kv(T$("body.73"), won(D.retailRev), 'pos') + kv(T$("body.74"), won(D.retailProfit)) + kv(T$("body.75"), won(D.retailInc)) + kv(T$("body.76"), won(D.retailProfit - D.retailInc), 'pos') +
         kv(T$("retailHtml.7"), RETAILS.map(r => `${r.icon}${retailStock[r.id]}`).join(' ')) + (D.clinicTipN ? kv(T$("body.77"), T$("body.78", [D.clinicTipN, won(D.clinicTip)])) : '')) +
       card(T$("body.79"), kv(T$("body.80"), T$("ss.2", [D.drinks])) + DRINKS.map(d => kv(`${d.icon} ${d.name}`, T$("body.81", [D.byDrink[d.id] || 0, drinkStock[d.id], drinkStockC[d.id], d.unit]))).join('') + (D.drinksC ? kv(T$("body.82"), T$("ss.2", [D.drinksC])) : '') + kv(T$("body.83"), `💎${game.tonic} · 💵${game.tonicC}${TONIC.unit}`) + kv(T$("body.84"), game.dia)) +
       card(T$("body.85"), kv(T$("body.86"), T$("ss.1", [D.posts])) + kv(T$("body.87"), T$("body.22", [D.newFollowers]), 'pos') + kv(T$("body.88"), T$("kpi.5", [game.followers.toLocaleString(LOC())])) + kv(T$("body.89"), `+${Math.round(snsBonus() * 100)}%`)) +
@@ -15840,6 +15927,19 @@ function abilChips(s){
     ? focusChip(s) + c(T$("abilChips.1", [pct(s.skill)])) + c(T$("abilChips.2", [pct(s.charm || 1)])) + c(T$("abilChips.3", [pct(s.speed / 2.6)]))
     : c(T$("abilChips.4", [pct(s.skill)])) + c(T$("abilChips.2", [pct(s.charm || 1)])) + c(T$("abilChips.5", [Math.round(ASSIST_BONUS * s.assistSkill * 100)])) + c(T$("abilChips.3", [pct(s.speed / 2.6)]))) + traitChip(s);
 }
+// 📂 132단계: 직원관리 — 직원 카드는 기본 접힘(이름 · 등급 · 교육 · 체력 · 할 일 표시 한 줄) · 누르면 펼침 (그날 정비 동안 기억 · 126단계 foldOpen)
+function stTodo(s){
+  const f = s.fatigue || 0, b = (k, cls = '') => `<span class="stB ${cls}">${T$(k)}</span>`;
+  return (s.depart ? b('m132.bDep', 'neg') : '') + (s.raiseReq ? b('m132.bRaise', 'neg') : '') + (promoReady(s) ? b('m132.bPromo', 'ok') : '') +
+    (sickRisk(s) ? b('m132.bSick', 'neg') : f >= FATIGUE.slowFrom ? b('m132.bTired', 'warn') : '') + (s.abroad && !s.abroad.done ? b('m132.bAbroad') : '');
+}
+function stFold(s, icon, h){
+  const f = s.fatigue || 0, tr = TRAIN[s.role], k = 'st' + s.id, todo = stTodo(s);
+  if (pendingFire === s.id) foldOpen.add(k);
+  return `<details class="stF${todo ? ' todo' : ''}" data-fold="${k}"${foldAttr(k)}><summary><span class="stN">${icon} <b style="color:${dk(s.tagColor)}">${s.name}</b>` +
+    (s.grade ? ` <span class="grade sm" style="background:${gradeCol(s.grade)}">${s.grade}</span>` : '') + (tr ? ` <small>🎓${s.trainLv || 0}/${tr.max}</small>` : '') +
+    ` <small style="color:${dk(fatCol(f))}">⚡${sta(f)}</small></span><span class="stBs">${todo}</span></summary>${h}</details>`;
+}
 function renderStaff(){
   const mgrRows = managers.map(m => {
     const cf = pendingFire === m.id;
@@ -15848,8 +15948,9 @@ function renderStaff(){
       T$("mgrRows.4", [tenureOf(m), tenureOf(m) >= SEV_CFG.minDays ? T$("mgrRows.5", [won(sevEst(m))]) : T$("mgrRows.6", [won(sevEst(m)), SEV_CFG.minDays])]) +
       T$("mgrRows.7", [fatLine(m), won(payOf(m))]) +
       `<div class="btns">${tonicBtn(m)}<button class="btn fire ${cf ? 'cf' : ''}" data-fire="${m.id}">${cf ? T$("mgrRows.8") : T$("sevRows.5")}</button></div></div>`;
-  }).join('');
+  }).map((h, i) => stFold(managers[i], '📋', h)).join('');
   const rows = mgrRows + designers.concat(interns, mkDesigners, mkInterns).map(s => {
+    const icon = s.mk ? (s.role === 'designer' ? '💄' : '🧽') : s.role === 'designer' ? '💇' : '🧑‍🎓';   // 📂 132단계
     const isD = s.role === 'designer';
     const lastD = false;   // 사장님 혼자서도 운영 가능 → 마지막 디자이너도 해고 가능
     const cf = pendingFire === s.id;
@@ -15862,7 +15963,7 @@ function renderStaff(){
     const promoTxt = isD ? abroadAway(s) : promoPanel(s, tenure, ready, dFull, tenure >= SEV_CFG.minDays ? T$("promoTxt.4", [won(sevEst(s))]) : T$("promoTxt.5", [won(sevEst(s)), SEV_CFG.minDays, SEV_CFG.minDays - tenure]));   // 🎓 39단계: 승급 조건 패널
     const tc = trainCost(s), tMax = (s.trainLv || 0) >= TRAIN[s.role].max;
     const incTxt = isD && tenure <= BASE_DAYS && !s.incMode ? T$("incTxt.1", [incPct(incOf(s)), won(s.pay.rev * incOf(s)), won(DESIGNER_BASE)]) : '';
-    return T$("rows.4", [s.mk ? (isD ? '💄' : '🧽') : isD ? '💇' : '🧑‍🎓', dk(s.tagColor), s.name, s.pname || '', gradeCol(s.grade), s.grade || 'B', s.trainLv || 0, TRAIN[s.role].max, s.hireDay, isD && s.fromIntern ? T$("rows.5") : T$("rows.6"), sub, incTxt, promoTxt, abilChips(s), '<br>', fatLine(s), isD ? T$("rows.7", [won(s.pay.rev), incPct(incOf(s)), s.mk ? T$("rows.8") : T$("rows.9", [regCount(s), REG_CFG.maxPer, s.pay.nom || 0, s.pay.regNew || 0])]) : '', won(payOf(s)), lastD ? T$("rows.10") : '', tonicBtn(s), !isD && ready ? T$("rows.11", [s.id, dFull ? 'disabled' : '']) : isD ? abroadBtn(s) : '', s.id, tMax || game.money < tc ? 'disabled' : '', tMax ? T$("rows.12") : T$("rows.13", [won(tc)]), cf ? 'cf' : '', s.id, lastD ? 'disabled' : '', cf ? T$("mgrRows.8") : T$("sevRows.5")]);
+    return stFold(s, icon, T$("rows.4", [s.mk ? (isD ? '💄' : '🧽') : isD ? '💇' : '🧑‍🎓', dk(s.tagColor), s.name, s.pname || '', gradeCol(s.grade), s.grade || 'B', s.trainLv || 0, TRAIN[s.role].max, s.hireDay, isD && s.fromIntern ? T$("rows.5") : T$("rows.6"), sub, incTxt, promoTxt, abilChips(s), '<br>', fatLine(s), isD ? T$("rows.7", [won(s.pay.rev), incPct(incOf(s)), s.mk ? T$("rows.8") : T$("rows.9", [regCount(s), REG_CFG.maxPer, s.pay.nom || 0, s.pay.regNew || 0])]) : '', won(payOf(s)), lastD ? T$("rows.10") : '', tonicBtn(s), !isD && ready ? T$("rows.11", [s.id, dFull ? 'disabled' : '']) : isD ? abroadBtn(s) : '', s.id, tMax || game.money < tc ? 'disabled' : '', tMax ? T$("rows.12") : T$("rows.13", [won(tc)]), cf ? 'cf' : '', s.id, lastD ? 'disabled' : '', cf ? T$("mgrRows.8") : T$("sevRows.5")]));
   }).join('');
   const bossRow = T$("bossRow.1", [regCount(boss), fatLine(boss), tonicBtn(boss)]);
   // 🔥 56단계: 친밀도(상성) 카드 삭제 → 갈등이 있는 직원 쌍만 따로 표시
@@ -16083,7 +16184,7 @@ function promoPanel(s, tenure, ready, dFull, sevTxt){
     `<div class="prow"><span>${T$("promo.edu")}</span><i class="pbar edu"><i style="width:${ep}%"></i></i><b class="${eOk ? 'ok' : ''}">${T$("promo.eduV", [lv, mx])}</b>` +
     `<small>${eOk ? T$("promo.ok") : T$("promo.eduLeft", [mx - lv])}</small></div>` +
     // 68단계: 교육 과목 칩 목록 삭제 (chips)
-    `<div class="pnote">${eOk ? T$("promo.max") : T$("promo.next", [eduName(s, lv), won(trainCost(s))])}<br>${T$("promo.sev", [sevTxt])}</div></div>`;
+    `<div class="pnote">${eOk ? '' : T$("promo.next", [eduName(s, lv), won(trainCost(s))]) + '<br>'}${T$("promo.sev", [sevTxt])}</div></div>`;
 }
 // 🎓 39단계: 직원관리 상단 — 인턴 전원의 승급 진행률 한눈에 보기
 function promoSummary(){
@@ -17147,7 +17248,7 @@ function momHtml(){
   const tTxt = T ? T$("m40.momTrend", [SVC[T.svc].name.replace(/\s/g, ''), Math.max(0, T.until - day)]) : '';
   return T$("m40.momHd", [tTxt]) + (L.length ? `<div class="momList">` + L.map(m => {
     const tr = T && m.svc === T.svc, K = SNS40.kinds[m.kind];
-    return T$("m40.mom", [tr ? 'tr' : '', m.id, phase === 'over' || game.ap < 1 ? 'disabled' : '', K.icon, (tr ? T$("m40.momTrendTag") : '') + momTitle(m), T$("m40.ks." + m.kind),
+    return T$("m40.mom", [tr ? 'tr' : '', m.id, phase === 'over' || game.ap < 1 ? 'disabled' : '', K.icon, (tr ? T$("m40.momTrendTag") : '') + momTitle(m), '' /* 135단계: 소재 부제 삭제 (m40.ks.*) */,
       T$("m40.momPw", ['★'.repeat(Math.max(1, Math.min(5, Math.round(momPw(m) * 1.6))))]), Math.max(0, m.until - day)]);
   }).join('') + `</div>` : T$("m40.momEmpty"));
 }
@@ -17864,6 +17965,9 @@ Object.assign(I18N.dict.ko, {
   "m82.pPose": "포즈 (평균 {$0}점 × 0.3)",
   "m82.pVar": "헤어 다양성",   // 85단계: 괄호 설명 삭제
   "m82.pSkill": "디자이너 실력",
+  "m137.pMiss": "😤 아쉬움 보너스",
+  "m138.pJudge": "⚖️ 심사위원 채점 차이",
+  "m137.next": "<div class=\"hsNote\">😤 아쉬움 보너스 <b>+{$0}</b>점</div>",
   "m82.pSum": "합계",
   "m82.pNote": "",   // 85단계: 문구 삭제 (사용자 요청)
   "m72.chipWait": "🎤 다음 헤어쇼 D-{$0}",
@@ -17899,6 +18003,8 @@ Object.assign(I18N.dict.ko, {
   "m72.parts": "<div class=\"hsNote\">주제 맞춤 {$0}/9 · 스타일 다양성 +{$1} · 포즈 {$2}점 · 디자이너 실력 +{$3}</div>",
   "m72.reward": "<div class=\"hsNote\">⭐ 평판 +{$0} · 📱 팔로워 +{$1}{$2}</div>",
   "m72.rewardDia": " · 💎 +{$0}",
+  "m130.prize": " · 💰 우승 상금 <b class=\"pos\">+{$0}</b>",
+  "m130.prizeNote": "<div class=\"hsNote\">🏆 90점 이상 우승하면 상금 <b>{$0}</b></div>",
   "m72.done": "확인",
   "m72.msg": "🎤 헤어쇼 {$0}점 · {$1} (출전 비용 -{$2})",
   "m72.banner": "🎤 헤어쇼 {$0}! {$1}점",
