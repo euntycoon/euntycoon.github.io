@@ -2309,13 +2309,13 @@ const I18N = {
   "designerRank.1": "<div class=\"rks\"><span>오늘 {$0} · {$1}건{$2}</span><span>💖 단골 {$3}명{$4}</span></div></div>",
   "designerRank.2": " (💖지명 {$0})",
   "moneyCard.1": "💸 이번 달 예상 지출",
-  "moneyCard.2": "💇 직원 급여 (디자이너·인턴·매니저)",
+  "moneyCard.2": "💇 직원 급여",
   "moneyCard.3": "⚡ 전기세 누적",
   "moneyCard.4": "💧 수도세 누적",
   "moneyCard.5": "<div class=\"kv tot\"><span>운영비 합계</span><b class=\"neg\">{$0}</b></div>",
-  "moneyCard.6": "🏦 예상 대출 상환 (창업 대출 원리금{$0}{$1})",
-  "moneyCard.7": "·연체",
-  "moneyCard.8": "·은행 이자",
+  "moneyCard.6": "🏦 대출 상환 예상{$0}{$1}",
+  "moneyCard.7": " +연체",
+  "moneyCard.8": " +은행 이자",
   "moneyCard.9": "정산까지 {$0}일 · {$1}일차 마감 · 대출 상환은 운영비 지급 후 남은 돈에서",
   "moneyCard.10": "🏦 창업 대출 · 보증금 · 신용",
   "moneyCard.11": "창업 대출 남은 원금",
@@ -2323,13 +2323,13 @@ const I18N = {
   "moneyCard.13": "창업 대출 금리",
   "moneyCard.14": "🏠 보증금 (자산)",
   "moneyCard.15": "📊 신용도",
-  "moneyCard.16": "💎 순자산 (보유 돈 + 보증금 − 모든 대출)",
+  "moneyCard.16": "💎 순자산",
   "moneyCard.17": "🏦 자금 현황",
   "moneyCard.18": "💰 보유 돈",
   "moneyCard.19": "대출 잔액",
   "moneyCard.20": "└ 은행 대출 · 비상 대출",
   "moneyCard.21": "남은 대출 가능 한도",
-  "moneyCard.22": "누적 대출 한도 (신용 {$0} x{$1})",
+  "moneyCard.22": "대출 한도",
   "moneyCard.23": "적용 이자",
   "moneyCard.24": "다음 정산 예상 이자",
   "moneyCard.25": "<button class=\"btn bankGo\" data-bank=\"1\">🏦 은행 열기 · 대출 / 상환</button>",
@@ -2442,7 +2442,7 @@ const I18N = {
   "body.61": "🔋 체력 (컨디션)",
   "body.62": "😵 체력 고갈 퇴사",
   "body.63": "⚠️ 퇴사 위험",
-  "body.64": "내일 아침 +{$0} · 휴무 다음 날 100 · 💊 {$1}{$2}",
+  "body.64": "💊 {$1}{$2}",
   "body.65": "⏰ 오늘 지각",
   "body.66": "{$0}분 · 벌금 {$1}",
   "body.67": "<div class=\"rdet\">오늘은 지각한 직원이 없어요.</div>",
@@ -3592,7 +3592,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "131단계 · 테스트 버전",
+  "m41.cvVer": "132단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3615,7 +3615,7 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m105.cvC2": "Designer",
   "m105.cvC3": "Regular",
   "m105.cvGo": "▶ Open the salon",
-  "m41.cvVer": "Stage 131 · Test build",
+  "m41.cvVer": "Stage 132 · Test build",
 });
 // 🌐 116단계: 영어 전체 번역 (같은 키 · 없는 키는 한국어로 표시) — 새 문구를 넣을 때 여기에도 영어를 같이 넣어 주세요
 Object.assign(I18N.dict.en, {
@@ -4294,13 +4294,13 @@ Object.assign(I18N.dict.en, {
   "designerRank.1": "<div class=\"rks\"><span>Today {$0} · {$1}{$2}</span><span>💖 {$3} regulars{$4}</span></div></div>",
   "designerRank.2": " (💖requests {$0})",
   "moneyCard.1": "💸 Expected costs this month",
-  "moneyCard.2": "💇 Staff pay (designers, interns, manager)",
+  "moneyCard.2": "💇 Staff pay",
   "moneyCard.3": "⚡ Electricity so far",
   "moneyCard.4": "💧 Water so far",
   "moneyCard.5": "<div class=\"kv tot\"><span>Operating total</span><b class=\"neg\">{$0}</b></div>",
-  "moneyCard.6": "🏦 Expected loan payment (startup loan{$0}{$1})",
-  "moneyCard.7": "·overdue",
-  "moneyCard.8": "·bank interest",
+  "moneyCard.6": "🏦 Loan payment due{$0}{$1}",
+  "moneyCard.7": " +overdue",
+  "moneyCard.8": " +bank interest",
   "moneyCard.9": "{$0} day(s) to settlement · closes day {$1} · loans are paid from what's left after operating costs",
   "moneyCard.10": "🏦 Startup Loan · Deposit · Credit",
   "moneyCard.11": "Startup loan principal left",
@@ -4308,13 +4308,13 @@ Object.assign(I18N.dict.en, {
   "moneyCard.13": "Startup loan rate",
   "moneyCard.14": "🏠 Deposit (asset)",
   "moneyCard.15": "📊 Credit",
-  "moneyCard.16": "💎 Net worth (money + deposit − all loans)",
+  "moneyCard.16": "💎 Net worth",
   "moneyCard.17": "🏦 Finances",
   "moneyCard.18": "💰 Money",
   "moneyCard.19": "Loan balance",
   "moneyCard.20": "└ Bank loan · Emergency loan",
   "moneyCard.21": "Borrowing limit left",
-  "moneyCard.22": "Total loan limit (credit {$0} x{$1})",
+  "moneyCard.22": "Loan limit",
   "moneyCard.23": "Interest rate",
   "moneyCard.24": "Expected interest next settlement",
   "moneyCard.25": "<button class=\"btn bankGo\" data-bank=\"1\">🏦 Open Bank · Borrow / Repay</button>",
@@ -4427,7 +4427,7 @@ Object.assign(I18N.dict.en, {
   "body.61": "🔋 Stamina (condition)",
   "body.62": "😵 Quit from exhaustion",
   "body.63": "⚠️ Risk of quitting",
-  "body.64": "+{$0} tomorrow morning · 100 after a day off · 💊 {$1}{$2}",
+  "body.64": "💊 {$1}{$2}",
   "body.65": "⏰ Late today",
   "body.66": "{$0} min · fine {$1}",
   "body.67": "<div class=\"rdet\">No one was late today.</div>",
@@ -6426,13 +6426,13 @@ I18N.dict.ja = {
   "designerRank.1": "<div class=\"rks\"><span>今日{$0} · {$1}件{$2}</span><span>💖 常連{$3}人{$4}</span></div></div>",
   "designerRank.2": " (💖指名{$0})",
   "moneyCard.1": "💸 今月の予想支出",
-  "moneyCard.2": "💇 スタッフの給料 (デザイナー・インターン・マネージャー)",
+  "moneyCard.2": "💇 スタッフの給料",
   "moneyCard.3": "⚡ 電気代の累計",
   "moneyCard.4": "💧 水道代の累計",
   "moneyCard.5": "<div class=\"kv tot\"><span>運営費合計</span><b class=\"neg\">{$0}</b></div>",
-  "moneyCard.6": "🏦 予想ローン返済 (創業ローン元利金{$0}{$1})",
-  "moneyCard.7": "·延滞",
-  "moneyCard.8": "·銀行の利息",
+  "moneyCard.6": "🏦 ローン返済予定{$0}{$1}",
+  "moneyCard.7": " +延滞",
+  "moneyCard.8": " +銀行の利息",
   "moneyCard.9": "精算まで{$0}日 · {$1}日目の閉店 · ローン返済は運営費を払った後の残りから",
   "moneyCard.10": "🏦 創業ローン · 保証金 · 信用",
   "moneyCard.11": "創業ローンの残りの元金",
@@ -6440,13 +6440,13 @@ I18N.dict.ja = {
   "moneyCard.13": "創業ローンの金利",
   "moneyCard.14": "🏠 保証金 (資産)",
   "moneyCard.15": "📊 信用度",
-  "moneyCard.16": "💎 純資産 (所持金 + 保証金 − すべてのローン)",
+  "moneyCard.16": "💎 純資産",
   "moneyCard.17": "🏦 資金の状況",
   "moneyCard.18": "💰 所持金",
   "moneyCard.19": "ローン残高",
   "moneyCard.20": "└ 銀行ローン · 緊急ローン",
   "moneyCard.21": "残りの借入可能枠",
-  "moneyCard.22": "累計ローン枠 (信用{$0} x{$1})",
+  "moneyCard.22": "ローン枠",
   "moneyCard.23": "適用金利",
   "moneyCard.24": "次の精算の予想利息",
   "moneyCard.25": "<button class=\"btn bankGo\" data-bank=\"1\">🏦 銀行を開く · 借入 / 返済</button>",
@@ -6559,7 +6559,7 @@ I18N.dict.ja = {
   "body.61": "🔋 体力 (コンディション)",
   "body.62": "😵 体力切れで退職",
   "body.63": "⚠️ 退職の危険",
-  "body.64": "明日の朝+{$0} · 休みの翌日は100 · 💊 {$1}{$2}",
+  "body.64": "💊 {$1}{$2}",
   "body.65": "⏰ 今日の遅刻",
   "body.66": "{$0}分 · 罰金{$1}",
   "body.67": "<div class=\"rdet\">今日は遅刻したスタッフはいません。</div>",
@@ -7686,7 +7686,7 @@ I18N.dict.ja = {
   "m105.cvC2": "デザイナー",
   "m105.cvC3": "常連のおばあちゃん",
   "m105.cvGo": "▶ 営業をはじめる",
-  "m41.cvVer": "131段階 · テスト版",
+  "m41.cvVer": "132段階 · テスト版",
   "m41.cutTo": "✂ 目標: {$0}",
   "m41.avg": "普通",
   "m41.avgUp": "普通以上",
@@ -15527,7 +15527,7 @@ function designerRank(){
 function moneyCard(){ const r = monthRisk(); return (r && r.lv ? `<div class="riskBox ${r.lv}">${riskTxt(r, 'm76.money')}</div>` : '') + moneyCard0(); }
 function moneyCard0(){
   const ref = day + 1, settleDay = Math.ceil(ref / MONTH) * MONTH;
-  return card(T$("moneyCard.1"), kv(T$("moneyCard.2"), won(payTotal())) + kv(T$("box.13", [STAGES[stage].name]), won(rentNow())) +
+  return card(T$("moneyCard.1"), kv(T$("moneyCard.2"), won(payTotal())) + kv(T$("outRows.2"), won(rentNow())) +   // 📝 132단계: 월세 뒤 매장 이름 뺌
       kv(T$("moneyCard.3"), won(game.elec)) + kv(T$("moneyCard.4"), won(game.water)) + T$("moneyCard.5", [won(monthCost())]) +
       kv(T$("moneyCard.6", [debtArr() ? T$("moneyCard.7") : '', loanBal() ? T$("moneyCard.8") : '']), won(debtIntEst() + debtArr() + Math.round(loanBal() * loanRate())), 'neg')) +   // 68단계: (i) 정산 안내 삭제 (moneyCard.9)
     card(T$("moneyCard.10"), kv(T$("moneyCard.11"), won(debtP()), debtP() ? 'neg' : 'pos') + (debtArr() ? kv(T$("moneyCard.12"), won(debtArr()), 'neg') : '') +
@@ -15536,8 +15536,7 @@ function moneyCard0(){
     card(T$("moneyCard.17"), kv(T$("moneyCard.18"), won(game.money), game.money < 0 ? 'neg' : 'pos') + kv(T$("moneyCard.19"), won(loanBal()), loanBal() ? 'neg' : '') +
       (loanBal() ? kv(T$("moneyCard.20"), `${won(loanBank())} · ${won(loanOver())}`) : '') +
       kv(T$("moneyCard.21"), won(loanLeft()), 'pos') + kv(T$("moneyCard.22", [creditTier().name, creditTier().limit]), won(loanLimit())) + kv(T$("moneyCard.23"), rateTxt()) + (loanBal() ? kv(T$("moneyCard.24"), won(loanBal() * loanRate()), 'neg') : '') +
-      T$("moneyCard.25")) +
-    card(T$("moneyCard.26"), T$("moneyCard.27", [won(DESIGNER_BASE), incPct(game.incRate), won(MIN_WAGE), WORK_HOURS, won(INTERN_DAY), managers.length ? T$("moneyCard.28", [won(MANAGER.pay)]) : '']));
+      T$("moneyCard.25"));   // 📝 132단계: '급여 기준' 설명 카드 삭제 (moneyCard.26~28)
 }
 function renderSales(){
   const sm = $('summary');
@@ -15562,7 +15561,7 @@ function renderSales(){
       card(T$("renderSales.3"), kv(T$("renderSales.4"), won(debtP()), 'neg') + kv(T$("renderSales.5"), won(game.deposit)) +
         kv(T$("m42.premium"), won(STARTUP_SPLIT.premium)) + kv(T$("renderSales.6"), won(Math.max(0, STARTUP_SPLIT.setup - game.money))) + kv(T$("renderSales.7"), won(game.money), 'pos') +
         kv(T$("outRows.2"), won(rentNow())) + kv(T$("renderSales.8"), T$("renderSales.9", [debtRateTxt(), won(debtIntEst()), DEBT_CFG.months]), 'neg') + ((game.debtGrace || 0) > 0 && debtP() > 0 ? kv(T$("debtGraceK"), T$("debtGraceV", [game.debtGrace, won(debtInst().int)]), 'pos') : '') + kv(T$("moneyCard.15"), creditChip()),
-        T$("renderSales.10")) +
+        '') +   // 📝 132단계: '월말 정산: 원리금 균등 자동 납부…' 설명 줄 삭제 (renderSales.10)
       // 🎁 79단계: '첫 시작 지급 물품' 카드 삭제 → 튜토리얼 시작 팝업에서 안내 (`starterHtml()`)
       resvCard() + incCtl() +
       // 79단계: '🚀 빠른 시작' 카드 삭제 (첫 안내 튜토리얼이 대신함)
@@ -15599,7 +15598,7 @@ function renderSales(){
         kv(T$("body.13"), T$("kpi.1", [D.upsell])) +
         T$("body.14", [D.served, won(svcTot)]), T$("body.15", [D.served, won(svcTot)])) ,
       staff: () =>
-      card(T$("body.16"), staffRows + T$("body.17", [D.served, won(svcTot)]), T$("body.18")) ,
+      card(T$("body.16"), staffRows + T$("body.17", [D.served, won(svcTot)])) ,
       react: () =>
       card(T$("body.19"), kv(T$("body.20"), T$("kpi.5", [D.regVisit]), 'pink') + kv(T$("body.21"), T$("body.22", [D.regNew]), 'pink') + (D.regLost ? kv(T$("body.23"), T$("kpi.5", [D.regLost]), 'neg') : '') +
         kv(T$("body.24"), T$("kpi.5", [D.rejected]), D.rejected ? 'neg' : '') + kv(T$("body.25"), T$("kpi.5", [D.angry]), D.angry ? 'neg' : '') + kv(T$("body.26"), T$("dinnerCard.7", [D.unsat, D.vibeUnsat ? T$("body.27", [D.vibeUnsat]) : '']), D.unsat ? 'neg' : ''), T$("body.28", [game.regulars.length])) ,
@@ -15615,11 +15614,11 @@ function renderSales(){
         (fvLive() ? kv(T$("tm45.fv"), T$("tm45.fvV", [fvPct(), Math.round((fvFlow() - 1) * 100), fvLeft()]), 'pink') : '') +
         kv(T$("body.53"), offTomorrowList().join(', ') || T$("offTxtOf.1")) + (sickN.length ? kv(T$("body.54"), sickN.map(x => x.name).join(', '), 'neg') : ''), '', 'tmr');
   } else if (salesSeg === 'staff'){
-    body = W.staff() + card(T$("body.57"), designerRank(), T$("body.58")) +
+    body = W.staff() + card(T$("body.57"), designerRank()) +
       /* 68단계: '매출 격차가 생기는 이유' 카드 삭제 (body.59) */
       card(T$("body.61"), workers().map(w => kv(w === boss ? T$("regOwnerName.1") : w.name, `<span style="color:${dk(fatCol(w.fatigue))}">${fatTxt(w.fatigue)}</span>`)).join('') +
         (D.quits && D.quits.length ? kv(T$("body.62"), D.quits.join(', '), 'neg') : '') + (D.risk && D.risk.length ? kv(T$("body.63"), D.risk.join(', '), 'neg') : ''), T$("body.64", [FATIGUE.night, game.tonic, TONIC.unit])) +
-      card(T$("body.65"), (D.late && D.late.length ? D.late.map(l => kv(l.name, T$("body.66", [l.min, won(l.fine)]))).join('') : T$("body.67")) + kv(T$("body.68"), won(game.fineFund), 'pos'), T$("body.69", [won(LATE_CFG.finePerMin)])) + W.ops();
+      card(T$("body.65"), (D.late && D.late.length ? D.late.map(l => kv(l.name, T$("body.66", [l.min, won(l.fine)]))).join('') : T$("body.67")) + kv(T$("body.68"), won(game.fineFund), 'pos')) + (FEUD_OFF ? '' : W.ops());   // 📝 132단계: 1분당 벌금 설명 삭제 · 신경전(63단계에 꺼짐)이 꺼져 있으면 '직원·운영' 카드(늘 '특이사항 없음') 안 보임
   } else if (salesSeg === 'ops'){
     body = W.walkSvc() + W.react() + card(T$("body.70"), kv(T$("body.71"), T$("body.72", [D.retailN, D.retailTry])) + kv(T$("body.73"), won(D.retailRev), 'pos') + kv(T$("body.74"), won(D.retailProfit)) + kv(T$("body.75"), won(D.retailInc)) + kv(T$("body.76"), won(D.retailProfit - D.retailInc), 'pos') +
         kv(T$("retailHtml.7"), RETAILS.map(r => `${r.icon}${retailStock[r.id]}`).join(' ')) + (D.clinicTipN ? kv(T$("body.77"), T$("body.78", [D.clinicTipN, won(D.clinicTip)])) : '')) +
