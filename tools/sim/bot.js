@@ -68,6 +68,7 @@ window.BOT = (() => {
     const L = [];
     for (const c of customers){
       if (c.remove || c.alpha < 0.5) continue;
+      if (!O.dragReg && typeof regSelf === 'function' && regSelf(c)) continue;   // 💖 139단계: 알아서 움직이는 단골은 건드리지 않음 (dragReg: true면 예전처럼 끌기)
       let kind = null;
       if (chkWait(c)) kind = 'tap';
       else if (canDrag(c) && needMove(c) && dropTargets(c).some(t => t.ok)) kind = 'drag';
