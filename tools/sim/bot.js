@@ -11,7 +11,7 @@ window.BOT = (() => {
   const R = { days: [], events: [], hs: [], mo: [] };
   // 142 시뮬: 💎 시술 속도 증가제 가정 — boost: { mul 시술 속도 배율, cost 💎, days 지속 게임 일수 } · 시술(working) 중에만 빨라짐
   let boostTo = -1;
-  if (P.boost){ const _u = updCustomer; updCustomer = function(c, dt){ return _u(c, day < boostTo && c.state === 'working' ? dt * P.boost.mul : dt); }; }
+  if (P.boost && typeof BOOST_CFG === 'undefined'){ const _u = updCustomer; updCustomer = function(c, dt){ return _u(c, day < boostTo && c.state === 'working' ? dt * P.boost.mul : dt); }; }
   const SP = {};
   const _mer = monthEndRun;
   monthEndRun = function(){
@@ -278,7 +278,8 @@ window.BOT = (() => {
     for (let k = 0; k < (P.adBuild || 0) && game.build && !game.build.ready && !adFull(); k++){ requestAdCutBuild(); ST.adBuild = (ST.adBuild || 0) + 1; }
   }
   function diaUse(){
-    if (P.boost && day + 1 >= boostTo && game.dia >= P.boost.cost && (P.boost.minLv || 0) <= game.level){ game.dia -= P.boost.cost; boostTo = day + 1 + P.boost.days; ST.boostDia = (ST.boostDia || 0) + P.boost.cost; }
+    if (P.boost && typeof boostBuy === 'function'){ if ((game.boostTo || 0) <= day && game.dia >= BOOST_CFG.dia){ boostBuy(); ST.boostDia = (ST.boostDia || 0) + BOOST_CFG.dia; } }   // 142단계: 게임의 ⚡ 집중 영양제
+    else if (P.boost && day + 1 >= boostTo && game.dia >= P.boost.cost && (P.boost.minLv || 0) <= game.level){ game.dia -= P.boost.cost; boostTo = day + 1 + P.boost.days; ST.boostDia = (ST.boostDia || 0) + P.boost.cost; }
     const want = P.diaDrink;
     DRINKS.forEach((d, i) => { while (!P.noTreat && drinkStock[d.id] < (want[i] || 0) && game.dia - d.dia >= P.diaKeep){ svcBuy({ drink: d.id, n: 1 }); ST.diaDrinkBuy += d.dia; } });
     while (game.tonic < (want[2] || 0) && game.dia - TONIC.dia >= P.diaKeep){ svcBuy({ tonic: 1 }); ST.diaDrinkBuy += TONIC.dia; }
@@ -325,7 +326,7 @@ window.BOT = (() => {
       rN: D.resvN || 0, rC: D.resvCome || 0, tap: dayTap, drag: dayDrag, mg: dayMg, busy: o ? Math.round(o.busy / Math.max(1, o.secs) * 100) : 0, secs: o ? Math.round(o.secs) : 0,
       early: D.early ? 1 : 0, inc: Math.round((D.income || 0) / 10000), noStock: ITEMS.filter(it => totUses(it.id) <= 0 && !(it.mkItem && !mkOpen()) && !(it.nailItem && !nailOpen())).map(it => it.id).join(','), ch: game.story ? game.story.done.length + (game.story.active && CH[game.story.ch] ? '>' + CH[game.story.ch].id : '') : '', loan: Math.round(loanBal() / 10000), debt: Math.round(debtP() / 10000), served: game.served,
       fol: game.followers, pl: priceLv(), build: game.build ? 1 : 0,
-      auto: o && o.auto ? 1 : 0, drk: D.drinks || 0, bst: day <= boostTo ? 1 : 0, drkC: D.drinksC || 0, vip: game.vipN || 0, photo: game.photoN || 0, out: D.outing ? 1 : 0, paid: game.paidRep || 0, wk: game.week ? (game.week.end || '') : '' });
+      auto: o && o.auto ? 1 : 0, drk: D.drinks || 0, bst: day <= Math.max(boostTo, game.boostTo || 0) ? 1 : 0, drkC: D.drinksC || 0, vip: game.vipN || 0, photo: game.photoN || 0, out: D.outing ? 1 : 0, paid: game.paidRep || 0, wk: game.week ? (game.week.end || '') : '' });
   }
   function runDays(n){
     const out0 = R.days.length;
