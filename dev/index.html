@@ -3608,7 +3608,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "140단계 · 테스트 버전",
+  "m41.cvVer": "141단계 · 테스트 버전",
   "m140.rotate": "📱 폰을 세로로 돌려 주세요",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
@@ -3632,7 +3632,7 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m105.cvC2": "Designer",
   "m105.cvC3": "Regular",
   "m105.cvGo": "▶ Open the salon",
-  "m41.cvVer": "Stage 140 · Test build",
+  "m41.cvVer": "Stage 141 · Test build",
   "m140.rotate": "📱 Please turn your phone upright",
 });
 // 🌐 116단계: 영어 전체 번역 (같은 키 · 없는 키는 한국어로 표시) — 새 문구를 넣을 때 여기에도 영어를 같이 넣어 주세요
@@ -7709,7 +7709,7 @@ I18N.dict.ja = {
   "m105.cvC2": "デザイナー",
   "m105.cvC3": "常連のおばあちゃん",
   "m105.cvGo": "▶ 営業をはじめる",
-  "m41.cvVer": "140段階 · テスト版",
+  "m41.cvVer": "141段階 · テスト版",
   "m140.rotate": "📱 スマホを縦向きにしてください",
   "m41.cutTo": "✂ 目標: {$0}",
   "m41.avg": "普通",
@@ -7927,7 +7927,14 @@ I18N.dict.ja = {
 //  · true면: 테스트 기능(TEST_MODE) 끔 · 광고 흉내(AD_CFG.sim) 끔 → 진짜 광고만 · 테스트 💎 충전 숨김 · 표지에 버전(v1.0) 대신 'n단계 · 테스트 버전'
 const RELEASE = false, APP_VER = '';
 const LANG_CFG = { key: 'salonLang', list: [['ko', '한국어'], ['en', 'English'], ['ja', '日本語']] };
-try { const l = localStorage.getItem(LANG_CFG.key); if (l && I18N.dict[l]){ I18N.lang = l; document.documentElement.lang = l; } } catch (e) {}
+try { let l = localStorage.getItem(LANG_CFG.key);
+  // 🌐 141단계: 처음 켤 때(언어를 고른 적도 · 저장도 없을 때) 폰 언어로 자동 선택 — 일본어 폰은 일본어 · 한국어 폰은 한국어 · 나머지는 영어 · 기존 플레이어(저장 있음)는 그대로 한국어
+  if (!l && !localStorage.getItem('salonTycoon.save') && !localStorage.getItem('salonTycoon.save.bak')){
+    const nl = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    l = nl.startsWith('ko') ? 'ko' : nl.startsWith('ja') ? 'ja' : nl ? 'en' : '';
+    if (l && I18N.dict[l]) localStorage.setItem(LANG_CFG.key, l);
+  }
+  if (l && I18N.dict[l]){ I18N.lang = l; document.documentElement.lang = l; } } catch (e) {}
 const LOC = () => I18N.lang === 'en' ? 'en-US' : I18N.lang === 'ja' ? 'ja-JP' : 'ko-KR';   // 🌐 116단계: 숫자·날짜 표기 (영어는 en-US · 117단계: 일본어 ja-JP)
 I18N.apply(document);
 if (RELEASE) document.querySelectorAll('[data-i18n="m41.cvVer"]').forEach(el => { el.removeAttribute('data-i18n'); el.textContent = APP_VER ? 'v' + APP_VER : ''; });   // 🚀 121단계: 출시판 표지는 버전만
