@@ -11,5 +11,6 @@ node s4.js                                         # 같은 저장본에서 완�
 MODE=first node s4.js                              # 첫 매장 (15·22일)
 ```
 - 결과는 `tools/shots/out/` (커밋 안 함). 고른 것은 `docs/play-screenshots/`.
-- 영어·일본어판: 앞에 `LANG2=en` 또는 `LANG2=ja`.
+- 영어·일본어판: 앞에 `LANG2=en` 또는 `LANG2=ja` · 결과 폴더는 `OUTDIR=…` (예: `LANG2=en OUTDIR=$PWD/out_en node s4.js`) · 표지만: `node cover.js`
+- 고른 것: `docs/play-screenshots/ko` · `en` · `ja` (+ 각 `tall/`)
 - 매장 캡처 직전 손님 인내심을 70 이상으로 올려 화난 얼굴이 덜 보이게 함 (`s4.js`).

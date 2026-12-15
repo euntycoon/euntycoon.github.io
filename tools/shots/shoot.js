@@ -1,6 +1,6 @@
 // Play store screenshots: node shoot.js
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const http = require('http');
-const ROOT = path.resolve(__dirname, '../..'), OUT = __dirname + '/out';
+const ROOT = path.resolve(__dirname, '../..'), OUT = process.env.OUTDIR || (__dirname + '/out');
 fs.mkdirSync(OUT, { recursive: true });
 const PLAN = JSON.parse(process.argv[2] || '{}');
 const src = fs.readFileSync(ROOT + '/dev/index.html', 'utf8');
