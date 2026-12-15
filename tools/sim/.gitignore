@@ -2,3 +2,4 @@ g*.html
 out_*.jsonl
 log_*.txt
 *.png
+logs/

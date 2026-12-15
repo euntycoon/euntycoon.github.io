@@ -25,7 +25,7 @@ window.BOT = (() => {
   let T = 0; const seen = new Map();
   let mgN = 0, dayMvN = 0, dayTap = 0, dayDrag = 0, dayMg = 0, otT = 0;
   const lastInv = {}; const useHist = {};
-  const ST = { adDay: 0, adDia: 0, adDayWon: 0, autoDays: 0, autoBuy: 0, diaDrinkBuy: 0, snsAd: 0, abroad: [], hsAgain: 0 };
+  const ST = { adBuild: 0, adDay: 0, adDia: 0, adDayWon: 0, autoDays: 0, autoBuy: 0, diaDrinkBuy: 0, snsAd: 0, abroad: [], hsAgain: 0 };
 
   // ---------- 팝업 처리 ----------
   const vis = el => el && el.style.display === 'flex';
@@ -153,6 +153,7 @@ window.BOT = (() => {
     }
   }
   function buyDrinks(){
+    if (P.noTreat){ game.auto = game.auto || {}; game.auto.drink = game.auto.snack = false; game.auto.tonic = true; if (game.tonicC < 5 && game.money > TONIC_CASH.cost * 5 + buf()) svcBuy({ ctonic: 5 }); return; }   // 142 시뮬: 음료·간식 안 씀 (피로회복제만)
     game.auto = game.auto || {}; game.auto.drink = game.auto.snack = game.auto.tonic = true;
     const n = customers.length;
     for (const d of DRINKS){
@@ -234,7 +235,7 @@ window.BOT = (() => {
   function hairShow(){
     if (!hsUnlocked() || hsWait() || game.money < hsFee() + buf()) return;
     hsStart(); playShow();
-    if (P.hsAgain){ adCount(); hsStart(true); if (hs){ ST.hsAgain++; playShow(); } }
+    if (P.hsAgain && !adFull()){ adCount(); hsStart(true); if (hs){ ST.hsAgain++; playShow(); } }
   }
   function playShow(){
     const H = hs; if (!H) return;
@@ -264,12 +265,18 @@ window.BOT = (() => {
   function ads(){
     // 127단계 시뮬: 광고 제한이 현실 하루 기준이라, 게임 adReset일마다 '하루가 지난 것'으로 봄
     if (P.adReset && day % P.adReset === 0) game.adToday = null;
-    if (P.adDay && Math.random() < P.adDay && adDayAmt() > 0){ const a = adDayAmt(); adDayGo(); ST.adDay++; ST.adDayWon += a; }
-    for (let k = 0; k < P.adDia; k++){ adDiaGo(); ST.adDia++; }
+    if (P.adDay && Math.random() < P.adDay && adDayAmt() > 0 && !adFull()){ const a = adDayAmt(); adDayGo(); ST.adDay++; ST.adDayWon += a; }
+    // 142 시뮬: adDiaReal = 현실 하루(adReset일)에 💎 광고 몇 번까지 (없으면 adDia를 게임 하루마다 · 게임 제한 5번)
+    const lim = P.adDiaReal != null ? P.adDiaReal : 99;
+    for (let k = 0; k < P.adDia && adToday().dn < lim && !adDiaFull(); k++){ adDiaGo(); ST.adDia++; }
+  }
+  // 142 시뮬: 공사 중이면 남은 광고로 공사 30분 단축 (adBuild: 하루에 최대 몇 번 · 현실 하루 합계 20번 안에서)
+  function adBuildBot(){
+    for (let k = 0; k < (P.adBuild || 0) && game.build && !game.build.ready && !adFull(); k++){ requestAdCutBuild(); ST.adBuild = (ST.adBuild || 0) + 1; }
   }
   function diaUse(){
     const want = P.diaDrink;
-    DRINKS.forEach((d, i) => { while (drinkStock[d.id] < (want[i] || 0) && game.dia - d.dia >= P.diaKeep){ svcBuy({ drink: d.id, n: 1 }); ST.diaDrinkBuy += d.dia; } });
+    DRINKS.forEach((d, i) => { while (!P.noTreat && drinkStock[d.id] < (want[i] || 0) && game.dia - d.dia >= P.diaKeep){ svcBuy({ drink: d.id, n: 1 }); ST.diaDrinkBuy += d.dia; } });
     while (game.tonic < (want[2] || 0) && game.dia - TONIC.dia >= P.diaKeep){ svcBuy({ tonic: 1 }); ST.diaDrinkBuy += TONIC.dia; }
     // 자동 영업: 💎가 넉넉할 때 확률로
     game.autoNext = false;
@@ -303,7 +310,7 @@ window.BOT = (() => {
     if (phase !== 'maintenance') return;
     if (game.build) checkBuild();
     const W = (k, f) => { const m0 = game.money; f(); const d = game.money - m0; if (d) SP[k] = (SP[k] || 0) + d; };
-    W('ads', ads); W('loan', money); W('staff', staffMgmt); W('hire', hire); W('fac', facilities); W('expand', expand); W('stock', buyStock); W('drink', buyDrinks); W('sns', sns); W('snsAd', snsAdBot); W('abroad', abroad); price(); W('hs', hairShow); W('dia', diaUse);
+    W('ads', ads); W('loan', money); W('staff', staffMgmt); W('hire', hire); W('fac', facilities); W('expand', expand); W('stock', buyStock); W('drink', buyDrinks); W('sns', sns); W('snsAd', snsAdBot); W('abroad', abroad); price(); W('hs', hairShow); W('dia', diaUse); adBuildBot();
     money(); clearOverlays(); story(); clearOverlays();
     VT += P.maintSec * 1000; tickBuild(1); checkBuild();
   }
