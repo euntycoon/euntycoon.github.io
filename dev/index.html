@@ -959,7 +959,7 @@
   .cvArt .cvVer{position:absolute;left:0;right:0;top:96.6%;margin:0;text-align:center;font-size:clamp(10px,2.6vw,13px);color:#7a6555}
   html:not([lang=en]) #cover.art > :not(.cvArt):not(#cvArtBg){display:none}
   html[lang=en] #cover .cvArt{display:none}
-  html[lang=en] #cover.art{background:linear-gradient(#bde5f3 0%,#e8f6f3 46%,#fde8ee 100%);justify-content:space-between}
+  html[lang=en] body:not(.thMemo) #cover.art{background:linear-gradient(#bde5f3 0%,#e8f6f3 46%,#fde8ee 100%);justify-content:space-between}
   @keyframes cvFade{0%{opacity:0;transform:scale(1.03)}100%{opacity:1;transform:none}}
   @keyframes cvGlow{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
   @media(prefers-reduced-motion:reduce){#cover *{animation:none !important}}
@@ -973,7 +973,7 @@
   #drinkBar .dpill{position:absolute;top:-9px;right:3px;z-index:1;min-height:18px;padding:0 6px;border-radius:9px;border:1.5px solid #d9c3a8;background:#f3e8da;color:#8c7766;font-family:inherit;font-size:10px;font-weight:bold;line-height:15px;white-space:nowrap}
   #drinkBar .dpill.on{background:#3fb8a2;border-color:#8ff0c6;color:#fff}
   #drinkBar .dpill::before{content:'';position:absolute;inset:-8px -4px -6px}
-  .stBar{grid-template-columns:5.2em minmax(0,1fr) auto 2.6em}
+  .stBar{grid-template-columns:6.2em minmax(0,1fr) auto 2.6em}   /* 138단계: 5.2em → 6.2em (영어·일본어 항목 이름이 막대와 겹침) */
   .stBar>small{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   @media(max-width:760px){
     #drinkBar .dlab{flex:0 0 auto}
@@ -3592,7 +3592,7 @@ Object.assign(I18N.dict.ko, {
   "m105.cvC2": "디자이너",
   "m105.cvC3": "단골 할머니",
   "m105.cvGo": "▶ 영업 시작하기",
-  "m41.cvVer": "137단계 · 테스트 버전",
+  "m41.cvVer": "138단계 · 테스트 버전",
   "m41.cutTo": "✂ 목표: {$0}",
   "m41.avg": "보통", "m41.avgUp": "보통 이상", "m41.avgDn": "보통 이하", "m41.avgEq": "보통 수준",
   "m41.zHint": "👆 드래그로 이동 · 🤏 두 손가락(PC는 Ctrl+휠)으로 확대/축소",
@@ -3615,7 +3615,7 @@ I18N.dict.en = Object.assign(I18N.dict.en || {}, {
   "m105.cvC2": "Designer",
   "m105.cvC3": "Regular",
   "m105.cvGo": "▶ Open the salon",
-  "m41.cvVer": "Stage 137 · Test build",
+  "m41.cvVer": "Stage 138 · Test build",
 });
 // 🌐 116단계: 영어 전체 번역 (같은 키 · 없는 키는 한국어로 표시) — 새 문구를 넣을 때 여기에도 영어를 같이 넣어 주세요
 Object.assign(I18N.dict.en, {
@@ -4210,7 +4210,7 @@ Object.assign(I18N.dict.en, {
   "outRows.1": "👥 Payroll",
   "outRows.2": "🏠 Rent",
   "outRows.3": "⚡💧 Utilities",
-  "outRows.4": "🏦 Loan payments",
+  "outRows.4": "🏦 Loans",
   "outRows.5": "🍻 Team dinner",
   "inRows.1": "✂️ Services",
   "inRows.2": "🛍️ Products",
@@ -5638,6 +5638,7 @@ Object.assign(I18N.dict.en, {
   "m82.pVar": "Hair variety",
   "m82.pSkill": "Designer skill",
   "m137.pMiss": "😤 Comeback bonus",
+  "m138.pJudge": "⚖️ Judges' variation",
   "m137.next": "<div class=\"hsNote\">😤 Comeback bonus <b>+{$0}</b> pts</div>",
   "m82.pSum": "Total",
   "m72.chipWait": "🎤 Next hair show D-{$0}",
@@ -7688,7 +7689,7 @@ I18N.dict.ja = {
   "m105.cvC2": "デザイナー",
   "m105.cvC3": "常連のおばあちゃん",
   "m105.cvGo": "▶ 営業をはじめる",
-  "m41.cvVer": "137段階 · テスト版",
+  "m41.cvVer": "138段階 · テスト版",
   "m41.cutTo": "✂ 目標: {$0}",
   "m41.avg": "普通",
   "m41.avgUp": "普通以上",
@@ -7783,6 +7784,7 @@ I18N.dict.ja = {
   "m82.pVar": "ヘアの多様さ",
   "m82.pSkill": "デザイナーの腕前",
   "m137.pMiss": "😤 リベンジボーナス",
+  "m138.pJudge": "⚖️ 審査員の採点差",
   "m137.next": "<div class=\"hsNote\">😤 リベンジボーナス <b>+{$0}</b>点</div>",
   "m82.pSum": "合計",
   "m72.chipWait": "🎤 次のヘアショーD-{$0}",
@@ -9437,14 +9439,14 @@ function hsResult(){
   $('hsBox').innerHTML = `<div class="hsTheme"><b>${th.icon} ${th.name}</b></div>` +
     `<div class="hsPrev">${H.models.map(m => `<img src="${hsImg(m)}" alt="">`).join('')}</div>` +
     `<div class="hsJ">${judges.map((v, i) => `<div>${T$("m72.judge", [i + 1])}<b>${v}</b></div>`).join('')}</div>` +
-    T$("m72.res", [score, gt]) + hsPartsHtml(match, pose, variety, sb, base, mb) +
+    T$("m72.res", [score, gt]) + hsPartsHtml(match, pose, variety, sb, base, mb, score) +
     T$("m72.reward", [R.rep, R.fol, (R.dia ? T$("m72.rewardDia", [R.dia]) : '') + (R.money ? T$("m130.prize", [won(R.money)]) : '')]) +
     (AD_CFG.hsAgain && !H.free ? `<div class="mgFoot" style="margin-top:6px"><button class="btn adBtn big" data-hs="again" ${adFull() ? 'disabled' : ''}>${T$("m88.hsAgain")}</button></div>` + adCntHtml() : '') +   // 📺 88단계
     `<div class="mgFoot" style="margin-top:6px"><button class="btn go big" data-hs="close">${T$("m72.done")}</button></div>`;
   updateHud();
 }
 // 🎤 82단계: 결과 화면 — 항목별 점수가 어떻게 최종 점수가 되는지 표로
-function hsPartsHtml(match, pose, variety, sb, base, mb){
+function hsPartsHtml(match, pose, variety, sb, base, mb, score){
   const row = (k, a, v, mx) => `<div class="hsPr"><span>${T$(k, a)}</span><b>${v}<small> / ${mx}</small></b></div>`;
   return `<div class="hsParts">` +
     row("m82.pTheme", [match], Math.round(match / 9 * 60), 60) +
@@ -9452,7 +9454,10 @@ function hsPartsHtml(match, pose, variety, sb, base, mb){
     row("m82.pVar", [], variety, 5) +
     row("m82.pSkill", [], sb, 5) +
     (mb ? `<div class="hsPr"><span>${T$("m137.pMiss")}</span><b>+${mb}</b></div>` : '') +   // 🎤 137단계
-    `<div class="hsPr sum"><span>${T$("m82.pSum")}</span><b>${Math.round(base)}<small> / 100</small></b></div>` +
+    (() => {   // 🎤 138단계: 합계 = 큰 점수(심사위원 평균) — 항목 합과의 차이는 '심사위원 채점 차이' 줄로 보여 줘요
+      const sum = Math.round(match / 9 * 60) + Math.round(pose * 0.3) + variety + sb + (mb || 0), fin = score == null ? Math.round(base) : score, d = fin - sum;
+      return (d ? `<div class="hsPr"><span>${T$("m138.pJudge")}</span><b>${d > 0 ? '+' : ''}${d}</b></div>` : '') +
+        `<div class="hsPr sum"><span>${T$("m82.pSum")}</span><b>${fin}<small> / 100</small></b></div>`; })() +
     (T$("m82.pNote") ? `<div class="hsPnote">${T$("m82.pNote")}</div>` : '') + `</div>`;
 }
 function hsClick(e){
@@ -17961,6 +17966,7 @@ Object.assign(I18N.dict.ko, {
   "m82.pVar": "헤어 다양성",   // 85단계: 괄호 설명 삭제
   "m82.pSkill": "디자이너 실력",
   "m137.pMiss": "😤 아쉬움 보너스",
+  "m138.pJudge": "⚖️ 심사위원 채점 차이",
   "m137.next": "<div class=\"hsNote\">😤 아쉬움 보너스 <b>+{$0}</b>점</div>",
   "m82.pSum": "합계",
   "m82.pNote": "",   // 85단계: 문구 삭제 (사용자 요청)
