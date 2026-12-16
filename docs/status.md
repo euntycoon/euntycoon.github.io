@@ -1,6 +1,6 @@
 # 미용실 타이쿤 · 현재 상태
 
-> 마지막 갱신: 2026-12-15 (**142단계 — 💎 집중 영양제 (💎3 · 7일 동안 시술 속도 +25%)** · 작업본만 · 배포본은 138단계)
+> 마지막 갱신: 2026-12-16 (**스토어 아이콘·스크린샷 교체 완료 (한·영·일)** · 게임 코드 변경 없음 · 작업본 142단계 · 배포본 138단계)
 > 지난 기록(오래된 작업·결정 이유·시뮬레이션·끝낸 일)은 **`docs/status-history.md`** — 평소엔 읽지 않고 필요할 때만 검색.
 
 ## 최신 버전
@@ -15,7 +15,7 @@
 - **GitHub 저장소(euntycoon.github.io) 파일**: `.well-known/`(폴더 · 건드리지 않기) · `.nojekyll` · `README.md` · `index.html`(138단계) · `manifest.webmanifest` · `sw.js` · `privacy.html` · `app-ads.txt` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` · `icon-maskable-192.png` · `CLAUDE.md` · `dev/index.html` · `docs/` · `android-app/`(Capacitor 앱 · 출시판 AAB는 GitHub Actions로 빌드)
   - manifest: name·short_name '미용실 타이쿤' · id/start_url/scope `./` · standalone · portrait · 배경·테마 `#fdf3e6` · ko · 설명 '작은 동네 미용실을 키우는 미용실 경영 타이쿤 게임' · games/simulation
   - sw.js: **123단계부터 저장본 먼저**(바로 켜짐) + 뒤에서 새 버전 받아 다음 실행 때 표시 · `/dev/`는 네트워크 먼저 · 캐시 이름을 단계마다 올림 (12/15 `salon-v138`) · ⚠️ Play 앱(Capacitor)은 게임 파일이 앱 안에 들어 있어 sw와 무관 — 앱은 AAB를 새로 만들어야 바뀜
-- 아이콘: **Play 앱(Capacitor)·웹(PWA) 모두 새 아이콘**(코르크판 폴라로이드 · 원본 `samples/icon-cand-c1.png` · 128칸 도트 ×4) · 웹 maskable은 Play 앱처럼 갈색(`#8A5A3A`) 바탕에 75%(512)·67%(192) 크기로 · 12/15 교체 · **Play 스토어 등록정보 아이콘은 사용자가 Play Console에서 직접 교체** (`icon-512.png`) — 옛 가위 아이콘 원본은 claude.ai 아티팩트 **미용실 타이쿤 업데이트 키트** (https://claude.ai/artifact/6J7Ltg8CcU1K51UdY6R2Ke)
+- 아이콘: **Play 앱(Capacitor)·웹(PWA)·Play 스토어 등록정보 모두 새 아이콘** (스토어는 12/16 사용자 교체 · 코르크판 폴라로이드 · 원본 `samples/icon-cand-c1.png` · 128칸 도트 ×4) · 웹 maskable은 Play 앱처럼 갈색(`#8A5A3A`) 바탕에 75%(512)·67%(192) 크기로 · 12/15 교체 — 옛 가위 아이콘 원본은 claude.ai 아티팩트 **미용실 타이쿤 업데이트 키트** (https://claude.ai/artifact/6J7Ltg8CcU1K51UdY6R2Ke)
 - **사용자가 "업데이트해줘"라고 하면**: `CLAUDE.md` '배포' 순서 — 출시 전이면 게임설계서 16장 확인 → `dev/index.html`을 루트로 복사 · manifest·sw 링크 확인 · `sw.js` 캐시 이름 올리기 → 푸시 → 폰 확인 → GitHub Actions로 출시판 AAB(같은 서명 키 · 버전 코드 +1) → Play Console 업로드 → 아래 표 갱신
 
 ## 📢 AdMob (12/9 가입)
@@ -91,8 +91,6 @@
 - [ ] **코드 6 · 1.4(138단계) 출시판** (12/15 배포본 업데이트) — Actions에서 versionCode 6 · versionName 1.4로 만들기 → 프로덕션 업로드 (코드 5 · 1.3을 아직 안 올렸으면 그건 건너뜀) → 앱에서 켤 때 빈 화면 없이 표지·시작 버튼 (124단계 고친 것 포함) 확인
 - [ ] **출시 국가 추가 승인 확인** — 호주·뉴질랜드·싱가포르·말레이시아·필리핀 검토 통과 뒤 게시 개요에서 '게시' 누르기 · 다음 후보 대만·홍콩 · 2027-02-01까지 판매자 상태 '비판매자' 신고(유럽·영국 빼고)
 - [ ] **AdMob**: 앱 검토 결과 · app-ads.txt '업데이트 확인' 다시 누르기
-- [ ] **Play 스토어 아이콘 교체 (사용자)** — 스토어 검색 화면은 아직 옛 가위 아이콘 · Play Console › 성장 › 스토어 등록정보 › 기본 스토어 등록정보 › 앱 아이콘에 새 `icon-512.png`(512×512) 올리고 저장 → 검토 뒤 반영 (웹 아이콘은 12/15 교체 완료)
-- [ ] **스토어 스크린샷·그래픽 이미지**를 최신 화면(도트 · 소품 테마)으로
 - [ ] (12/14 Play 권장 · 막지 않음) Android 15 **edge-to-edge** — 화면 위·아래가 상태 표시줄·버튼 줄에 가리는지 출시판에서 확인 · 가리면 다음 업데이트 때 여백 처리 · 광고 ID 오류는 옛 테스트 앱(코드 2) 때문이라 '출시 오류 사용 중지' 체크로 해결
 - [ ] (기한 2027-02-15) **메모리·DEX 새 요건** — 2월 15일 이후 Play Console › Android vitals에서 메모리 수치(P90 기준 아래인지) 확인 · DEX는 50MB 넘을 때만 해당이라 우리 앱은 해당 없을 것 · 앱 번들 탐색기에서 DEX 크기 한 번 확인
 - [ ] (나중에) GitHub Actions 경고 2개(Node 20 · setup-java v4 오래됨) — 지금 빌드엔 문제없음
