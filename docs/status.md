@@ -12,7 +12,7 @@
 - ⚠️ `dev/`와 루트는 같은 주소라 같은 브라우저에서는 저장 데이터를 함께 씀 → 작업본은 새 게임이나 다른 브라우저로 확인
 
 ## 📦 앱 업데이트 (배포)
-- **GitHub 저장소(euntycoon.github.io) 파일**: `.well-known/`(폴더 · 건드리지 않기) · `.nojekyll` · `README.md` · `index.html`(138단계) · `manifest.webmanifest` · `sw.js` · `privacy.html` · `app-ads.txt` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` · `icon-maskable-192.png` · `CLAUDE.md` · `dev/index.html` · `docs/` · `android-app/`(Capacitor 앱 · 출시판 AAB는 GitHub Actions로 빌드)
+- **GitHub 저장소(euntycoon.github.io) 파일**: `.well-known/`(폴더 · 건드리지 않기) · `.nojekyll` · `README.md` · `index.html`(138단계) · `manifest.webmanifest` · `sw.js` · `privacy.html` · `bakery-privacy.html`(빵집 타이쿤 개인정보처리방침 · 12/18) · `app-ads.txt` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` · `icon-maskable-192.png` · `CLAUDE.md` · `dev/index.html` · `docs/` · `android-app/`(Capacitor 앱 · 출시판 AAB는 GitHub Actions로 빌드)
   - manifest: name·short_name '미용실 타이쿤' · id/start_url/scope `./` · standalone · portrait · 배경·테마 `#fdf3e6` · ko · 설명 '작은 동네 미용실을 키우는 미용실 경영 타이쿤 게임' · games/simulation
   - sw.js: **123단계부터 저장본 먼저**(바로 켜짐) + 뒤에서 새 버전 받아 다음 실행 때 표시 · `/dev/`는 네트워크 먼저 · 캐시 이름을 단계마다 올림 (12/15 `salon-v138`) · ⚠️ Play 앱(Capacitor)은 게임 파일이 앱 안에 들어 있어 sw와 무관 — 앱은 AAB를 새로 만들어야 바뀜
 - 아이콘: **Play 앱(Capacitor)·웹(PWA)·Play 스토어 등록정보 모두 새 아이콘** (스토어는 12/16 사용자 교체 · 코르크판 폴라로이드 · 원본 `samples/icon-cand-c1.png` · 128칸 도트 ×4) · 웹 maskable은 Play 앱처럼 갈색(`#8A5A3A`) 바탕에 75%(512)·67%(192) 크기로 · 12/15 교체 — 옛 가위 아이콘 원본은 claude.ai 아티팩트 **미용실 타이쿤 업데이트 키트** (https://claude.ai/artifact/6J7Ltg8CcU1K51UdY6R2Ke)
