@@ -9,6 +9,7 @@
 | `index.html` | **지금 테스터·앱이 쓰는 배포본** (12/14 127단계) — 출시·업데이트 때만 바꾼다 |
 | `dev/index.html` | **작업본** (80단계부터) — 평소 수정은 전부 여기에서 |
 | `manifest.webmanifest` · `sw.js` · `icon-*.png` · `privacy.html` | PWA 파일 (배포할 때만 손댐) |
+| `bakery-privacy.html` | **빵집 타이쿤**(다른 저장소 `bakery-tycoon`) 개인정보처리방침 — 빵집 저장소가 비공개라 공개 주소용으로 여기 둠 (Play Console에 등록된 주소 · 지우거나 옮기지 않기) |
 | `.well-known/` | 앱 링크 인증 파일 — **절대 건드리지 않기** |
 | `docs/game-design.md` | **게임설계서** — 게임 규칙·수치의 기준 문서 |
 | `docs/status.md` | **현재상태** — 단계 번호 · 최근 작업 5개 · 결정 사항 · 다음 할 일 (짧게 유지) |
